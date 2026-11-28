@@ -53,6 +53,17 @@ struct ArrivalsStopPickerScreen: View {
                 prompt: Text(L10n.searchPrompt)
             )
             .autocorrectionDisabled()
+            .toolbar {
+                if isShowingBuses {
+                    ToolbarItem {
+                        Button {
+                            openBusStopMap()
+                        } label: {
+                            Label(L10n.busStopMapButtonTitle, systemImage: "map")
+                        }
+                    }
+                }
+            }
             .refreshable {
                 location.refreshCurrentLocation()
             }
@@ -70,8 +81,12 @@ struct ArrivalsStopPickerScreen: View {
         }
     }
 
+    private var isShowingBuses: Bool {
+        featureFlags.isBusesEnabled && arrivalsMode == .buses && searchText.trimmed().isEmpty
+    }
+
     @ViewBuilder private var selectedModeView: some View {
-        if arrivalsMode == .buses && searchText.trimmed().isEmpty {
+        if isShowingBuses {
             BusStopsView(
                 favourites: favouriteBusStops,
                 recents: recentBusStops,
@@ -167,10 +182,16 @@ struct ArrivalsStopPickerScreen: View {
         }
     }
 
+    private func openBusStopMap() {
+        navigator.push(.busStop(.map))
+    }
+
     private func handleBusStopsAction(_ action: BusStopsView.Action) {
         switch action {
         case .tappedStop(let stop):
             navigator.push(.busStop(.arrivals(stop)))
+        case .tappedMap:
+            openBusStopMap()
         case .tappedRefreshNearby:
             location.refreshCurrentLocation()
         case .tappedClearRecents:

@@ -8,6 +8,7 @@ public struct BusStopsView: View {
 
     public enum Action: Sendable {
         case tappedStop(BusStop)
+        case tappedMap
         case tappedRefreshNearby
         case tappedClearRecents
         case removeRecent(BusStop.ID)
@@ -63,6 +64,15 @@ public struct BusStopsView: View {
                     Section {
                         NearbyBusStopsMap(places: mapPlaces)
                             .frame(height: 160)
+                            .overlay {
+                                Button {
+                                    onAction(.tappedMap)
+                                } label: {
+                                    Color.clear.contentShape(.rect)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityHidden(true)
+                            }
                             .listRowInsets(EdgeInsets())
                     }
                 }
@@ -209,23 +219,11 @@ private struct NearbyBusStopsMap: View {
         Map(position: $position, interactionModes: []) {
             UserAnnotation()
             ForEach(places.flatMap(\.stops), id: \.stop.id) { nearbyStop in
-                marker(for: nearbyStop.stop)
+                BusStopPin(stop: nearbyStop.stop)
             }
         }
         .mapStyle(.standard(pointsOfInterest: .excludingAll))
         .accessibilityHidden(true)
-    }
-
-    private func marker(for stop: BusStop) -> some MapContent {
-        let coordinate = stop.location.toCLLocation().coordinate
-        return Group {
-            if let letter = stop.letter {
-                Marker(stop.name, monogram: Text(verbatim: letter), coordinate: coordinate)
-            } else {
-                Marker(stop.name, systemImage: "bus.doubledecker.fill", coordinate: coordinate)
-            }
-        }
-        .tint(Color.bus)
     }
 }
 

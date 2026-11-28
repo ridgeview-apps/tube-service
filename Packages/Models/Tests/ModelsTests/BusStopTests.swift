@@ -203,7 +203,77 @@ struct BusStopTests {
         #expect(database.oppositeStop(of: first) == nil)
     }
 
+    @Test
+    func stopsInBoundsIncludeStopsOnTheEdge() {
+        let database = BusStopDatabase(stops: [
+            stop("centre", metresNorth: 0),
+            stop("north edge", metresNorth: 100),
+            stop("west edge", metresEast: -100)
+        ])
+
+        let stops = database.stops(in: bounds(metresAcross: 200), limit: 10)
+
+        #expect(Set(stops.map(\.id)) == ["centre", "north edge", "west edge"])
+    }
+
+    @Test
+    func stopsInBoundsExcludeStopsBeyondEitherAxis() {
+        let database = BusStopDatabase(stops: [
+            stop("inside", metresNorth: 50, metresEast: 50),
+            stop("too far north", metresNorth: 150),
+            stop("too far east", metresEast: 150)
+        ])
+
+        let stops = database.stops(in: bounds(metresAcross: 200), limit: 10)
+
+        #expect(stops.map(\.id) == ["inside"])
+    }
+
+    @Test
+    func stopsInBoundsAreNearestTheCentreUpToTheLimit() {
+        let database = BusStopDatabase(stops: [
+            stop("edge", metresNorth: 90),
+            stop("middle", metresEast: -50),
+            stop("centre", metresNorth: 10)
+        ])
+
+        let stops = database.stops(in: bounds(metresAcross: 200), limit: 2)
+
+        #expect(stops.map(\.id) == ["centre", "middle"])
+    }
+
+    @Test
+    func stopsInEmptyBoundsAreNone() {
+        let database = BusStopDatabase(stops: [stop("far", metresNorth: 1_000)])
+
+        #expect(database.stops(in: bounds(metresAcross: 200), limit: 10).isEmpty)
+    }
+
+    @Test
+    func boundsLongerSideIsTheLongerOfWidthAndHeight() {
+        let tall = LocationBounds(center: origin, latitudeDelta: 2_000 / 111_195, longitudeDelta: longitudeDelta(metres: 500))
+
+        #expect(abs(tall.longerSide - 2_000) < 10)
+    }
+
+    @Test
+    func expandedBoundsGrowEachSideAtBothEnds() {
+        let expanded = bounds(metresAcross: 200).expanded(by: 0.25)
+
+        #expect(abs(expanded.longerSide - 300) < 1)
+        #expect(abs(expanded.center.lat - origin.lat) < 1e-9)
+        #expect(abs(expanded.center.lon - origin.lon) < 1e-9)
+    }
+
     // MARK: - Helpers
+
+    private func bounds(metresAcross metres: Double) -> LocationBounds {
+        LocationBounds(center: origin, latitudeDelta: metres / 111_195, longitudeDelta: longitudeDelta(metres: metres))
+    }
+
+    private func longitudeDelta(metres: Double) -> Double {
+        metres / (111_195 * cos(origin.lat * .pi / 180))
+    }
 
     private func nearbyStop(_ id: String, name: String, area: String?, metresNorth: Double) -> NearbyBusStop {
         NearbyBusStop(stop(id, name: name, area: area, metresNorth: metresNorth), distance: metresNorth)

@@ -1,0 +1,152 @@
+import MapKit
+import Models
+import SwiftUI
+
+/// A map of bus stops that reports the area on screen whenever it stops moving, for the caller to load its stops.
+public struct BusStopMapView: View {
+
+    public enum Action: Sendable {
+        case changedVisibleArea(LocationBounds)
+        case tappedStop(BusStop)
+    }
+
+    public enum Pins: Hashable, Sendable {
+        case stops([BusStop])
+        case zoomedOut
+    }
+
+    let pins: Pins
+    let onAction: (Action) -> Void
+
+    @State private var position: MapCameraPosition
+    @State private var selectedStopID: BusStop.ID?
+
+    private static let initialSpan: Double = 800
+
+    private var stops: [BusStop] {
+        guard case .stops(let stops) = pins else { return [] }
+        return stops
+    }
+
+    private var selectedStop: BusStop? {
+        stops.first { $0.id == selectedStopID }
+    }
+
+    public init(center: LocationCoordinate, pins: Pins, onAction: @escaping (Action) -> Void) {
+        self.pins = pins
+        self.onAction = onAction
+        let region = MKCoordinateRegion(
+            center: center.toCLLocation().coordinate,
+            latitudinalMeters: Self.initialSpan,
+            longitudinalMeters: Self.initialSpan
+        )
+        _position = State(initialValue: .region(region))
+    }
+
+    public var body: some View {
+        Map(position: $position, selection: $selectedStopID) {
+            UserAnnotation()
+            ForEach(stops) { stop in
+                BusStopPin(stop: stop, isSelected: stop.id == selectedStopID)
+                    .tag(stop.id)
+            }
+        }
+        .mapStyle(.standard(pointsOfInterest: .excludingAll))
+        .mapControls {
+            MapUserLocationButton()
+            MapCompass()
+        }
+        .onMapCameraChange(frequency: .onEnd) { context in
+            onAction(.changedVisibleArea(LocationBounds(context.region)))
+        }
+        .safeAreaInset(edge: .top) {
+            if pins == .zoomedOut {
+                zoomInHint
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if let selectedStop {
+                stopCard(for: selectedStop)
+            }
+        }
+    }
+
+    private var zoomInHint: some View {
+        Text(.busStopMapZoomIn)
+            .font(.subheadline)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+            .glassEffect()
+            .padding(.top, 8)
+    }
+
+    private func stopCard(for stop: BusStop) -> some View {
+        Button {
+            onAction(.tappedStop(stop))
+        } label: {
+            HStack(spacing: 12) {
+                BusStopCell(stop: stop)
+                Image(systemName: "chevron.forward")
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .padding()
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 24))
+        .padding()
+    }
+}
+
+private extension LocationBounds {
+    init(_ region: MKCoordinateRegion) {
+        self.init(
+            center: LocationCoordinate(lat: region.center.latitude, lon: region.center.longitude),
+            latitudeDelta: region.span.latitudeDelta,
+            longitudeDelta: region.span.longitudeDelta
+        )
+    }
+}
+
+// MARK: - Previews
+
+private struct Previewer: View {
+    var center = LocationCoordinate(lat: 51.530823, lon: -0.123821)
+    var isZoomedOut = false
+
+    @State private var visibleArea: LocationBounds?
+
+    private var pins: BusStopMapView.Pins {
+        guard !isZoomedOut else { return .zoomedOut }
+        guard let visibleArea else { return .stops([]) }
+        return .stops(BusStopDatabase.london.stops(in: visibleArea, limit: 250))
+    }
+
+    var body: some View {
+        NavigationStack {
+            BusStopMapView(center: center, pins: pins) { action in
+                switch action {
+                case .changedVisibleArea(let bounds):
+                    visibleArea = bounds
+                case .tappedStop(let stop):
+                    print(stop)
+                }
+            }
+            .navigationTitle("Bus stops")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+}
+
+#Preview("King's Cross") {
+    Previewer()
+}
+
+#Preview("Totteridge & Whetstone") {
+    Previewer(center: LocationCoordinate(lat: 51.6302, lon: -0.1791))
+}
+
+#Preview("Zoomed out") {
+    Previewer(isZoomedOut: true)
+}

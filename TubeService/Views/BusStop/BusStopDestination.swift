@@ -4,6 +4,7 @@ import SwiftUI
 enum BusStopDestination: Hashable {
     case arrivals(BusStop)
     case info(BusStop)
+    case map
 
     @MainActor
     @ViewBuilder
@@ -13,6 +14,8 @@ enum BusStopDestination: Hashable {
             BusStopArrivalsScreen(stop: stop)
         case .info(let stop):
             BusStopInfoScreen(stop: stop)
+        case .map:
+            BusStopMapScreen()
         }
     }
 }
