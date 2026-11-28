@@ -64,10 +64,13 @@ public struct BusStopMapView: View {
                 zoomInHint
             }
         }
-        .safeAreaInset(edge: .bottom) {
-            if let selectedStop {
-                stopCard(for: selectedStop)
+        .overlay(alignment: .bottom) {
+            ZStack {
+                if let selectedStop {
+                    stopCard(for: selectedStop)
+                }
             }
+            .animation(.snappy, value: selectedStop?.id)
         }
     }
 
@@ -86,6 +89,8 @@ public struct BusStopMapView: View {
         } label: {
             HStack(spacing: 12) {
                 BusStopCell(stop: stop)
+                    .id(stop.id)
+                    .transition(.blurReplace)
                 Image(systemName: "chevron.forward")
                     .foregroundStyle(.tertiary)
                     .accessibilityHidden(true)
@@ -96,6 +101,7 @@ public struct BusStopMapView: View {
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 24))
         .padding()
+        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 }
 
