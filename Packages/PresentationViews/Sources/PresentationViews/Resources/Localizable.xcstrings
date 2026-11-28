@@ -238,6 +238,9 @@
         }
       }
     },
+    "Bus stops" : {
+
+    },
     "bus.stop.info.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -256,6 +259,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop %@"
+          }
+        }
+      }
+    },
+    "bus.stop.map.button.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map"
+          }
+        }
+      }
+    },
+    "bus.stop.map.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bus stops"
+          }
+        }
+      }
+    },
+    "bus.stop.map.zoom.in" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom in to see stops"
           }
         }
       }

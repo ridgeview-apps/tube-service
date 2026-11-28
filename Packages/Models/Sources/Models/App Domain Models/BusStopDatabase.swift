@@ -46,6 +46,24 @@ public struct BusStopDatabase: Sendable {
         return place.stops.first { $0.stop.id != stop.id }?.stop
     }
 
+    /// The stops inside `bounds`, nearest its centre first, so a `limit` drops those at the edges.
+    public func stops(in bounds: LocationBounds, limit: Int) -> [BusStop] {
+        let center = bounds.center
+        let lonScale = cos(center.lat * .pi / 180)
+        return connection.stops(
+            where: "lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?",
+            [
+                .real(bounds.southWest.lat),
+                .real(bounds.northEast.lat),
+                .real(bounds.southWest.lon),
+                .real(bounds.northEast.lon)
+            ],
+            orderedBy: "(lat - ?) * (lat - ?) + (lon - ?) * (lon - ?) * ? * ?",
+            [.real(center.lat), .real(center.lat), .real(center.lon), .real(center.lon), .real(lonScale), .real(lonScale)],
+            limit: limit
+        )
+    }
+
     private static let minimumMetresPerDegree = 110_574.0
 
     private func stops(within radius: Double, of location: LocationCoordinate) -> [NearbyBusStop] {
@@ -134,24 +152,41 @@ private final class Connection: Sendable {
         database.withLock { _ = sqlite3_close($0) }
     }
 
-    func stops(where condition: String, _ parameters: [Parameter]) -> [BusStop] {
+    func stops(
+        where condition: String,
+        _ parameters: [Parameter],
+        orderedBy ordering: String? = nil,
+        _ orderingParameters: [Parameter] = [],
+        limit: Int? = nil
+    ) -> [BusStop] {
         do {
-            return try readStops(where: condition, parameters)
+            return try readStops(where: condition, parameters, orderedBy: ordering, orderingParameters, limit: limit)
         } catch {
             assertionFailure("Couldn't read bus stops: \(error)")
             return []
         }
     }
 
-    func readStops(where condition: String, _ parameters: [Parameter] = []) throws -> [BusStop] {
-        try database.withLock { database in
+    func readStops(
+        where condition: String,
+        _ parameters: [Parameter] = [],
+        orderedBy ordering: String? = nil,
+        _ orderingParameters: [Parameter] = [],
+        limit: Int? = nil
+    ) throws -> [BusStop] {
+        var sql = "SELECT \(Self.columns) FROM stops WHERE \(condition)"
+        var allParameters = parameters
+        if let ordering {
+            sql += " ORDER BY \(ordering)"
+            allParameters += orderingParameters
+        }
+        if let limit {
+            sql += " LIMIT ?"
+            allParameters.append(.integer(limit))
+        }
+        return try database.withLock { database in
             guard let database else { throw SQLiteError("The database isn't open", in: nil) }
-            return try Self.rows(
-                "SELECT \(Self.columns) FROM stops WHERE \(condition)",
-                parameters,
-                in: database,
-                row: Self.stop(at:)
-            )
+            return try Self.rows(sql, allParameters, in: database, row: Self.stop(at:))
         }
     }
 
