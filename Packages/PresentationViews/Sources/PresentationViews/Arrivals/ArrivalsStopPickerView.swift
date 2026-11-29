@@ -103,7 +103,6 @@ public struct ArrivalsStopPickerView: View {
         ScrollViewReader { reader in
             List {
                 favouritesSection(favourites)
-                recentsSection(recents)
                 NearbySection(
                     title: .searchNearbySectionTitle,
                     locationAccess: locationAccess,
@@ -126,6 +125,7 @@ public struct ArrivalsStopPickerView: View {
                 if isNearbyExpandable {
                     NearbyExpansionButton(isExpanded: $isNearbyExpanded)
                 }
+                recentsSection(recents)
             }
             .onChange(of: isNearbyExpanded) {
                 // With no anchor, this only scrolls if the station is off screen, and only far enough to show it
