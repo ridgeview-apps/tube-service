@@ -46,6 +46,51 @@ struct StationNoticeTests {
         #expect(point.toDate == nil)
     }
 
+    @Test
+    func escapedLineBreaksJoinIntoSentencesWithoutIndentation() throws {
+        let json = #"""
+            {
+                "atcoCode": "490014495V",
+                "description": "Bus Stop Closed\\n    Please use the next stop\\n      or the previous stop \\n       to catch your bus"
+            }
+            """#
+        let point = try JSONDecoder.tflModelDecoder.decode(DisruptedPoint.self, from: Data(json.utf8))
+
+        let notice = try #require(StationNotice(point))
+
+        #expect(notice.text == "Bus Stop Closed\nPlease use the next stop or the previous stop to catch your bus")
+    }
+
+    @Test
+    func lineBreakStaysOnlyBeforeACapital() throws {
+        let json = #"""
+            { "atcoCode": "940GZZLUKSX", "description": "Lifts closed\nUse the stairs\nor ramps" }
+            """#
+        let point = try JSONDecoder.tflModelDecoder.decode(DisruptedPoint.self, from: Data(json.utf8))
+
+        #expect(StationNotice(point)?.text == "Lifts closed\nUse the stairs or ramps")
+    }
+
+    @Test
+    func plainDescriptionIsUnchanged() throws {
+        let json = """
+            { "atcoCode": "940GZZLUWYP", "description": "Exit only after the event." }
+            """
+        let point = try JSONDecoder.tflModelDecoder.decode(DisruptedPoint.self, from: Data(json.utf8))
+
+        #expect(StationNotice(point)?.text == "Exit only after the event.")
+    }
+
+    @Test
+    func blankDescriptionHasNoNotice() throws {
+        let json = #"""
+            { "atcoCode": "940GZZLUWYP", "description": "  \\n  \n " }
+            """#
+        let point = try JSONDecoder.tflModelDecoder.decode(DisruptedPoint.self, from: Data(json.utf8))
+
+        #expect(StationNotice(point) == nil)
+    }
+
     // MARK: - Timing
 
     @Test

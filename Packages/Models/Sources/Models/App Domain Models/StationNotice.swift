@@ -65,8 +65,17 @@ public struct StationNotice: Hashable, Sendable {
 
 public extension StationNotice {
     init?(_ disruptedPoint: DisruptedPoint) {
-        guard let text = disruptedPoint.description?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else {
-            return nil
+        // Some TfL descriptions break lines with an escaped "\n" followed by indentation, wrapped like a printed sign,
+        // so a line starting in lower case carries on the sentence before it.
+        let lines = (disruptedPoint.description ?? "")
+            .replacingOccurrences(of: "\\n", with: "\n")
+            .split(whereSeparator: \.isNewline)
+            .map { $0.split(whereSeparator: \.isWhitespace).joined(separator: " ") }
+            .filter { !$0.isEmpty }
+        guard let firstLine = lines.first else { return nil }
+        let text = lines.dropFirst().reduce(firstLine) { text, line in
+            let continuesSentence = line.first?.isLowercase == true
+            return text + (continuesSentence ? " " : "\n") + line
         }
         self.init(
             text: text,
