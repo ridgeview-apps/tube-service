@@ -72,6 +72,7 @@ public struct BusStopMapView: View {
                 ZStack {
                     if let selectedStop {
                         stopCard(for: selectedStop)
+                            .id(selectedStop.id)
                     }
                 }
                 .animation(.snappy, value: selectedStop?.id)
@@ -86,6 +87,9 @@ public struct BusStopMapView: View {
             }
             .onChange(of: cardFrame) {
                 revealSelectedStop(with: proxy)
+            }
+            .sensoryFeedback(.selection, trigger: selectedStopID) { _, newStopID in
+                newStopID != nil
             }
         }
     }
@@ -149,8 +153,6 @@ public struct BusStopMapView: View {
         } label: {
             HStack(spacing: 12) {
                 BusStopCell(stop: stop)
-                    .id(stop.id)
-                    .transition(.blurReplace)
                 Image(systemName: "chevron.forward")
                     .foregroundStyle(.tertiary)
                     .accessibilityHidden(true)
