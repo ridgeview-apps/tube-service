@@ -65,7 +65,7 @@ public struct BusStopMapView: View {
             }
             .safeAreaInset(edge: .top) {
                 if pins == .zoomedOut {
-                    zoomInHint
+                    zoomInButton
                 }
             }
             .overlay(alignment: .bottom) {
@@ -112,13 +112,35 @@ public struct BusStopMapView: View {
         }
     }
 
-    private var zoomInHint: some View {
-        Text(.busStopMapZoomIn)
+    private var zoomInButton: some View {
+        Button(action: zoomIn) {
+            Label {
+                Text(.busStopMapZoomIn)
+            } icon: {
+                Image(systemName: "plus.magnifyingglass")
+            }
             .font(.subheadline)
+            .fontWeight(.semibold)
+            .foregroundStyle(.tint)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
-            .glassEffect()
-            .padding(.top, 8)
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .glassEffect(.regular.interactive())
+        .padding(.top, 8)
+    }
+
+    private func zoomIn() {
+        guard let camera else { return }
+        let region = MKCoordinateRegion(
+            center: camera.centerCoordinate,
+            latitudinalMeters: Self.initialSpan,
+            longitudinalMeters: Self.initialSpan
+        )
+        withAnimation(.snappy) {
+            position = .region(region)
+        }
     }
 
     private func stopCard(for stop: BusStop) -> some View {
