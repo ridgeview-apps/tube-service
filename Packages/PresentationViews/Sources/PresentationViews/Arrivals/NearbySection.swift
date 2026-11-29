@@ -2,18 +2,53 @@ import Models
 import Shared
 import SwiftUI
 
-/// The nearby stops, or the location access, loading, empty or failure row in their place.
-struct NearbySection<Rows: View>: View {
+/// The nearby stops, or the location access, loading, empty or failure row in their place, below an optional map.
+struct NearbySection<Map: View, Rows: View>: View {
+
+    enum StopKind {
+        case stations
+        case busStops
+    }
 
     var title: LocalizedStringResource?
     let locationAccess: LocationAccess
     let isEmpty: Bool
-    let noResultsText: LocalizedStringResource
+    let stopKind: StopKind
     let onRefresh: () -> Void
+    @ViewBuilder let map: Map
     @ViewBuilder let rows: Rows
+
+    private var noResultsText: LocalizedStringResource {
+        switch stopKind {
+        case .stations: .nearbyStationsNoResults
+        case .busStops: .nearbyBusStopsNoResults
+        }
+    }
+
+    private var allowLocationTitle: LocalizedStringResource {
+        switch stopKind {
+        case .stations: .locationAccessNearbyAllowTitle
+        case .busStops: .locationAccessNearbyBusAllowTitle
+        }
+    }
+
+    private var allowLocationSubtitle: LocalizedStringResource {
+        switch stopKind {
+        case .stations: .locationAccessNearbyAllowSubtitle
+        case .busStops: .locationAccessNearbyBusAllowSubtitle
+        }
+    }
+
+    private var locationOffSubtitle: LocalizedStringResource {
+        switch stopKind {
+        case .stations: .locationAccessNearbyOffSubtitle
+        case .busStops: .locationAccessNearbyBusOffSubtitle
+        }
+    }
 
     var body: some View {
         Section {
+            map
             switch locationAccess.state {
             case .notAsked:
                 allowLocationRow
@@ -84,8 +119,8 @@ struct NearbySection<Rows: View>: View {
             HStack(spacing: 12) {
                 Image(systemName: "location.fill")
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(.locationAccessNearbyAllowTitle)
-                    Text(.locationAccessNearbyAllowSubtitle)
+                    Text(allowLocationTitle)
+                    Text(allowLocationSubtitle)
                         .font(.footnote)
                         // A hierarchical style would be tinted by the button
                         .foregroundStyle(Color.secondary)
@@ -102,7 +137,7 @@ struct NearbySection<Rows: View>: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(.locationAccessNearbyOffTitle)
-                Text(.locationAccessNearbyOffSubtitle)
+                Text(locationOffSubtitle)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
