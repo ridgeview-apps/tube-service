@@ -90,7 +90,7 @@ public struct BusStopsView: View {
                     title: .searchNearbySectionTitle,
                     locationAccess: locationAccess,
                     isEmpty: nearby.isEmpty,
-                    noResultsText: .nearbyBusStopsNoResults,
+                    stopKind: .busStops,
                     onRefresh: { onAction(.tappedRefreshNearby) }
                 ) {
                     ForEach(visibleNearby) { place in

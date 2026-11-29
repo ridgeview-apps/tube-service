@@ -108,7 +108,7 @@ public struct ArrivalsStopPickerView: View {
                     title: .searchNearbySectionTitle,
                     locationAccess: locationAccess,
                     isEmpty: nearby.isEmpty,
-                    noResultsText: .nearbyStationsNoResults,
+                    stopKind: .stations,
                     onRefresh: { onAction(.tappedRefreshNearby) }
                 ) {
                     ForEach(visibleNearby) { row in

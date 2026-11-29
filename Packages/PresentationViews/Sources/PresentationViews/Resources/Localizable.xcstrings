@@ -2419,6 +2419,39 @@
         }
       }
     },
+    "location.access.nearby.bus.allow.subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uses your location to find the closest bus stops"
+          }
+        }
+      }
+    },
+    "location.access.nearby.bus.allow.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show bus stops near you"
+          }
+        }
+      }
+    },
+    "location.access.nearby.bus.off.subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn it on in Settings to see nearby bus stops"
+          }
+        }
+      }
+    },
     "location.access.nearby.off.subtitle" : {
       "extractionState" : "manual",
       "localizations" : {
