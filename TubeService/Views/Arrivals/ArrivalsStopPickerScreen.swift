@@ -91,6 +91,7 @@ struct ArrivalsStopPickerScreen: View {
                 favourites: favouriteBusStops,
                 recents: recentBusStops,
                 nearby: nearbyBusPlaces,
+                mapCenter: location.currentLocationCoordinate ?? BusStopMapScreen.centralLondon,
                 locationAccess: locationAccess,
                 onAction: handleBusStopsAction
             )

@@ -19,6 +19,7 @@ public struct BusStopsView: View {
     let favourites: [BusStop]
     let recents: [BusStop]
     let nearby: [NearbyBusPlace]
+    let mapCenter: LocationCoordinate
     let locationAccess: LocationAccess
     let onAction: (Action) -> Void
 
@@ -45,12 +46,14 @@ public struct BusStopsView: View {
         favourites: [BusStop],
         recents: [BusStop],
         nearby: [NearbyBusPlace],
+        mapCenter: LocationCoordinate,
         locationAccess: LocationAccess,
         onAction: @escaping (Action) -> Void
     ) {
         self.favourites = favourites
         self.recents = recents
         self.nearby = nearby
+        self.mapCenter = mapCenter
         self.locationAccess = locationAccess
         self.onAction = onAction
     }
@@ -60,21 +63,19 @@ public struct BusStopsView: View {
             List {
                 favouritesSection
                 recentsSection
-                if !mapPlaces.isEmpty {
-                    Section {
-                        NearbyBusStopsMap(places: mapPlaces)
-                            .frame(height: 160)
-                            .overlay {
-                                Button {
-                                    onAction(.tappedMap)
-                                } label: {
-                                    Color.clear.contentShape(.rect)
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityHidden(true)
+                Section {
+                    NearbyBusStopsMap(places: mapPlaces, center: mapCenter)
+                        .frame(height: 160)
+                        .overlay {
+                            Button {
+                                onAction(.tappedMap)
+                            } label: {
+                                Color.clear.contentShape(.rect)
                             }
-                            .listRowInsets(EdgeInsets())
-                    }
+                            .buttonStyle(.plain)
+                            .accessibilityHidden(true)
+                        }
+                        .listRowInsets(EdgeInsets())
                 }
                 NearbySection(
                     title: .searchNearbySectionTitle,
@@ -211,8 +212,20 @@ private struct FavouriteBusStopCell: View {
 
 private struct NearbyBusStopsMap: View {
     let places: [NearbyBusPlace]
+    let center: LocationCoordinate
 
     @State private var position: MapCameraPosition = .automatic
+
+    private var preferredPosition: MapCameraPosition {
+        guard places.isEmpty else { return .automatic }
+        return .region(
+            MKCoordinateRegion(
+                center: center.toCLLocation().coordinate,
+                latitudinalMeters: BusStopMapView.initialSpan,
+                longitudinalMeters: BusStopMapView.initialSpan
+            )
+        )
+    }
 
     var body: some View {
         // Scrolling the list over a draggable map would keep catching the map instead
@@ -224,6 +237,9 @@ private struct NearbyBusStopsMap: View {
         }
         .mapStyle(.standard(pointsOfInterest: .excludingAll))
         .accessibilityHidden(true)
+        .onChange(of: preferredPosition, initial: true) {
+            position = preferredPosition
+        }
     }
 }
 
@@ -246,6 +262,7 @@ private struct Previewer: View {
                 favourites: BusStopDatabase.london.stops(ids: favouriteIDs),
                 recents: BusStopDatabase.london.stops(ids: recentIDs),
                 nearby: places,
+                mapCenter: location,
                 locationAccess: .init(state: locationAccessState) {},
                 onAction: { print($0) }
             )
@@ -268,7 +285,7 @@ private struct Previewer: View {
 }
 
 #Preview("Location off") {
-    Previewer(locationAccessState: .denied, placeCount: 0)
+    Previewer(location: LocationCoordinate(lat: 51.5080, lon: -0.1281), locationAccessState: .denied, placeCount: 0)
 }
 
 #Preview("Location failure - no stops") {

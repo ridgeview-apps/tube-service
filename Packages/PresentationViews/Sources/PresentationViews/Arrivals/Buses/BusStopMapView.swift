@@ -23,7 +23,7 @@ public struct BusStopMapView: View {
     @State private var camera: MapCamera?
     @State private var cardFrame: CGRect = .zero
 
-    private static let initialSpan: Double = 800
+    static let initialSpan: Double = 800
     private static let pinClearance: CGFloat = 32
     private var stops: [BusStop] {
         guard case .stops(let stops) = pins else { return [] }
