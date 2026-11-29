@@ -9,7 +9,7 @@ struct BusStopMapScreen: View {
     @Environment(Navigator.self) private var navigator
     @Environment(LocationDataStore.self) private var location
 
-    private static let centralLondon = LocationCoordinate(lat: 51.5080, lon: -0.1281)
+    static let centralLondon = LocationCoordinate(lat: 51.5080, lon: -0.1281)
     private static let maxVisibleAreaSide: Double = 2_000
     private static let loadedMargin = 0.25
     private static let maxStops = 250
@@ -27,6 +27,7 @@ struct BusStopMapScreen: View {
         .navigationTitle(Text(L10n.busStopMapTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { CloseToolbarItem() }
+        .zoomTransition(from: .busStopMap)
     }
 
     private func handleAction(_ action: BusStopMapView.Action) {
