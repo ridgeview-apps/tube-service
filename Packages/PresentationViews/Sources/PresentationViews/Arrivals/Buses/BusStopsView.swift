@@ -70,10 +70,18 @@ public struct BusStopsView: View {
                             Button {
                                 onAction(.tappedMap)
                             } label: {
-                                Color.clear.contentShape(.rect)
+                                Color.clear
+                                    .contentShape(.rect)
+                                    .overlay(alignment: .topTrailing) {
+                                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                            .font(.footnote.weight(.semibold))
+                                            .padding(8)
+                                            .glassEffect(.regular, in: .circle)
+                                            .padding(8)
+                                    }
                             }
                             .buttonStyle(.plain)
-                            .accessibilityHidden(true)
+                            .accessibilityLabel(Text(.busStopMapButtonTitle))
                         }
                         .listRowInsets(EdgeInsets())
                 }
