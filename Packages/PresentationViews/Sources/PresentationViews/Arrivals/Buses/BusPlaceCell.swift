@@ -15,12 +15,18 @@ struct BusPlaceCell: View {
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    private static let collapsedStopCount = 2
+    nonisolated private static let collapsedStopCount = 2
 
-    private var isCollapsible: Bool { place.stops.count > Self.collapsedStopCount + 1 }
+    nonisolated private static func isCollapsible(_ place: NearbyBusPlace) -> Bool {
+        place.stops.count > collapsedStopCount + 1
+    }
+
+    nonisolated static func collapsedStopRowCount(of place: NearbyBusPlace) -> Int {
+        isCollapsible(place) ? collapsedStopCount : place.stops.count
+    }
 
     private var visibleStops: [NearbyBusStop] {
-        isCollapsible && !isExpanded ? Array(place.stops.prefix(Self.collapsedStopCount)) : place.stops
+        Self.isCollapsible(place) && !isExpanded ? Array(place.stops.prefix(Self.collapsedStopCount)) : place.stops
     }
 
     private var hiddenStopCount: Int { place.stops.count - visibleStops.count }
@@ -128,6 +134,20 @@ struct BusPlaceCell: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+}
+
+extension [NearbyBusPlace] {
+    /// The nearest whole places whose collapsed stop rows fit in `maxStopRows`, and always the nearest place.
+    func prefix(fittingStopRows maxStopRows: Int) -> [NearbyBusPlace] {
+        var stopRowCount = 0
+        var fittingPlaces: [NearbyBusPlace] = []
+        for place in self {
+            stopRowCount += BusPlaceCell.collapsedStopRowCount(of: place)
+            guard fittingPlaces.isEmpty || stopRowCount <= maxStopRows else { break }
+            fittingPlaces.append(place)
+        }
+        return fittingPlaces
     }
 }
 

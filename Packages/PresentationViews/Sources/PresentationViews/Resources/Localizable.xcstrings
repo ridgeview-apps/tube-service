@@ -2650,6 +2650,17 @@
         }
       }
     },
+    "nearby.show.on.map.button.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show on map"
+          }
+        }
+      }
+    },
     "nearby.stations.load.failure.subtitle" : {
       "extractionState" : "manual",
       "localizations" : {

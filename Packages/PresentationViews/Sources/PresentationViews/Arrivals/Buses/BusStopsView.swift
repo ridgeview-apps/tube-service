@@ -2,8 +2,8 @@ import MapKit
 import Models
 import SwiftUI
 
-/// Arrivals' Buses mode: favourite and recent stops, then a map of the nearby stops above a list of them, grouped
-/// into places.
+/// Arrivals' Buses mode: favourite stops, then a map of the nearby stops above the nearest of them, grouped into
+/// places, then recent stops.
 public struct BusStopsView: View {
 
     public enum Action: Sendable {
@@ -23,24 +23,19 @@ public struct BusStopsView: View {
     let locationAccess: LocationAccess
     let onAction: (Action) -> Void
 
-    private static let collapsedNearbyCount = 3
+    private static let maxNearbyStopRows = 4
 
     @State private var editMode: EditMode = .inactive
-    @State private var isNearbyExpanded = false
     @State private var expandedPlaceIDs: Set<NearbyBusPlace.ID> = []
 
     private var canEditFavourites: Bool { !favourites.isEmpty }
 
-    private var mapPlaces: [NearbyBusPlace] { Array(nearby.prefix(Self.collapsedNearbyCount)) }
-    private var isNearbyExpandable: Bool { nearby.count > Self.collapsedNearbyCount }
-    private var visibleNearby: [NearbyBusPlace] { isNearbyExpanded ? nearby : mapPlaces }
+    private var visibleNearby: [NearbyBusPlace] { nearby.prefix(fittingStopRows: Self.maxNearbyStopRows) }
 
-    private var firstNewNearbyScrollID: String? {
-        nearby.dropFirst(Self.collapsedNearbyCount).first.map(Self.nearbyScrollID)
+    private var isShowingNearby: Bool {
+        guard case .allowed = locationAccess.state else { return false }
+        return !nearby.isEmpty
     }
-
-    // A place's ID is its nearest stop's, which the stop tiles inside its row use too
-    private static func nearbyScrollID(for place: NearbyBusPlace) -> String { "nearby-\(place.id)" }
 
     public init(
         favourites: [BusStop],
@@ -59,67 +54,60 @@ public struct BusStopsView: View {
     }
 
     public var body: some View {
-        ScrollViewReader { reader in
-            List {
-                favouritesSection
-                recentsSection
-                Section {
-                    NearbyBusStopsMap(places: mapPlaces, center: mapCenter)
-                        .frame(height: 160)
-                        .overlay {
-                            Button {
-                                onAction(.tappedMap)
-                            } label: {
-                                Color.clear
-                                    .contentShape(.rect)
-                                    .overlay(alignment: .topTrailing) {
-                                        Image(systemName: "arrow.up.left.and.arrow.down.right")
-                                            .font(.footnote.weight(.semibold))
-                                            .padding(8)
-                                            .glassEffect(.regular, in: .circle)
-                                            .padding(8)
-                                    }
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(Text(.busStopMapButtonTitle))
-                        }
-                        .navigationTransitionSource(.busStopMap)
-                        .listRowInsets(EdgeInsets())
-                }
-                NearbySection(
-                    title: .searchNearbySectionTitle,
-                    locationAccess: locationAccess,
-                    isEmpty: nearby.isEmpty,
-                    stopKind: .busStops,
-                    onRefresh: { onAction(.tappedRefreshNearby) }
-                ) {
-                    ForEach(visibleNearby) { place in
-                        BusPlaceCell(place: place, isExpanded: expandedPlaceIDs.contains(place.id)) { action in
-                            handlePlaceAction(action, in: place)
-                        }
-                        .id(Self.nearbyScrollID(for: place))
+        List {
+            favouritesSection
+            NearbySection(
+                title: .searchNearbySectionTitle,
+                locationAccess: locationAccess,
+                isEmpty: nearby.isEmpty,
+                stopKind: .busStops,
+                onRefresh: { onAction(.tappedRefreshNearby) }
+            ) {
+                mapRow
+            } rows: {
+                ForEach(visibleNearby) { place in
+                    BusPlaceCell(place: place, isExpanded: expandedPlaceIDs.contains(place.id)) { action in
+                        handlePlaceAction(action, in: place)
                     }
                 }
-                if isNearbyExpandable {
-                    NearbyExpansionButton(isExpanded: $isNearbyExpanded)
-                }
             }
-            .onChange(of: isNearbyExpanded) {
-                // With no anchor, this only scrolls if the place is off screen, and only far enough to show it
-                if isNearbyExpanded, let firstNewNearbyScrollID {
-                    withAnimation { reader.scrollTo(firstNewNearbyScrollID) }
-                }
+            if isShowingNearby {
+                NearbyMapButton { onAction(.tappedMap) }
             }
-            .onChange(of: Set(nearby.map(\.id))) {
-                isNearbyExpanded = false
-                expandedPlaceIDs = []
-            }
+            recentsSection
+        }
+        .onChange(of: Set(nearby.map(\.id))) {
+            expandedPlaceIDs = []
         }
         .defaultMaxWidthWithFullBackground()
         .environment(\.editMode, $editMode)
         .onChange(of: canEditFavourites) {
             if !canEditFavourites { editMode = .inactive }
         }
+    }
+
+    private var mapRow: some View {
+        NearbyBusStopsMap(places: visibleNearby, center: mapCenter)
+            .frame(height: 160)
+            .overlay {
+                Button {
+                    onAction(.tappedMap)
+                } label: {
+                    Color.clear
+                        .contentShape(.rect)
+                        .overlay(alignment: .topTrailing) {
+                            Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                .font(.footnote.weight(.semibold))
+                                .padding(8)
+                                .glassEffect(.regular, in: .circle)
+                                .padding(8)
+                        }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(.busStopMapButtonTitle))
+            }
+            .navigationTransitionSource(.busStopMap)
+            .listRowInsets(EdgeInsets())
     }
 
     private var favouritesSection: some View {

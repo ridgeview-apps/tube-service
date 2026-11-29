@@ -2,8 +2,8 @@ import Models
 import Shared
 import SwiftUI
 
-/// The nearby stops, or the location access, loading, empty or failure row in their place.
-struct NearbySection<Rows: View>: View {
+/// The nearby stops, or the location access, loading, empty or failure row in their place, below an optional map.
+struct NearbySection<Map: View, Rows: View>: View {
 
     enum StopKind {
         case stations
@@ -15,6 +15,7 @@ struct NearbySection<Rows: View>: View {
     let isEmpty: Bool
     let stopKind: StopKind
     let onRefresh: () -> Void
+    @ViewBuilder let map: Map
     @ViewBuilder let rows: Rows
 
     private var noResultsText: LocalizedStringResource {
@@ -47,6 +48,7 @@ struct NearbySection<Rows: View>: View {
 
     var body: some View {
         Section {
+            map
             switch locationAccess.state {
             case .notAsked:
                 allowLocationRow
