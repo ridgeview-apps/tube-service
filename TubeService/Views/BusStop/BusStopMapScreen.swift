@@ -27,6 +27,7 @@ struct BusStopMapScreen: View {
         .navigationTitle(Text(L10n.busStopMapTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { CloseToolbarItem() }
+        .zoomTransition(from: .busStopMap)
     }
 
     private func handleAction(_ action: BusStopMapView.Action) {

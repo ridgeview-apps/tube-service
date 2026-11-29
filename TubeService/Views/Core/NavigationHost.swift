@@ -13,12 +13,15 @@ struct NavigationHost<Root: View>: View {
     @Environment(AppDataStore.self) private var appData
     @Environment(AppNavigator.self) private var appNavigator
 
+    @Namespace private var transitionNamespace
+
     var body: some View {
         NavigationStack(path: $navigator.path) {
             root()
                 .navigationDestination(for: Destination.self) { $0.screen }
         }
         .environment(navigator)
+        .environment(\.navigationTransitionNamespace, transitionNamespace)
         .sheet(item: $navigator.modal) { destination in
             if ProcessInfo.processInfo.isiOSAppOnMac {
                 ModalHost(destination: destination, presentingNavigator: navigator)

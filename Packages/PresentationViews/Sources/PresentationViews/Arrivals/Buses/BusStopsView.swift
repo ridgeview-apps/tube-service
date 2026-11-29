@@ -83,6 +83,7 @@ public struct BusStopsView: View {
                             .buttonStyle(.plain)
                             .accessibilityLabel(Text(.busStopMapButtonTitle))
                         }
+                        .navigationTransitionSource(.busStopMap)
                         .listRowInsets(EdgeInsets())
                 }
                 NearbySection(
