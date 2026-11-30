@@ -11,6 +11,9 @@ public enum L10n {
     public static let busStopInfoTitle = LocalizedStringResource.busStopInfoTitle
     public static let busStopMapTitle = LocalizedStringResource.busStopMapTitle
 
+    public static let busesNavigationTitle = LocalizedStringResource.busesNavigationTitle
+    public static let busesTabTitle = LocalizedStringResource.busesTabTitle
+
     public static let errorNoInternetConnection = LocalizedStringResource.errorNoInternetConnection
     public static let errorSaveFailed = LocalizedStringResource.errorSaveFailed
     public static let errorSomethingWentWrong = LocalizedStringResource.errorSomethingWentWrong
@@ -46,6 +49,10 @@ public enum L10n {
 
     public static let settingsNavigationTitle = LocalizedStringResource.settingsNavigationTitle
     public static let settingsSystemStatusTitle = LocalizedStringResource.settingsSystemStatusTitle
+
+    public static let trainsNavigationTitle = LocalizedStringResource.trainsNavigationTitle
+    public static let trainsTabTitle = LocalizedStringResource.trainsTabTitle
+
     public static let tubeServicePlusNavigationTitle = LocalizedStringResource.tubeServicePlusNavigationTitle
 
     public static let notificationsConfirmationNavigationTitle = LocalizedStringResource.notificationsConfirmationNavigationTitle

@@ -12,6 +12,7 @@ public enum AccessibilityID {
         public static let lineStatus = "tab.lineStatus"
         public static let journeyPlanner = "tab.journeyPlanner"
         public static let arrivals = "tab.arrivals"
+        public static let buses = "tab.buses"
         public static let maps = "tab.maps"
     }
 

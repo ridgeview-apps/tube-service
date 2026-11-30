@@ -15,6 +15,15 @@ extension LocationDataStore {
             return .allowed(loadingState)
         }
     }
+
+    var locationAccess: LocationAccess {
+        .init(
+            state: locationAccessState(loadingState: detectionState.toLoadingState()),
+            onRequestPermissions: {
+                self.promptForPermissions()
+            }
+        )
+    }
 }
 
 extension LocationDataStore.DetectionState {
