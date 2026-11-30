@@ -42,12 +42,14 @@ public struct BusStopDatabase: Sendable {
         connection.stops(where: "stop_code = ?", [.text(code)], orderedBy: "id")
     }
 
-    /// The places with stops whose name, or name and area, has a word starting with each word of `query`. Name
-    /// matches come first. Then near `location`, nearest first; without one, names starting with `query`, then A–Z.
+    /// The places with stops whose name, or name and area, has a word starting with each word of `query`. Names with
+    /// the words together and in order come first, then other name matches. Then near `location`, nearest first;
+    /// without one, names starting with `query`, then A–Z.
     public func searchPlaces(matching query: String, near location: LocationCoordinate?, limit: Int) -> [BusPlace] {
         let words = query.filter { !Self.apostrophes.contains($0) }.split { !$0.isLetter && !$0.isNumber }
         guard !words.isEmpty else { return [] }
         let terms = words.map { "\"\($0)\"*" }.joined(separator: " ")
+        let phrase = "\"\(words.joined(separator: " "))\"*"
         let matchingRowIDs = "SELECT rowid FROM stops_search WHERE stops_search MATCH ?"
         let (ordering, orderingParameters) =
             if let location {
@@ -58,8 +60,8 @@ public struct BusStopDatabase: Sendable {
         let stops = connection.stops(
             where: "rowid IN (\(matchingRowIDs))",
             [.text(terms)],
-            orderedBy: "rowid NOT IN (\(matchingRowIDs)), \(ordering)",
-            [.text("name : (\(terms))")] + orderingParameters,
+            orderedBy: "rowid NOT IN (\(matchingRowIDs)), rowid NOT IN (\(matchingRowIDs)), \(ordering)",
+            [.text("name : (\(phrase))"), .text("name : (\(terms))")] + orderingParameters,
             limit: Self.maxSearchStops
         )
         let places = stops.map { NearbyBusStop($0, distance: location?.distance(to: $0.location)) }.groupedByPlace()
