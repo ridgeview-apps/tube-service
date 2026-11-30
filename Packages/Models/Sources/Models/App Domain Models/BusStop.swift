@@ -48,23 +48,33 @@ public struct BusStop: Identifiable, Hashable, Sendable {
     }
 }
 
+extension BusStop {
+
+    /// The stop code in `text`, when it's exactly 5 digits.
+    public static func stopCode(in text: String) -> String? {
+        let trimmed = text.trimmingCharacters(in: .whitespaces)
+        guard trimmed.count == 5 && trimmed.allSatisfy({ $0.isASCII && $0.isNumber }) else { return nil }
+        return trimmed
+    }
+}
+
 public struct NearbyBusStop: Hashable, Sendable {
     public let stop: BusStop
-    public let distance: Double
+    public let distance: Double?
 
-    public init(_ stop: BusStop, distance: Double) {
+    public init(_ stop: BusStop, distance: Double?) {
         self.stop = stop
         self.distance = distance
     }
 }
 
 /// Stops that read as one place, e.g. a stop on each side of the road.
-public struct NearbyBusPlace: Identifiable, Hashable, Sendable {
-    /// The nearest stop's ID.
+public struct BusPlace: Identifiable, Hashable, Sendable {
+    /// The first stop's ID.
     public let id: BusStop.ID
     public let name: String
-    public let distance: Double
-    /// Nearest first.
+    public let distance: Double?
+    /// In the order they were grouped.
     public let stops: [NearbyBusStop]
 
     static let maxSpan: Double = 150
@@ -72,13 +82,13 @@ public struct NearbyBusPlace: Identifiable, Hashable, Sendable {
 
 extension Sequence where Element == NearbyBusStop {
 
-    /// Groups stops into places, nearest first. Stops join a place if they share its stop area or name, and are
-    /// within 150 m of its nearest stop, since some stop areas stretch along a road for half a kilometre.
-    public func groupedByPlace() -> [NearbyBusPlace] {
+    /// Groups stops into places, keeping their order. Stops join a place if they share its stop area or name, and are
+    /// within 150 m of its first stop, since some stop areas stretch along a road for half a kilometre.
+    public func groupedByPlace() -> [BusPlace] {
         var groups: [[NearbyBusStop]] = []
-        for nearbyStop in sorted(by: { $0.distance < $1.distance }) {
+        for nearbyStop in self {
             let index = groups.firstIndex { group in
-                group[0].stop.location.distance(to: nearbyStop.stop.location) <= NearbyBusPlace.maxSpan
+                group[0].stop.location.distance(to: nearbyStop.stop.location) <= BusPlace.maxSpan
                     && group.contains { $0.stop.isSamePlace(as: nearbyStop.stop) }
             }
             if let index {
@@ -88,7 +98,7 @@ extension Sequence where Element == NearbyBusStop {
             }
         }
         return groups.map { stops in
-            NearbyBusPlace(id: stops[0].stop.id, name: stops[0].stop.name, distance: stops[0].distance, stops: stops)
+            BusPlace(id: stops[0].stop.id, name: stops[0].stop.name, distance: stops[0].distance, stops: stops)
         }
     }
 }

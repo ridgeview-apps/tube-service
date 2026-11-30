@@ -42,6 +42,7 @@ public enum L10n {
     public static let mapsTabTitle = LocalizedStringResource.mapsTabTitle
 
     public static let searchPrompt = LocalizedStringResource.searchPrompt
+    public static let searchPromptBuses = LocalizedStringResource.searchPromptBuses
 
     public static let settingsNavigationTitle = LocalizedStringResource.settingsNavigationTitle
     public static let settingsSystemStatusTitle = LocalizedStringResource.settingsSystemStatusTitle

@@ -8,8 +8,9 @@ struct BusPlaceCell: View {
         case tappedMoreStops
     }
 
-    let place: NearbyBusPlace
+    let place: BusPlace
     let isExpanded: Bool
+    var showsLocality = false
     let onAction: (Action) -> Void
 
     @Environment(\.locale) private var locale
@@ -17,11 +18,11 @@ struct BusPlaceCell: View {
 
     nonisolated private static let collapsedStopCount = 2
 
-    nonisolated private static func isCollapsible(_ place: NearbyBusPlace) -> Bool {
+    nonisolated private static func isCollapsible(_ place: BusPlace) -> Bool {
         place.stops.count > collapsedStopCount + 1
     }
 
-    nonisolated static func collapsedStopRowCount(of place: NearbyBusPlace) -> Int {
+    nonisolated static func collapsedStopRowCount(of place: BusPlace) -> Int {
         isCollapsible(place) ? collapsedStopCount : place.stops.count
     }
 
@@ -53,7 +54,11 @@ struct BusPlaceCell: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel([place.name, formattedDistance, stop.accessibilityDescription(locale: locale)].joined(separator: ", "))
+        .accessibilityLabel(
+            [place.name, locality, formattedDistance, stop.accessibilityDescription(locale: locale)]
+                .compactMap { $0 }
+                .joined(separator: ", ")
+        )
         .accessibilityAddTraits(.isButton)
     }
 
@@ -79,32 +84,47 @@ struct BusPlaceCell: View {
     @ViewBuilder private var header: some View {
         if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 2) {
-                placeName
+                placeTitle
                 distanceText
             }
         } else {
             HStack {
-                placeName
+                placeTitle
                 Spacer()
                 distanceText
             }
         }
     }
 
-    private var placeName: some View {
-        Text(place.name)
-            .font(.headline)
+    private var placeTitle: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(place.name)
+                .font(.headline)
+            if let locality {
+                Text(locality)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.secondary)
+            }
+        }
     }
 
-    private var distanceText: some View {
-        Text(formattedDistance)
-            .font(.subheadline)
-            .foregroundStyle(Color.secondary)
+    @ViewBuilder private var distanceText: some View {
+        if let formattedDistance {
+            Text(formattedDistance)
+                .font(.subheadline)
+                .foregroundStyle(Color.secondary)
+        }
     }
 
-    private var formattedDistance: String {
-        Measurement(value: place.distance, unit: UnitLength.meters)
-            .formatted(.measurement(width: .abbreviated, usage: .road).locale(locale))
+    private var locality: String? {
+        showsLocality ? place.stops.first?.stop.locality : nil
+    }
+
+    private var formattedDistance: String? {
+        place.distance.map { distance in
+            Measurement(value: distance, unit: UnitLength.meters)
+                .formatted(.measurement(width: .abbreviated, usage: .road).locale(locale))
+        }
     }
 
     private func stopButton(for stop: BusStop) -> some View {
@@ -137,11 +157,11 @@ struct BusPlaceCell: View {
     }
 }
 
-extension [NearbyBusPlace] {
+extension [BusPlace] {
     /// The nearest whole places whose collapsed stop rows fit in `maxStopRows`, and always the nearest place.
-    func prefix(fittingStopRows maxStopRows: Int) -> [NearbyBusPlace] {
+    func prefix(fittingStopRows maxStopRows: Int) -> [BusPlace] {
         var stopRowCount = 0
-        var fittingPlaces: [NearbyBusPlace] = []
+        var fittingPlaces: [BusPlace] = []
         for place in self {
             stopRowCount += BusPlaceCell.collapsedStopRowCount(of: place)
             guard fittingPlaces.isEmpty || stopRowCount <= maxStopRows else { break }
@@ -154,9 +174,9 @@ extension [NearbyBusPlace] {
 // MARK: - Previews
 
 private struct Previewer: View {
-    let placeID: NearbyBusPlace.ID
+    let placeID: BusPlace.ID
 
-    private var place: NearbyBusPlace? {
+    private var place: BusPlace? {
         BusStopDatabase.london
             .nearbyPlaces(to: LocationCoordinate(lat: 51.6302, lon: -0.1791), within: 500, limit: 30)
             .first { $0.id == placeID }
