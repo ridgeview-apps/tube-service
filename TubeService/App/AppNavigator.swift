@@ -9,6 +9,7 @@ enum AppTab: CaseIterable, Hashable {
     case lineStatus
     case journeyPlanner
     case arrivals
+    case buses
     case maps
 }
 
@@ -23,12 +24,14 @@ final class AppNavigator {
     let lineStatus: Navigator
     let journeyPlanner: Navigator
     let arrivals: Navigator
+    let buses: Navigator
     let maps: Navigator
 
     init(purchases: PurchaseStore) {
         lineStatus = Navigator(purchases: purchases)
         journeyPlanner = Navigator(purchases: purchases)
         arrivals = Navigator(purchases: purchases)
+        buses = Navigator(purchases: purchases)
         maps = Navigator(purchases: purchases)
     }
 
@@ -41,6 +44,7 @@ final class AppNavigator {
         case .lineStatus: lineStatus
         case .journeyPlanner: journeyPlanner
         case .arrivals: arrivals
+        case .buses: buses
         case .maps: maps
         }
     }

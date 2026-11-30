@@ -139,39 +139,6 @@
         }
       }
     },
-    "arrivals.mode.buses" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buses"
-          }
-        }
-      }
-    },
-    "arrivals.mode.picker.label" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrivals for"
-          }
-        }
-      }
-    },
-    "arrivals.mode.trains" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trains"
-          }
-        }
-      }
-    },
     "arrivals.navigation.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -402,6 +369,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "towards %@"
+          }
+        }
+      }
+    },
+    "buses.navigation.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bus arrivals"
+          }
+        }
+      }
+    },
+    "buses.tab.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buses"
           }
         }
       }
@@ -4105,6 +4094,28 @@
     },
     "TfL Open Data" : {
 
+    },
+    "trains.navigation.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Train arrivals"
+          }
+        }
+      }
+    },
+    "trains.tab.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trains"
+          }
+        }
+      }
     },
     "tube.service.plus.description" : {
       "extractionState" : "manual",
