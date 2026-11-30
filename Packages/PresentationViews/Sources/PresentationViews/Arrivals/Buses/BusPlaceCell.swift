@@ -11,6 +11,7 @@ struct BusPlaceCell: View {
     let place: BusPlace
     let isExpanded: Bool
     var showsLocality = false
+    var leadingRoute: String?
     let onAction: (Action) -> Void
 
     @Environment(\.locale) private var locale
@@ -55,7 +56,7 @@ struct BusPlaceCell: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
-            [place.name, locality, formattedDistance, stop.accessibilityDescription(locale: locale)]
+            [place.name, locality, formattedDistance, stop.accessibilityDescription(locale: locale, leadingRoute: leadingRoute)]
                 .compactMap { $0 }
                 .joined(separator: ", ")
         )
@@ -117,7 +118,7 @@ struct BusPlaceCell: View {
     }
 
     private var locality: String? {
-        showsLocality ? place.stops.first?.stop.locality : nil
+        showsLocality ? place.locality : nil
     }
 
     private var formattedDistance: String? {
@@ -136,7 +137,7 @@ struct BusPlaceCell: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(stop.accessibilityDescription(locale: locale))
+        .accessibilityLabel(stop.accessibilityDescription(locale: locale, leadingRoute: leadingRoute))
         .accessibilityAddTraits(.isButton)
     }
 
@@ -150,7 +151,7 @@ struct BusPlaceCell: View {
                         .font(.subheadline)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                BusRouteTags(routes: stop.routes)
+                BusRouteTags(routes: stop.routes, leadingRoute: leadingRoute)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

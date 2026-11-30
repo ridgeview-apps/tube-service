@@ -30,12 +30,12 @@ struct BusStopCell: View {
 }
 
 extension BusStop {
-    /// The stop's letter, direction and routes, without its name.
-    func accessibilityDescription(locale: Locale) -> String {
+    /// The stop's letter, direction and routes, starting with `leadingRoute`, without its name.
+    func accessibilityDescription(locale: Locale, leadingRoute: String? = nil) -> String {
         let parts = [
             letter.map { String(localized: .busStopLetter($0)) },
             towards.map { String(localized: .busStopTowards($0)) },
-            String(localized: .busStopRoutes(routes.formatted(.list(type: .and).locale(locale))))
+            String(localized: .busStopRoutes(routes.movingToFront(leadingRoute).formatted(.list(type: .and).locale(locale))))
         ]
         return parts.compactMap { $0 }.joined(separator: ", ")
     }

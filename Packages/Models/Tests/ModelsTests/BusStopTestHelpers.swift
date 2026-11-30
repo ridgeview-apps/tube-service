@@ -10,6 +10,7 @@ func makeBusStop(
     locality: String? = nil,
     area: String? = nil,
     stopCode: String? = nil,
+    routes: [String] = [],
     metresNorth: Double = 0,
     metresEast: Double = 0
 ) -> BusStop {
@@ -27,6 +28,6 @@ func makeBusStop(
         ),
         bearing: nil,
         isHailAndRide: false,
-        routes: []
+        routes: routes
     )
 }

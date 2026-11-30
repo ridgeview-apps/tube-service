@@ -66,6 +66,25 @@ public struct BusStopDatabase: Sendable {
         return Array(places.prefix(limit))
     }
 
+    /// The route named exactly `text`, ignoring case, as it's displayed, e.g. "N73" for "n73".
+    public func route(matching text: String) -> String? {
+        let trimmed = text.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return nil }
+        return connection.text("SELECT route FROM stop_routes WHERE route = ? LIMIT 1", [.text(trimmed)])
+    }
+
+    /// Every place with a stop on `route`. Near `location`, nearest first; without one, A–Z.
+    public func places(onRoute route: String, near location: LocationCoordinate?) -> [BusPlace] {
+        let (ordering, orderingParameters) = location.map(Self.distanceOrdering(from:)) ?? ("name, locality", [])
+        let stops = connection.stops(
+            where: "rowid IN (SELECT stop_rowid FROM stop_routes WHERE route = ?)",
+            [.text(route)],
+            orderedBy: ordering,
+            orderingParameters
+        )
+        return stops.map { NearbyBusStop($0, distance: location?.distance(to: $0.location)) }.groupedByPlace()
+    }
+
     /// The stop across the road, when the stop's place has just one other stop.
     public func oppositeStop(of stop: BusStop) -> BusStop? {
         let place = stops(within: BusPlace.maxSpan, of: stop.location)
@@ -194,6 +213,10 @@ private final class Connection: Sendable {
                 ) { _ in () }
             }
             _ = try Self.rows("INSERT INTO stops_search(stops_search) VALUES ('rebuild')", in: database) { _ in () }
+            _ = try Self.rows(
+                "INSERT INTO stop_routes SELECT value, stops.rowid FROM stops, json_each(stops.routes)",
+                in: database
+            ) { _ in () }
         } catch {
             assertionFailure("Couldn't build an in-memory copy of \(name).sqlite: \(error)")
         }
@@ -216,6 +239,21 @@ private final class Connection: Sendable {
         } catch {
             assertionFailure("Couldn't read bus stops: \(error)")
             return []
+        }
+    }
+
+    func text(_ sql: String, _ parameters: [Parameter]) -> String? {
+        do {
+            return try database.withLock { database in
+                guard let database else { throw SQLiteError("The database isn't open", in: nil) }
+                return try Self.rows(sql, parameters, in: database) { row in
+                    sqlite3_column_text(row, 0).map { String(cString: $0) }
+                }
+                .first ?? nil
+            }
+        } catch {
+            assertionFailure("Couldn't read bus stops: \(error)")
+            return nil
         }
     }
 

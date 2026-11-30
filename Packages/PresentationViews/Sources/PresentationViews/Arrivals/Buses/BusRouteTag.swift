@@ -18,12 +18,14 @@ struct BusRouteTag: View {
     }
 }
 
-/// A stop's routes as wrapping tags, ending in "+N" past `limit`.
+/// A stop's routes as wrapping tags, starting with `leadingRoute` and ending in "+N" past `limit`.
 struct BusRouteTags: View {
     let routes: [String]
+    var leadingRoute: String?
     var limit = 6
 
-    private var visibleRoutes: ArraySlice<String> { routes.prefix(routes.count > limit ? limit - 1 : limit) }
+    private var orderedRoutes: [String] { routes.movingToFront(leadingRoute) }
+    private var visibleRoutes: ArraySlice<String> { orderedRoutes.prefix(routes.count > limit ? limit - 1 : limit) }
     private var hiddenRouteCount: Int { routes.count - visibleRoutes.count }
 
     var body: some View {
@@ -37,6 +39,14 @@ struct BusRouteTags: View {
                     .foregroundStyle(.secondary)
             }
         }
+    }
+}
+
+extension [String] {
+    /// The routes with `route` first, when it's one of them.
+    func movingToFront(_ route: String?) -> [String] {
+        guard let route, contains(route) else { return self }
+        return [route] + filter { $0 != route }
     }
 }
 
@@ -92,6 +102,7 @@ struct WrappingHStack: Layout {
     VStack(alignment: .leading, spacing: 12) {
         BusRouteTags(routes: ["251", "628", "688"])
         BusRouteTags(routes: ["30", "73", "91", "205", "390", "N73", "N91", "N205"])
+        BusRouteTags(routes: ["30", "73", "91", "205", "390", "N73", "N91", "N205"], leadingRoute: "N91")
     }
     .frame(width: 220, alignment: .leading)
     .padding()
