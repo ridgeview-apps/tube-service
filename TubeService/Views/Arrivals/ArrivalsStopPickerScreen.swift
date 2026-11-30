@@ -28,6 +28,7 @@ struct ArrivalsStopPickerScreen: View {
 
     private static let maxBusNearbyPlaces = 30
     private static let maxBusPlaceDistance: Double = 500
+    private static let maxBusSearchPlaces = 30
 
     @State private var searchText = ""
     @State private var isSearchPresented = false
@@ -42,7 +43,7 @@ struct ArrivalsStopPickerScreen: View {
             .searchable(
                 text: $searchText,
                 isPresented: $isSearchPresented,
-                prompt: Text(L10n.searchPrompt)
+                prompt: Text(searchPrompt)
             )
             .autocorrectionDisabled()
             .refreshable {
@@ -63,11 +64,24 @@ struct ArrivalsStopPickerScreen: View {
     }
 
     private var isShowingBuses: Bool {
-        featureFlags.isBusesEnabled && arrivalsMode == .buses && searchText.trimmed().isEmpty
+        featureFlags.isBusesEnabled && arrivalsMode == .buses
+    }
+
+    private var searchPrompt: LocalizedStringResource {
+        isShowingBuses ? L10n.searchPromptBuses : L10n.searchPrompt
     }
 
     @ViewBuilder private var selectedModeView: some View {
-        if isShowingBuses {
+        switch arrivalsMode {
+        case .trains:
+            trainsView
+        case .buses:
+            busesView
+        }
+    }
+
+    @ViewBuilder private var busesView: some View {
+        if searchText.trimmed().isEmpty {
             BusStopsView(
                 favourites: favouriteBusStops,
                 recents: recentBusStops,
@@ -77,7 +91,12 @@ struct ArrivalsStopPickerScreen: View {
                 onAction: handleBusStopsAction
             )
         } else {
-            trainsView
+            BusStopSearchResultsView(
+                searchTerm: searchText,
+                codeStops: busStopsWithSearchedCode,
+                places: busPlacesMatchingSearch,
+                onAction: handleBusStopSearchAction
+            )
         }
     }
 
@@ -89,12 +108,29 @@ struct ArrivalsStopPickerScreen: View {
         )
     }
 
-    private var nearbyBusPlaces: [NearbyBusPlace] {
+    private var nearbyBusPlaces: [BusPlace] {
         guard let coordinate = location.currentLocationCoordinate else { return [] }
         return BusStopDatabase.london.nearbyPlaces(
             to: coordinate,
             within: Self.maxBusPlaceDistance,
             limit: Self.maxBusNearbyPlaces
+        )
+    }
+
+    private var searchedBusStopCode: String? {
+        BusStop.stopCode(in: searchText)
+    }
+
+    private var busStopsWithSearchedCode: [BusStop] {
+        searchedBusStopCode.map { BusStopDatabase.london.stops(code: $0) } ?? []
+    }
+
+    private var busPlacesMatchingSearch: [BusPlace] {
+        guard searchedBusStopCode == nil else { return [] }
+        return BusStopDatabase.london.searchPlaces(
+            matching: searchText,
+            near: location.currentLocationCoordinate,
+            limit: Self.maxBusSearchPlaces
         )
     }
 
@@ -170,6 +206,8 @@ struct ArrivalsStopPickerScreen: View {
             navigator.push(.busStop(.arrivals(stop)))
         case .tappedMap:
             navigator.push(.busStop(.map))
+        case .tappedFindStop:
+            isSearchPresented = true
         case .tappedRefreshNearby:
             location.refreshCurrentLocation()
         case .tappedClearRecents:
@@ -180,6 +218,13 @@ struct ArrivalsStopPickerScreen: View {
             userPreferences.reorderFavouriteStops(stopIDs.map { .busStop(id: $0) })
         case .removeFavourites(let stopIDs):
             userPreferences.removeFavouriteStops(stopIDs.map { .busStop(id: $0) })
+        }
+    }
+
+    private func handleBusStopSearchAction(_ action: BusStopSearchResultsView.Action) {
+        switch action {
+        case .tappedStop(let stop):
+            navigator.push(.busStop(.arrivals(stop)))
         }
     }
 }

@@ -9,6 +9,7 @@ public struct BusStopsView: View {
     public enum Action: Sendable {
         case tappedStop(BusStop)
         case tappedMap
+        case tappedFindStop
         case tappedRefreshNearby
         case tappedClearRecents
         case removeRecent(BusStop.ID)
@@ -18,7 +19,7 @@ public struct BusStopsView: View {
 
     let favourites: [BusStop]
     let recents: [BusStop]
-    let nearby: [NearbyBusPlace]
+    let nearby: [BusPlace]
     let mapCenter: LocationCoordinate
     let locationAccess: LocationAccess
     let onAction: (Action) -> Void
@@ -26,11 +27,12 @@ public struct BusStopsView: View {
     private static let maxNearbyStopRows = 4
 
     @State private var editMode: EditMode = .inactive
-    @State private var expandedPlaceIDs: Set<NearbyBusPlace.ID> = []
+    @State private var expandedPlaceIDs: Set<BusPlace.ID> = []
+    @Environment(\.isSearching) private var isSearching
 
     private var canEditFavourites: Bool { !favourites.isEmpty }
 
-    private var visibleNearby: [NearbyBusPlace] { nearby.prefix(fittingStopRows: Self.maxNearbyStopRows) }
+    private var visibleNearby: [BusPlace] { nearby.prefix(fittingStopRows: Self.maxNearbyStopRows) }
 
     private var isShowingNearby: Bool {
         guard case .allowed = locationAccess.state else { return false }
@@ -40,7 +42,7 @@ public struct BusStopsView: View {
     public init(
         favourites: [BusStop],
         recents: [BusStop],
-        nearby: [NearbyBusPlace],
+        nearby: [BusPlace],
         mapCenter: LocationCoordinate,
         locationAccess: LocationAccess,
         onAction: @escaping (Action) -> Void
@@ -113,7 +115,10 @@ public struct BusStopsView: View {
     private var favouritesSection: some View {
         Section {
             if favourites.isEmpty {
-                NoFavouritesHintRow(subtitle: .arrivalsNoFavouritesBusSubtitle)
+                NoFavouritesHintRow(
+                    subtitle: .arrivalsNoFavouritesBusSubtitle,
+                    findButton: isSearching ? nil : (.arrivalsNoFavouritesBusButtonTitle, { onAction(.tappedFindStop) })
+                )
             } else {
                 ForEach(favourites) { stop in
                     FavouriteBusStopCell(stop: stop) {
@@ -178,7 +183,7 @@ public struct BusStopsView: View {
         withAnimation { onAction(.removeFavourites(removedIDs)) }
     }
 
-    private func handlePlaceAction(_ action: BusPlaceCell.Action, in place: NearbyBusPlace) {
+    private func handlePlaceAction(_ action: BusPlaceCell.Action, in place: BusPlace) {
         switch action {
         case .tappedStop(let stop):
             onAction(.tappedStop(stop))
@@ -208,7 +213,7 @@ private struct FavouriteBusStopCell: View {
 }
 
 private struct NearbyBusStopsMap: View {
-    let places: [NearbyBusPlace]
+    let places: [BusPlace]
     let center: LocationCoordinate
 
     @State private var position: MapCameraPosition = .automatic
@@ -249,7 +254,7 @@ private struct Previewer: View {
     var favouriteIDs = ["490000129D", "490000129R"]
     var recentIDs = ["490000129E"]
 
-    private var places: [NearbyBusPlace] {
+    private var places: [BusPlace] {
         BusStopDatabase.london.nearbyPlaces(to: location, within: 500, limit: placeCount)
     }
 

@@ -3,7 +3,7 @@ import Testing
 
 @testable import PresentationViews
 
-struct NearbyBusPlacesPrefixTests {
+struct BusPlacesPrefixTests {
 
     @Test
     func keepsPlacesUntilTheNextWouldPassTheLimit() {
@@ -42,10 +42,10 @@ struct NearbyBusPlacesPrefixTests {
 
     @Test
     func noPlacesGivesNoPlaces() {
-        #expect([NearbyBusPlace]().prefix(fittingStopRows: 4).isEmpty)
+        #expect([BusPlace]().prefix(fittingStopRows: 4).isEmpty)
     }
 
-    private func places(stopCounts: [Int]) -> [NearbyBusPlace] {
+    private func places(stopCounts: [Int]) -> [BusPlace] {
         stopCounts.enumerated()
             .flatMap { placeIndex, stopCount in
                 (0..<stopCount).map { stopIndex in

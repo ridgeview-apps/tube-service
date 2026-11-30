@@ -183,6 +183,17 @@
         }
       }
     },
+    "arrivals.no.favourites.bus.button.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find a stop"
+          }
+        }
+      }
+    },
     "arrivals.no.favourites.bus.subtitle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3540,6 +3551,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search stations"
+          }
+        }
+      }
+    },
+    "search.prompt.buses" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search stops"
           }
         }
       }

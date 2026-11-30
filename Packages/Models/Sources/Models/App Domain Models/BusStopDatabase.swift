@@ -31,15 +31,44 @@ public struct BusStopDatabase: Sendable {
     }
 
     /// The places whose nearest stop is within `radius` of `location`, nearest first.
-    public func nearbyPlaces(to location: LocationCoordinate, within radius: Double, limit: Int) -> [NearbyBusPlace] {
+    public func nearbyPlaces(to location: LocationCoordinate, within radius: Double, limit: Int) -> [BusPlace] {
         // A place within the radius can have stops beyond it, which must be grouped with it
-        let places = stops(within: radius + NearbyBusPlace.maxSpan, of: location).groupedByPlace()
-        return Array(places.prefix { $0.distance <= radius }.prefix(limit))
+        let places = stops(within: radius + BusPlace.maxSpan, of: location).groupedByPlace()
+        return Array(places.prefix { ($0.distance ?? .infinity) <= radius }.prefix(limit))
+    }
+
+    /// The stops with the flag's 5-digit code, usually one.
+    public func stops(code: String) -> [BusStop] {
+        connection.stops(where: "stop_code = ?", [.text(code)], orderedBy: "id")
+    }
+
+    /// The places with stops whose name, or name and area, has a word starting with each word of `query`. Name
+    /// matches come first. Then near `location`, nearest first; without one, names starting with `query`, then A–Z.
+    public func searchPlaces(matching query: String, near location: LocationCoordinate?, limit: Int) -> [BusPlace] {
+        let words = query.filter { !Self.apostrophes.contains($0) }.split { !$0.isLetter && !$0.isNumber }
+        guard !words.isEmpty else { return [] }
+        let terms = words.map { "\"\($0)\"*" }.joined(separator: " ")
+        let matchingRowIDs = "SELECT rowid FROM stops_search WHERE stops_search MATCH ?"
+        let (ordering, orderingParameters) =
+            if let location {
+                Self.distanceOrdering(from: location)
+            } else {
+                Self.startsWithOrdering(words.joined(separator: " "))
+            }
+        let stops = connection.stops(
+            where: "rowid IN (\(matchingRowIDs))",
+            [.text(terms)],
+            orderedBy: "rowid NOT IN (\(matchingRowIDs)), \(ordering)",
+            [.text("name : (\(terms))")] + orderingParameters,
+            limit: Self.maxSearchStops
+        )
+        let places = stops.map { NearbyBusStop($0, distance: location?.distance(to: $0.location)) }.groupedByPlace()
+        return Array(places.prefix(limit))
     }
 
     /// The stop across the road, when the stop's place has just one other stop.
     public func oppositeStop(of stop: BusStop) -> BusStop? {
-        let place = stops(within: NearbyBusPlace.maxSpan, of: stop.location)
+        let place = stops(within: BusPlace.maxSpan, of: stop.location)
             .groupedByPlace()
             .first { place in place.stops.contains { $0.stop.id == stop.id } }
         guard let place, place.stops.count == 2 else { return nil }
@@ -48,8 +77,7 @@ public struct BusStopDatabase: Sendable {
 
     /// The stops inside `bounds`, nearest its centre first, so a `limit` drops those at the edges.
     public func stops(in bounds: LocationBounds, limit: Int) -> [BusStop] {
-        let center = bounds.center
-        let lonScale = cos(center.lat * .pi / 180)
+        let (ordering, orderingParameters) = Self.distanceOrdering(from: bounds.center)
         return connection.stops(
             where: "lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?",
             [
@@ -58,13 +86,27 @@ public struct BusStopDatabase: Sendable {
                 .real(bounds.southWest.lon),
                 .real(bounds.northEast.lon)
             ],
-            orderedBy: "(lat - ?) * (lat - ?) + (lon - ?) * (lon - ?) * ? * ?",
-            [.real(center.lat), .real(center.lat), .real(center.lon), .real(center.lon), .real(lonScale), .real(lonScale)],
+            orderedBy: ordering,
+            orderingParameters,
             limit: limit
         )
     }
 
     private static let minimumMetresPerDegree = 110_574.0
+    private static let maxSearchStops = 200
+    private static let apostrophes: Set<Character> = ["'", "’"]
+
+    private static func distanceOrdering(from location: LocationCoordinate) -> (String, [Parameter]) {
+        let lonScale = cos(location.lat * .pi / 180)
+        return (
+            "(lat - ?) * (lat - ?) + (lon - ?) * (lon - ?) * ? * ?",
+            [.real(location.lat), .real(location.lat), .real(location.lon), .real(location.lon), .real(lonScale), .real(lonScale)]
+        )
+    }
+
+    private static func startsWithOrdering(_ text: String) -> (String, [Parameter]) {
+        ("replace(name, '''', '') NOT LIKE ?, name, locality", [.text(text + "%")])
+    }
 
     private func stops(within radius: Double, of location: LocationCoordinate) -> [NearbyBusStop] {
         let latSpan = radius / Self.minimumMetresPerDegree
@@ -80,8 +122,10 @@ public struct BusStopDatabase: Sendable {
         )
         return
             candidates
-            .map { NearbyBusStop($0, distance: location.distance(to: $0.location)) }
+            .map { (stop: $0, distance: location.distance(to: $0.location)) }
             .filter { $0.distance <= radius }
+            .sorted { $0.distance < $1.distance }
+            .map { NearbyBusStop($0.stop, distance: $0.distance) }
     }
 }
 
@@ -124,7 +168,14 @@ private final class Connection: Sendable {
         do {
             let bundled = try Self.openBundledDatabase(named: name)
             defer { sqlite3_close(bundled) }
-            let schema = try Self.rows("SELECT sql FROM sqlite_master WHERE sql IS NOT NULL", in: bundled) { row in
+            // FTS5 creates its shadow tables along with the index, so copying them too would fail
+            let schema = try Self.rows(
+                """
+                SELECT sql FROM sqlite_master WHERE sql IS NOT NULL
+                AND name NOT IN (SELECT name FROM pragma_table_list WHERE type = 'shadow')
+                """,
+                in: bundled
+            ) { row in
                 sqlite3_column_text(row, 0).map { String(cString: $0) } ?? ""
             }
 
@@ -142,6 +193,7 @@ private final class Connection: Sendable {
                     in: database
                 ) { _ in () }
             }
+            _ = try Self.rows("INSERT INTO stops_search(stops_search) VALUES ('rebuild')", in: database) { _ in () }
         } catch {
             assertionFailure("Couldn't build an in-memory copy of \(name).sqlite: \(error)")
         }
