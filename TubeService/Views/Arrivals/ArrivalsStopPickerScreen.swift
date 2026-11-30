@@ -10,7 +10,6 @@ struct ArrivalsStopPickerScreen: View {
     @Environment(Navigator.self) private var navigator
     @Environment(StationsDataStore.self) private var stations
     @Environment(LocationDataStore.self) private var location
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     @AppStorage(
         UserDefaults.Keys.userPreferences.rawValue,
@@ -34,12 +33,6 @@ struct ArrivalsStopPickerScreen: View {
     @State private var isSearchPresented = false
     @State private var arrivalsMode = ArrivalsMode.trains
 
-    // The automatic placement hides the field until you scroll on iOS 27 in compact width. In regular width the
-    // drawer spans the whole window, wider than the list's maximum width.
-    private var searchFieldPlacement: SearchFieldPlacement {
-        horizontalSizeClass == .compact ? .navigationBarDrawer(displayMode: .always) : .automatic
-    }
-
     // MARK: - Layout
 
     var body: some View {
@@ -49,7 +42,6 @@ struct ArrivalsStopPickerScreen: View {
             .searchable(
                 text: $searchText,
                 isPresented: $isSearchPresented,
-                placement: searchFieldPlacement,
                 prompt: Text(L10n.searchPrompt)
             )
             .autocorrectionDisabled()
