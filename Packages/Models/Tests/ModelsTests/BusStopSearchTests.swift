@@ -40,6 +40,20 @@ struct BusStopSearchTests {
         #expect(places.map(\.id) == ["holloway", "liverpool"])
     }
 
+    @Test(arguments: ["high barnet", "high barn"])
+    func namesWithTheWordsTogetherComeBeforeNearerNamesWithThemApart(query: String) {
+        let database = BusStopDatabase(stops: [
+            makeBusStop("whetstone", name: "Whetstone High Road / Friern Barnet Lane", metresNorth: 300),
+            makeBusStop("station", name: "High Barnet Station", metresNorth: 2_300),
+            makeBusStop("high street", name: "Barnet High Street", metresNorth: 2_800),
+            makeBusStop("union", name: "Union Street", locality: "High Barnet", metresNorth: 3_000)
+        ])
+
+        let places = database.searchPlaces(matching: query, near: testOrigin, limit: 30)
+
+        #expect(places.map(\.id) == ["station", "whetstone", "high street", "union"])
+    }
+
     @Test
     func withALocationNearestComeFirst() {
         let database = BusStopDatabase(stops: [

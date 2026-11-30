@@ -77,6 +77,8 @@ public struct BusPlace: Identifiable, Hashable, Sendable {
     /// In the order they were grouped.
     public let stops: [NearbyBusStop]
 
+    public var locality: String? { stops.first?.stop.locality }
+
     static let maxSpan: Double = 150
 }
 

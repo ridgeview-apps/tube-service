@@ -252,6 +252,17 @@
     "Bus stops" : {
 
     },
+    "bus.search.route.section.header.title %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops on route %@"
+          }
+        }
+      }
+    },
     "bus.stop.info.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3561,7 +3572,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search stops"
+            "value" : "Stop or route"
           }
         }
       }

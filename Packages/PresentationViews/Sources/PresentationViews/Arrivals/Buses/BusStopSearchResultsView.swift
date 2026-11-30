@@ -7,24 +7,21 @@ public struct BusStopSearchResultsView: View {
         case tappedStop(BusStop)
     }
 
+    public enum Results: Sendable {
+        case stopsWithCode([BusStop])
+        case stopsOnRoute(String, places: [BusPlace])
+        case nameMatches([BusPlace])
+    }
+
     let searchTerm: String
-    let codeStops: [BusStop]
-    let places: [BusPlace]
+    let results: Results
     let onAction: (Action) -> Void
 
     @State private var expandedPlaceIDs: Set<BusPlace.ID> = []
 
-    private var repeatedPlaceNames: Set<String> { places.repeatedNames }
-
-    public init(
-        searchTerm: String,
-        codeStops: [BusStop],
-        places: [BusPlace],
-        onAction: @escaping (Action) -> Void
-    ) {
+    public init(searchTerm: String, results: Results, onAction: @escaping (Action) -> Void) {
         self.searchTerm = searchTerm
-        self.codeStops = codeStops
-        self.places = places
+        self.results = results
         self.onAction = onAction
     }
 
@@ -51,10 +48,16 @@ public struct BusStopSearchResultsView: View {
                         BusPlaceCell(
                             place: place,
                             isExpanded: expandedPlaceIDs.contains(place.id),
-                            showsLocality: repeatedPlaceNames.contains(place.name)
+                            showsLocality: namesInSeveralAreas.contains(place.name),
+                            leadingRoute: route
                         ) { action in
                             handlePlaceAction(action, in: place)
                         }
+                    }
+                } header: {
+                    if let route {
+                        LineGroupSectionHeader(title: .busSearchRouteSectionHeaderTitle(route), imageName: "bus")
+                            .secondarySectionHeaderStyle()
                     }
                 }
                 .lineGroupListRowStyle()
@@ -65,6 +68,25 @@ public struct BusStopSearchResultsView: View {
             }
         }
     }
+
+    private var codeStops: [BusStop] {
+        guard case .stopsWithCode(let stops) = results else { return [] }
+        return stops
+    }
+
+    private var route: String? {
+        guard case .stopsOnRoute(let route, _) = results else { return nil }
+        return route
+    }
+
+    private var places: [BusPlace] {
+        switch results {
+        case .stopsWithCode: []
+        case .stopsOnRoute(_, let places), .nameMatches(let places): places
+        }
+    }
+
+    private var namesInSeveralAreas: Set<String> { places.namesInSeveralAreas }
 
     private func handlePlaceAction(_ action: BusPlaceCell.Action, in place: BusPlace) {
         switch action {
@@ -77,8 +99,8 @@ public struct BusStopSearchResultsView: View {
 }
 
 extension [BusPlace] {
-    var repeatedNames: Set<String> {
-        Set(Dictionary(grouping: map(\.name)) { $0 }.filter { $0.value.count > 1 }.keys)
+    var namesInSeveralAreas: Set<String> {
+        Set(Dictionary(grouping: self, by: \.name).filter { Set($0.value.map(\.locality)).count > 1 }.keys)
     }
 }
 
@@ -88,20 +110,20 @@ private struct Previewer: View {
     let searchTerm: String
     var location: LocationCoordinate? = LocationCoordinate(lat: 51.530823, lon: -0.123821)
 
-    private var stopCode: String? { BusStop.stopCode(in: searchTerm) }
-
-    private var codeStops: [BusStop] {
-        stopCode.map { BusStopDatabase.london.stops(code: $0) } ?? []
-    }
-
-    private var places: [BusPlace] {
-        guard stopCode == nil else { return [] }
-        return BusStopDatabase.london.searchPlaces(matching: searchTerm, near: location, limit: 30)
+    private var results: BusStopSearchResultsView.Results {
+        let database = BusStopDatabase.london
+        if let stopCode = BusStop.stopCode(in: searchTerm) {
+            return .stopsWithCode(database.stops(code: stopCode))
+        }
+        if let route = database.route(matching: searchTerm) {
+            return .stopsOnRoute(route, places: database.places(onRoute: route, near: location))
+        }
+        return .nameMatches(database.searchPlaces(matching: searchTerm, near: location, limit: 30))
     }
 
     var body: some View {
         NavigationStack {
-            BusStopSearchResultsView(searchTerm: searchTerm, codeStops: codeStops, places: places) { print($0) }
+            BusStopSearchResultsView(searchTerm: searchTerm, results: results) { print($0) }
                 .navigationTitle("Live arrivals")
                 .navigationBarTitleDisplayMode(.inline)
         }
@@ -122,6 +144,14 @@ private struct Previewer: View {
 
 #Preview("Stop code") {
     Previewer(searchTerm: "54174")
+}
+
+#Preview("Route 73") {
+    Previewer(searchTerm: "73", location: LocationCoordinate(lat: 51.5322, lon: -0.1058))
+}
+
+#Preview("Route 73 - location off") {
+    Previewer(searchTerm: "73", location: nil)
 }
 
 #Preview("No results") {

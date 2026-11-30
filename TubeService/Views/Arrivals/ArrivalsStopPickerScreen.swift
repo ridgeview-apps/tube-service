@@ -93,8 +93,7 @@ struct ArrivalsStopPickerScreen: View {
         } else {
             BusStopSearchResultsView(
                 searchTerm: searchText,
-                codeStops: busStopsWithSearchedCode,
-                places: busPlacesMatchingSearch,
+                results: busSearchResults,
                 onAction: handleBusStopSearchAction
             )
         }
@@ -117,21 +116,16 @@ struct ArrivalsStopPickerScreen: View {
         )
     }
 
-    private var searchedBusStopCode: String? {
-        BusStop.stopCode(in: searchText)
-    }
-
-    private var busStopsWithSearchedCode: [BusStop] {
-        searchedBusStopCode.map { BusStopDatabase.london.stops(code: $0) } ?? []
-    }
-
-    private var busPlacesMatchingSearch: [BusPlace] {
-        guard searchedBusStopCode == nil else { return [] }
-        return BusStopDatabase.london.searchPlaces(
-            matching: searchText,
-            near: location.currentLocationCoordinate,
-            limit: Self.maxBusSearchPlaces
-        )
+    private var busSearchResults: BusStopSearchResultsView.Results {
+        let database = BusStopDatabase.london
+        let coordinate = location.currentLocationCoordinate
+        if let stopCode = BusStop.stopCode(in: searchText) {
+            return .stopsWithCode(database.stops(code: stopCode))
+        }
+        if let route = database.route(matching: searchText) {
+            return .stopsOnRoute(route, places: database.places(onRoute: route, near: coordinate))
+        }
+        return .nameMatches(database.searchPlaces(matching: searchText, near: coordinate, limit: Self.maxBusSearchPlaces))
     }
 
     private var favouriteBusStops: [BusStop] {
