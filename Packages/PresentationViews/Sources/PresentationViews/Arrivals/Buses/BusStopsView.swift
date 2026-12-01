@@ -73,8 +73,13 @@ public struct BusStopsView: View {
     }
 
     @ViewBuilder private var content: some View {
-        if isSearching && !recents.isEmpty {
-            RecentStopsList(stops: recents, onAction: handleRecentsAction) { stop in
+        if isSearching {
+            RecentStopsList(
+                stops: recents,
+                emptyTitle: .searchEmptyBusesTitle,
+                emptyDescription: .searchEmptyBusesDescription,
+                onAction: handleRecentsAction
+            ) { stop in
                 Button {
                     onAction(.tappedStop(stop))
                 } label: {
@@ -135,7 +140,7 @@ public struct BusStopsView: View {
             if favourites.isEmpty {
                 NoFavouritesHintRow(
                     subtitle: .arrivalsNoFavouritesBusSubtitle,
-                    findButton: isSearching ? nil : (.arrivalsNoFavouritesBusButtonTitle, { onAction(.tappedFindStop) })
+                    onFind: { onAction(.tappedFindStop) }
                 )
             } else {
                 ForEach(favourites) { stop in
@@ -248,6 +253,10 @@ private struct Previewer: View {
 
 #Preview("Searching - recents") {
     Previewer(recentIDs: ["490000129E", "490000129D", "490000129R"], isSearchPresented: true)
+}
+
+#Preview("Searching - no recents") {
+    Previewer(recentIDs: [], isSearchPresented: true)
 }
 
 #Preview("No favourites or recents") {

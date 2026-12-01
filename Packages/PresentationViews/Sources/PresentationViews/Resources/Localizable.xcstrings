@@ -150,17 +150,6 @@
         }
       }
     },
-    "arrivals.no.favourites.bus.button.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Find a stop"
-          }
-        }
-      }
-    },
     "arrivals.no.favourites.bus.subtitle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -178,7 +167,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Find a station"
+            "value" : "Search"
           }
         }
       }
@@ -3584,6 +3573,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Updating"
+          }
+        }
+      }
+    },
+    "search.empty.buses.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type a place, route or 5-digit stop code. Stops you open will also appear here."
+          }
+        }
+      }
+    },
+    "search.empty.buses.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for a bus stop"
+          }
+        }
+      }
+    },
+    "search.empty.description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stations you open will also appear here."
+          }
+        }
+      }
+    },
+    "search.empty.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for a station"
           }
         }
       }

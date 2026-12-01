@@ -8,10 +8,24 @@ struct RecentStopsList<Stop: Identifiable, Row: View>: View {
     }
 
     let stops: [Stop]
+    let emptyTitle: LocalizedStringResource
+    let emptyDescription: LocalizedStringResource
     let onAction: (Action) -> Void
     @ViewBuilder let row: (Stop) -> Row
 
     var body: some View {
+        if stops.isEmpty {
+            ContentUnavailableView {
+                Label(emptyTitle, systemImage: "magnifyingglass")
+            } description: {
+                Text(emptyDescription)
+            }
+        } else {
+            recentsList
+        }
+    }
+
+    private var recentsList: some View {
         List {
             Section {
                 ForEach(stops) { stop in

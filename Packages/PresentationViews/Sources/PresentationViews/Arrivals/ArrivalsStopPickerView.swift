@@ -36,8 +36,7 @@ public struct ArrivalsStopPickerView: View {
 
     private var canReorderFavourites: Bool { favourites.count > 1 }
 
-    // Favourite rows can't be tapped in edit mode, so editing would leave them as dead shortcuts while searching
-    private var canEditFavourites: Bool { !favourites.isEmpty && !isSearching }
+    private var canEditFavourites: Bool { !favourites.isEmpty }
 
     private var nearby: [StopRow] {
         guard case .browse(_, _, let nearby) = content else { return [] }
@@ -82,8 +81,13 @@ public struct ArrivalsStopPickerView: View {
 
     @ViewBuilder private var contentView: some View {
         switch content {
-        case .browse(_, let recents, _) where isSearching && !recents.isEmpty:
-            RecentStopsList(stops: recents, onAction: handleRecentsAction) { row in
+        case .browse(_, let recents, _) where isSearching:
+            RecentStopsList(
+                stops: recents,
+                emptyTitle: .searchEmptyTitle,
+                emptyDescription: .searchEmptyDescription,
+                onAction: handleRecentsAction
+            ) { row in
                 stationButton(for: row)
             }
         case .browse(let favourites, _, _):
@@ -179,8 +183,7 @@ public struct ArrivalsStopPickerView: View {
     private var noFavouritesHintRow: some View {
         NoFavouritesHintRow(
             subtitle: .arrivalsNoFavouritesSubtitle,
-            // The button only activates search, so it has nothing to do once search is active
-            findButton: isSearching ? nil : (.arrivalsNoFavouritesButtonTitle, { onAction(.tappedFindStation) })
+            onFind: { onAction(.tappedFindStation) }
         )
     }
 
@@ -318,6 +321,10 @@ private let previewNearby = [
         recents: [ModelStubs.eastFinchleyStation, ModelStubs.finchleyCentralStation].map { StopRow(station: $0) },
         isSearchPresented: true
     )
+}
+
+#Preview("Searching - no recents") {
+    Previewer(recents: [], isSearchPresented: true)
 }
 
 #Preview("Nearby - expandable") {

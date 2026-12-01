@@ -3,13 +3,10 @@ import SwiftUI
 struct NoFavouritesHintRow: View {
 
     let subtitle: LocalizedStringResource
-    var findButton: (title: LocalizedStringResource, action: () -> Void)?
+    let onFind: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: "star")
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(.arrivalsNoFavouritesTitle)
                 Text(subtitle)
@@ -17,12 +14,10 @@ struct NoFavouritesHintRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            if let findButton {
-                Button(findButton.title, action: findButton.action)
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
-                    .controlSize(.small)
-            }
+            Button(.arrivalsNoFavouritesButtonTitle, action: onFind)
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .controlSize(.small)
         }
         .frame(minHeight: 52)
     }
