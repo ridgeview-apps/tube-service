@@ -9,6 +9,7 @@ struct BusStopsScreen: View {
 
     @Environment(Navigator.self) private var navigator
     @Environment(LocationDataStore.self) private var location
+    @Environment(AppDataStore.self) private var appData
 
     @AppStorage(
         UserDefaults.Keys.userPreferences.rawValue,
@@ -40,6 +41,11 @@ struct BusStopsScreen: View {
                 location.refreshCurrentLocation()
             }
             .detectsLocationChanges()
+            .onChange(of: placeQuery, initial: true) { _, newPlaceQuery in
+                if let newPlaceQuery {
+                    appData.busPlaceSearch.searchForPlaces(matching: newPlaceQuery)
+                }
+            }
     }
 
     @ViewBuilder private var content: some View {
@@ -79,7 +85,24 @@ struct BusStopsScreen: View {
         if let route = database.route(matching: searchText) {
             return .stopsOnRoute(route, places: database.places(onRoute: route, near: coordinate))
         }
-        return .nameMatches(database.searchPlaces(matching: searchText, near: coordinate, limit: Self.maxSearchPlaces))
+        return .nameMatches(
+            database.searchPlaces(matching: searchText, near: coordinate, limit: Self.maxSearchPlaces),
+            places: mapPlaces
+        )
+    }
+
+    private var placeQuery: String? {
+        let query = searchText.trimmed()
+        let isStopOrRoute = BusStop.stopCode(in: query) != nil || BusStopDatabase.london.route(matching: query) != nil
+        guard !query.isEmpty && !isStopOrRoute else { return nil }
+        return query
+    }
+
+    private var mapPlaces: [LocationName]? {
+        let placeSearch = appData.busPlaceSearch
+        let isLoadingFirstPlaces = placeSearch.results.isEmpty && placeSearch.completedQuery != placeQuery
+        guard placeQuery != nil && !isLoadingFirstPlaces else { return nil }
+        return placeSearch.results
     }
 
     private var favouriteStops: [BusStop] {
@@ -117,6 +140,8 @@ struct BusStopsScreen: View {
         switch action {
         case .tappedStop(let stop):
             navigator.push(.busStop(.arrivals(stop)))
+        case .tappedPlace(let place):
+            navigator.push(.busStop(.nearPlace(place)))
         }
     }
 }

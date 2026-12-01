@@ -40,7 +40,7 @@ import Shared
                 systemStatusAPI: StubSystemStatusAPIClient(),
                 locationManager: locationManager,
                 reverseGeocoder: StubReverseGeocoder(),
-                localSearchCompleterClient: StubLocalSearchCompleterClient(),
+                makeLocalSearchCompleterClient: { StubLocalSearchCompleterClient() },
                 userDefaults: UserDefaultsProvider(userDefaults),
                 pushNotificationEnvironment: .stub,
                 purchaseProductIDs: .stub,

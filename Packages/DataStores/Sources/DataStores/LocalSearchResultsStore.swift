@@ -22,22 +22,36 @@ public final class LocalSearchResultsStore {
         )
     )
 
+    public static let greaterLondon = MKCoordinateRegion(
+        center: .init(latitude: 51.5072, longitude: -0.1276),
+        span: .init(latitudeDelta: 0.45, longitudeDelta: 0.9)
+    )
+
     // MARK: - State
 
     private let completerClient: LocalSearchCompleterClientType
     private let searchCompleterDelegate = LocalSearchCompleterDelegate()
     private let searchRegion: MKCoordinateRegion
+    private let limitsResultsToRegion: Bool
 
     public private(set) var results: [LocationName] = []
     public private(set) var lastErrorMessage: String?
+    /// The query that `results` answer, or `nil` while the latest query is still loading.
+    public private(set) var completedQuery: String?
 
     public init(
         completerClient: LocalSearchCompleterClientType = MKLocalSearchCompleter(),
-        searchRegion: MKCoordinateRegion? = nil
+        searchRegion: MKCoordinateRegion? = nil,
+        limitsResultsToRegion: Bool = false
     ) {
         self.completerClient = completerClient
         self.searchRegion = searchRegion ?? Self.london
+        self.limitsResultsToRegion = limitsResultsToRegion
         completerClient.resultTypes = [.pointOfInterest, .address]
+        if limitsResultsToRegion {
+            completerClient.region = self.searchRegion
+            completerClient.regionPriority = .required
+        }
 
         searchCompleterDelegate.onAction = { [weak self] action in
             self?.handleLocalSearchCompleterDelegateAction(action)
@@ -48,7 +62,7 @@ public final class LocalSearchResultsStore {
     // MARK: - Actions
 
     public func searchForPlaces(matching searchTerm: String) {
-        results = []
+        completedQuery = nil
         completerClient.cancel()
         completerClient.queryFragment = searchTerm
     }
@@ -59,6 +73,9 @@ public final class LocalSearchResultsStore {
         request = MKLocalSearch.Request()
         request.naturalLanguageQuery = [searchResult.title, searchResult.subtitle].joined(separator: " ")
         request.region = searchRegion
+        if limitsResultsToRegion {
+            request.regionPriority = .required
+        }
 
         let search = MKLocalSearch(request: request)
 
@@ -77,8 +94,11 @@ public final class LocalSearchResultsStore {
         case .didUpdateResults:
             lastErrorMessage = nil
             results = completerClient.searchResults.removingDuplicates()
+            completedQuery = completerClient.queryFragment
         case .didFailWithError(let error):
             lastErrorMessage = error.localizedDescription
+            results = []
+            completedQuery = completerClient.queryFragment
         }
     }
 }

@@ -18,7 +18,7 @@ import Foundation
                 systemStatusAPI: StubSystemStatusAPIClient(),
                 locationManager: locationManager,
                 reverseGeocoder: StubReverseGeocoder(),
-                localSearchCompleterClient: StubLocalSearchCompleterClient(),
+                makeLocalSearchCompleterClient: { StubLocalSearchCompleterClient() },
                 userDefaults: .stub,
                 pushNotificationEnvironment: .stub,
                 purchaseProductIDs: .stub

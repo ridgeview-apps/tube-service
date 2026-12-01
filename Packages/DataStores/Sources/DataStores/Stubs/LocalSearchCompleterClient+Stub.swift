@@ -9,6 +9,8 @@ import Models
 
         public var queryFragment: String = ""
         public var resultTypes: MKLocalSearchCompleter.ResultType = []
+        public var region = MKCoordinateRegion()
+        public var regionPriority = MKLocalSearchRegionPriority.default
         public var searchResults: [LocationName] = []
 
         public func cancel() {}

@@ -13,7 +13,8 @@ final class AppDataStore {
     private(set) var stations: StationsDataStore
     private(set) var busStops: BusStopsDataStore
     private(set) var location: LocationDataStore
-    private(set) var localSearchResults: LocalSearchResultsStore
+    private(set) var journeyPlannerPlaceSearch: LocalSearchResultsStore
+    private(set) var busPlaceSearch: LocalSearchResultsStore
     private(set) var systemStatus: SystemStatusDataStore
     private(set) var purchases: PurchaseStore
     private(set) var notifications: NotificationsDataStore
@@ -53,8 +54,13 @@ final class AppDataStore {
             geocoder: dependencies.reverseGeocoder,
             now: now
         )
-        let localSearchResults = LocalSearchResultsStore(completerClient: dependencies.localSearchCompleterClient)
-        self.localSearchResults = localSearchResults
+        let journeyPlannerPlaceSearch = LocalSearchResultsStore(completerClient: dependencies.makeLocalSearchCompleterClient())
+        self.journeyPlannerPlaceSearch = journeyPlannerPlaceSearch
+        self.busPlaceSearch = LocalSearchResultsStore(
+            completerClient: dependencies.makeLocalSearchCompleterClient(),
+            searchRegion: LocalSearchResultsStore.greaterLondon,
+            limitsResultsToRegion: true
+        )
         self.systemStatus = SystemStatusDataStore(
             systemStatusAPI: dependencies.systemStatusAPI,
             now: now
@@ -66,7 +72,7 @@ final class AppDataStore {
         )
         self.journeyPlanner = JourneyPlannerStore(
             tflAPI: dependencies.tflAPI,
-            localSearchResults: localSearchResults,
+            localSearchResults: journeyPlannerPlaceSearch,
             now: now
         )
     }
