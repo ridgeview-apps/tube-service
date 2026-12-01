@@ -100,10 +100,11 @@ struct BusPlaceCell: View {
     private var placeTitle: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(place.name)
-                .font(.headline)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.secondary)
             if let locality {
                 Text(locality)
-                    .font(.subheadline)
+                    .font(.footnote)
                     .foregroundStyle(Color.secondary)
             }
         }
@@ -154,6 +155,10 @@ struct BusPlaceCell: View {
                 BusRouteTags(routes: stop.routes, leadingRoute: leadingRoute)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
         }
     }
 }
