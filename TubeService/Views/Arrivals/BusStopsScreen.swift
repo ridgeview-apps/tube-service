@@ -10,6 +10,7 @@ struct BusStopsScreen: View {
     @Environment(Navigator.self) private var navigator
     @Environment(LocationDataStore.self) private var location
     @Environment(AppDataStore.self) private var appData
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     @AppStorage(
         UserDefaults.Keys.userPreferences.rawValue,
@@ -33,6 +34,7 @@ struct BusStopsScreen: View {
             .searchable(
                 text: $searchText,
                 isPresented: $isSearchPresented,
+                placement: .alwaysVisible(in: horizontalSizeClass),
                 prompt: Text(L10n.searchPromptBuses)
             )
             .autocorrectionDisabled()
