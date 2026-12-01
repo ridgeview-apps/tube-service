@@ -19,7 +19,7 @@ struct BusStopsNearPlaceScreen: View {
     // MARK: - Layout
 
     var body: some View {
-        BusStopsNearPlaceView(placeName: place.title, status: status, onAction: handleAction)
+        BusStopsNearPlaceView(status: status, onAction: handleAction)
             .navigationTitle(place.title)
             .navigationSubtitle(place.subtitle)
             .navigationBarTitleDisplayMode(.inline)
@@ -39,7 +39,7 @@ struct BusStopsNearPlaceScreen: View {
                 within: Self.maxPlaceDistance,
                 limit: Self.maxPlaces
             )
-            status = .loaded(center: center, places: places)
+            status = .loaded(BusStopMapView.Place(name: place, coordinate: center), places: places)
         } catch is CancellationError {
             return
         } catch {
@@ -51,6 +51,9 @@ struct BusStopsNearPlaceScreen: View {
         switch action {
         case .tappedStop(let stop):
             navigator.push(.busStop(.arrivals(stop)))
+        case .tappedMap:
+            guard case .loaded(let mapPlace, _) = status else { return }
+            navigator.push(.busStop(.map(around: mapPlace)))
         case .tappedRetry:
             Task { await loadStops() }
         }

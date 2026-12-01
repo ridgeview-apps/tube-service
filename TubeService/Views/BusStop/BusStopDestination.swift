@@ -1,10 +1,11 @@
 import Models
+import PresentationViews
 import SwiftUI
 
 enum BusStopDestination: Hashable {
     case arrivals(BusStop)
     case info(BusStop)
-    case map
+    case map(around: BusStopMapView.Place?)
     case nearPlace(LocationName)
 
     @MainActor
@@ -15,8 +16,8 @@ enum BusStopDestination: Hashable {
             BusStopArrivalsScreen(stop: stop)
         case .info(let stop):
             BusStopInfoScreen(stop: stop)
-        case .map:
-            BusStopMapScreen()
+        case .map(let place):
+            BusStopMapScreen(place: place)
         case .nearPlace(let place):
             BusStopsNearPlaceScreen(place: place)
         }

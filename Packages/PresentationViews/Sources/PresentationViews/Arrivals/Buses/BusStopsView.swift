@@ -89,26 +89,7 @@ public struct BusStopsView: View {
     }
 
     private var mapRow: some View {
-        NearbyBusStopsMap(places: visibleNearby, center: mapCenter)
-            .frame(height: 160)
-            .overlay {
-                Button {
-                    onAction(.tappedMap)
-                } label: {
-                    Color.clear
-                        .contentShape(.rect)
-                        .overlay(alignment: .topTrailing) {
-                            Image(systemName: "arrow.up.left.and.arrow.down.right")
-                                .font(.footnote.weight(.semibold))
-                                .padding(8)
-                                .glassEffect(.regular, in: .circle)
-                                .padding(8)
-                        }
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text(.busStopMapButtonTitle))
-            }
-            .navigationTransitionSource(.busStopMap)
+        NearbyBusStopsMap(places: visibleNearby, center: mapCenter) { onAction(.tappedMap) }
             .listRowInsets(EdgeInsets())
     }
 

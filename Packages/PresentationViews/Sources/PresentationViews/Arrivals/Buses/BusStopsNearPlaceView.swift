@@ -5,23 +5,22 @@ public struct BusStopsNearPlaceView: View {
 
     public enum Action: Sendable {
         case tappedStop(BusStop)
+        case tappedMap
         case tappedRetry
     }
 
     public enum Status: Sendable {
         case loading
         case failed
-        case loaded(center: LocationCoordinate, places: [BusPlace])
+        case loaded(BusStopMapView.Place, places: [BusPlace])
     }
 
-    let placeName: String
     let status: Status
     let onAction: (Action) -> Void
 
     @State private var expandedPlaceIDs: Set<BusPlace.ID> = []
 
-    public init(placeName: String, status: Status, onAction: @escaping (Action) -> Void) {
-        self.placeName = placeName
+    public init(status: Status, onAction: @escaping (Action) -> Void) {
         self.status = status
         self.onAction = onAction
     }
@@ -48,16 +47,15 @@ public struct BusStopsNearPlaceView: View {
                 }
                 .buttonStyle(.borderedProminent)
             }
-        case .loaded(let center, let places):
-            stopsList(center: center, places: places)
+        case .loaded(let place, let places):
+            stopsList(around: place, places: places)
         }
     }
 
-    private func stopsList(center: LocationCoordinate, places: [BusPlace]) -> some View {
+    private func stopsList(around place: BusStopMapView.Place, places: [BusPlace]) -> some View {
         List {
             Section {
-                NearbyBusStopsMap(places: places, center: center, centerTitle: placeName)
-                    .frame(height: 160)
+                NearbyBusStopsMap(places: places, center: place.coordinate, place: place) { onAction(.tappedMap) }
                     .listRowInsets(EdgeInsets())
                 if places.isEmpty {
                     Text(.busPlaceNoStopsTitle)
@@ -95,12 +93,15 @@ private struct Previewer: View {
 
     private var status: BusStopsNearPlaceView.Status {
         guard let center else { return .failed }
-        return .loaded(center: center, places: BusStopDatabase.london.nearbyPlaces(to: center, within: 500, limit: 30))
+        return .loaded(
+            BusStopMapView.Place(name: LocationName(title: placeName, subtitle: ""), coordinate: center),
+            places: BusStopDatabase.london.nearbyPlaces(to: center, within: 500, limit: 30)
+        )
     }
 
     var body: some View {
         NavigationStack {
-            BusStopsNearPlaceView(placeName: placeName, status: status) { print($0) }
+            BusStopsNearPlaceView(status: status) { print($0) }
                 .navigationTitle(placeName)
                 .navigationBarTitleDisplayMode(.inline)
         }
