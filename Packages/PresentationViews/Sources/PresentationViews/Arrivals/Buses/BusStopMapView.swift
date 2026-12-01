@@ -1,4 +1,3 @@
-import MapKit
 import Models
 import SwiftUI
 
@@ -25,180 +24,53 @@ public struct BusStopMapView: View {
         }
     }
 
+    let center: LocationCoordinate
     let place: Place?
     let pins: Pins
     let onAction: (Action) -> Void
 
-    @State private var position: MapCameraPosition
-    @State private var selectedStopID: BusStop.ID?
-    @State private var camera: MapCamera?
-    @State private var cardFrame: CGRect = .zero
-
     static let initialSpan: Double = 800
-    private static let pinClearance: CGFloat = 32
-    private var stops: [BusStop] {
-        guard case .stops(let stops) = pins else { return [] }
-        return stops
-    }
 
-    private var selectedStop: BusStop? {
-        stops.first { $0.id == selectedStopID }
+    private var mapPins: MapPins<BusStop> {
+        switch pins {
+        case .stops(let stops): .stops(stops)
+        case .zoomedOut: .zoomedOut
+        }
     }
 
     public init(center: LocationCoordinate, place: Place? = nil, pins: Pins, onAction: @escaping (Action) -> Void) {
+        self.center = center
         self.place = place
         self.pins = pins
         self.onAction = onAction
-        let region = MKCoordinateRegion(
-            center: center.toCLLocation().coordinate,
-            latitudinalMeters: Self.initialSpan,
-            longitudinalMeters: Self.initialSpan
-        )
-        _position = State(initialValue: .region(region))
     }
 
     public var body: some View {
-        MapReader { proxy in
-            Map(position: $position, selection: $selectedStopID) {
-                UserAnnotation()
-                if let place {
-                    Marker(place.name.title, coordinate: place.coordinate.toCLLocation().coordinate)
-                }
-                ForEach(stops) { stop in
-                    BusStopPin(stop: stop, isSelected: stop.id == selectedStopID)
-                        .tag(stop.id)
-                }
-            }
-            .mapStyle(.standard(pointsOfInterest: .excludingAll))
-            .mapControls {
-                MapUserLocationButton()
-                MapCompass()
-            }
-            .onMapCameraChange(frequency: .onEnd) { context in
-                camera = context.camera
-                onAction(.changedVisibleArea(LocationBounds(context.region)))
-            }
-            .safeAreaInset(edge: .top) {
-                if pins == .zoomedOut {
-                    zoomInButton
-                }
-            }
-            .overlay(alignment: .bottom) {
-                ZStack {
-                    if let selectedStop {
-                        stopCard(for: selectedStop)
-                            .id(selectedStop.id)
-                    }
-                }
-                .animation(.snappy, value: selectedStop?.id)
-                .onGeometryChange(for: CGRect.self) { geometry in
-                    geometry.frame(in: .global)
-                } action: { frame in
-                    cardFrame = frame
-                }
-            }
-            .onChange(of: selectedStopID) {
-                revealSelectedStop(with: proxy)
-            }
-            .onChange(of: cardFrame) {
-                revealSelectedStop(with: proxy)
-            }
-            .sensoryFeedback(.selection, trigger: selectedStopID) { _, newStopID in
-                newStopID != nil
-            }
+        StopMapView(
+            center: center,
+            place: place,
+            pins: mapPins,
+            initialSpan: Self.initialSpan,
+            zoomInTitle: .busStopMapZoomIn,
+            onAction: handleAction
+        ) { stop, isSelected in
+            BusStopPin(stop: stop, isSelected: isSelected)
+        } card: { stop in
+            BusStopCell(stop: stop)
         }
     }
 
-    private func revealSelectedStop(with proxy: MapProxy) {
-        // MapProxy's conversions to a named space come out offset from SwiftUI's frames; .global agrees.
-        let space = GlobalCoordinateSpace.global
-        guard let selectedStop, var camera, !cardFrame.isEmpty,
-            let pinPoint = proxy.convert(selectedStop.location.toCLLocation().coordinate, to: space),
-            let distance = BusStopCardReveal.distance(
-                pinAt: pinPoint.y,
-                aboveCardAt: cardFrame.minY,
-                clearance: Self.pinClearance
-            ),
-            let centrePoint = proxy.convert(camera.centerCoordinate, to: space),
-            let revealingCentre = proxy.convert(
-                CGPoint(x: centrePoint.x, y: centrePoint.y + distance),
-                from: space
-            )
-        else { return }
-        camera.centerCoordinate = revealingCentre
-        withAnimation(.snappy) {
-            position = .camera(camera)
-        }
-    }
-
-    private var zoomInButton: some View {
-        Button(action: zoomIn) {
-            Label {
-                Text(.busStopMapZoomIn)
-            } icon: {
-                Image(systemName: "plus.magnifyingglass")
-            }
-            .font(.subheadline)
-            .fontWeight(.semibold)
-            .foregroundStyle(.tint)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .contentShape(.capsule)
-        }
-        .buttonStyle(.plain)
-        .glassEffect(.regular.interactive())
-        .padding(.top, 8)
-    }
-
-    private func zoomIn() {
-        guard let camera else { return }
-        let region = MKCoordinateRegion(
-            center: camera.centerCoordinate,
-            latitudinalMeters: Self.initialSpan,
-            longitudinalMeters: Self.initialSpan
-        )
-        withAnimation(.snappy) {
-            position = .region(region)
-        }
-    }
-
-    private func stopCard(for stop: BusStop) -> some View {
-        Button {
+    private func handleAction(_ action: StopMapView<BusStop, BusStopPin, BusStopCell>.Action) {
+        switch action {
+        case .changedVisibleArea(let bounds):
+            onAction(.changedVisibleArea(bounds))
+        case .tappedStop(let stop):
             onAction(.tappedStop(stop))
-        } label: {
-            HStack(spacing: 12) {
-                BusStopCell(stop: stop)
-                Image(systemName: "chevron.forward")
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
-            .padding()
-            .contentShape(.rect)
         }
-        .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 24))
-        .padding()
-        .transition(.move(edge: .bottom).combined(with: .opacity))
     }
 }
 
-enum BusStopCardReveal {
-    static func distance(pinAt pinY: CGFloat, aboveCardAt cardTop: CGFloat, clearance: CGFloat) -> CGFloat? {
-        let lowestClearY = cardTop - clearance
-        guard pinY > lowestClearY else { return nil }
-        return pinY - lowestClearY
-    }
-}
-
-private extension LocationBounds {
-    init(_ region: MKCoordinateRegion) {
-        self.init(
-            center: LocationCoordinate(lat: region.center.latitude, lon: region.center.longitude),
-            latitudeDelta: region.span.latitudeDelta,
-            longitudeDelta: region.span.longitudeDelta
-        )
-    }
-}
+extension BusStop: MapStop {}
 
 // MARK: - Previews
 
