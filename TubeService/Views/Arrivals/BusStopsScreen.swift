@@ -20,7 +20,6 @@ struct BusStopsScreen: View {
     private static let maxRecents = 3
     private static let maxNearbyPlaces = 30
     private static let maxPlaceDistance: Double = 500
-    private static let maxSearchPlaces = 30
 
     @State private var searchText = ""
     @State private var isSearchPresented = false
@@ -85,10 +84,7 @@ struct BusStopsScreen: View {
         if let route = database.route(matching: searchText) {
             return .stopsOnRoute(route, places: database.places(onRoute: route, near: coordinate))
         }
-        return .nameMatches(
-            database.searchPlaces(matching: searchText, near: coordinate, limit: Self.maxSearchPlaces),
-            places: mapPlaces
-        )
+        return .places(mapPlaces)
     }
 
     private var placeQuery: String? {

@@ -11,8 +11,8 @@ public struct BusStopSearchResultsView: View {
     public enum Results: Sendable {
         case stopsWithCode([BusStop])
         case stopsOnRoute(String, places: [BusPlace])
-        /// `places` is `nil` while place search is still loading.
-        case nameMatches([BusPlace], places: [LocationName]?)
+        /// `nil` while place search is still loading.
+        case places([LocationName]?)
     }
 
     let searchTerm: String
@@ -103,12 +103,12 @@ public struct BusStopSearchResultsView: View {
     }
 
     private var mapPlaces: [LocationName] {
-        guard case .nameMatches(_, let places?) = results else { return [] }
+        guard case .places(let places?) = results else { return [] }
         return places
     }
 
     private var isLoadingMapPlaces: Bool {
-        guard case .nameMatches(_, .none) = results else { return false }
+        guard case .places(.none) = results else { return false }
         return true
     }
 
@@ -123,10 +123,8 @@ public struct BusStopSearchResultsView: View {
     }
 
     private var places: [BusPlace] {
-        switch results {
-        case .stopsWithCode: []
-        case .stopsOnRoute(_, let places), .nameMatches(let places, _): places
-        }
+        guard case .stopsOnRoute(_, let places) = results else { return [] }
+        return places
     }
 
     private var namesInSeveralAreas: Set<String> { places.namesInSeveralAreas }
@@ -162,7 +160,7 @@ private struct Previewer: View {
         if let route = database.route(matching: searchTerm) {
             return .stopsOnRoute(route, places: database.places(onRoute: route, near: location))
         }
-        return .nameMatches(database.searchPlaces(matching: searchTerm, near: location, limit: 30), places: mapPlaces)
+        return .places(mapPlaces)
     }
 
     var body: some View {
@@ -174,15 +172,7 @@ private struct Previewer: View {
     }
 }
 
-#Preview("Holloway Road") {
-    Previewer(searchTerm: "holloway road", location: LocationCoordinate(lat: 51.5526, lon: -0.1132))
-}
-
-#Preview("Abbey Road - location off") {
-    Previewer(searchTerm: "abbey road", location: nil)
-}
-
-#Preview("King's Cross") {
+#Preview("Places") {
     Previewer(
         searchTerm: "kings cross",
         mapPlaces: [
@@ -192,11 +182,8 @@ private struct Previewer: View {
     )
 }
 
-#Preview("Places only") {
-    Previewer(
-        searchTerm: "british library",
-        mapPlaces: [LocationName(title: "The British Library", subtitle: "96 Euston Road, London, NW1 2DB, England")]
-    )
+#Preview("Places loading") {
+    Previewer(searchTerm: "kings cross", mapPlaces: nil)
 }
 
 #Preview("Stop code") {

@@ -42,32 +42,6 @@ public struct BusStopDatabase: Sendable {
         connection.stops(where: "stop_code = ?", [.text(code)], orderedBy: "id")
     }
 
-    /// The places with stops whose name, or name and area, has a word starting with each word of `query`. Names with
-    /// the words together and in order come first, then other name matches. Then near `location`, nearest first;
-    /// without one, names starting with `query`, then A–Z.
-    public func searchPlaces(matching query: String, near location: LocationCoordinate?, limit: Int) -> [BusPlace] {
-        let words = query.filter { !Self.apostrophes.contains($0) }.split { !$0.isLetter && !$0.isNumber }
-        guard !words.isEmpty else { return [] }
-        let terms = words.map { "\"\($0)\"*" }.joined(separator: " ")
-        let phrase = "\"\(words.joined(separator: " "))\"*"
-        let matchingRowIDs = "SELECT rowid FROM stops_search WHERE stops_search MATCH ?"
-        let (ordering, orderingParameters) =
-            if let location {
-                Self.distanceOrdering(from: location)
-            } else {
-                Self.startsWithOrdering(words.joined(separator: " "))
-            }
-        let stops = connection.stops(
-            where: "rowid IN (\(matchingRowIDs))",
-            [.text(terms)],
-            orderedBy: "rowid NOT IN (\(matchingRowIDs)), rowid NOT IN (\(matchingRowIDs)), \(ordering)",
-            [.text("name : (\(phrase))"), .text("name : (\(terms))")] + orderingParameters,
-            limit: Self.maxSearchStops
-        )
-        let places = stops.map { NearbyBusStop($0, distance: location?.distance(to: $0.location)) }.groupedByPlace()
-        return Array(places.prefix(limit))
-    }
-
     /// The route named exactly `text`, ignoring case, as it's displayed, e.g. "N73" for "n73".
     public func route(matching text: String) -> String? {
         let trimmed = text.trimmingCharacters(in: .whitespaces)
@@ -114,8 +88,6 @@ public struct BusStopDatabase: Sendable {
     }
 
     private static let minimumMetresPerDegree = 110_574.0
-    private static let maxSearchStops = 200
-    private static let apostrophes: Set<Character> = ["'", "’"]
 
     private static func distanceOrdering(from location: LocationCoordinate) -> (String, [Parameter]) {
         let lonScale = cos(location.lat * .pi / 180)
@@ -123,10 +95,6 @@ public struct BusStopDatabase: Sendable {
             "(lat - ?) * (lat - ?) + (lon - ?) * (lon - ?) * ? * ?",
             [.real(location.lat), .real(location.lat), .real(location.lon), .real(location.lon), .real(lonScale), .real(lonScale)]
         )
-    }
-
-    private static func startsWithOrdering(_ text: String) -> (String, [Parameter]) {
-        ("replace(name, '''', '') NOT LIKE ?, name, locality", [.text(text + "%")])
     }
 
     private func stops(within radius: Double, of location: LocationCoordinate) -> [NearbyBusStop] {
@@ -189,14 +157,7 @@ private final class Connection: Sendable {
         do {
             let bundled = try Self.openBundledDatabase(named: name)
             defer { sqlite3_close(bundled) }
-            // FTS5 creates its shadow tables along with the index, so copying them too would fail
-            let schema = try Self.rows(
-                """
-                SELECT sql FROM sqlite_master WHERE sql IS NOT NULL
-                AND name NOT IN (SELECT name FROM pragma_table_list WHERE type = 'shadow')
-                """,
-                in: bundled
-            ) { row in
+            let schema = try Self.rows("SELECT sql FROM sqlite_master WHERE sql IS NOT NULL", in: bundled) { row in
                 sqlite3_column_text(row, 0).map { String(cString: $0) } ?? ""
             }
 
@@ -214,7 +175,6 @@ private final class Connection: Sendable {
                     in: database
                 ) { _ in () }
             }
-            _ = try Self.rows("INSERT INTO stops_search(stops_search) VALUES ('rebuild')", in: database) { _ in () }
             _ = try Self.rows(
                 "INSERT INTO stop_routes SELECT value, stops.rowid FROM stops, json_each(stops.routes)",
                 in: database
