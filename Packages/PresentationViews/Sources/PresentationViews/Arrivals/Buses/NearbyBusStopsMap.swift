@@ -5,7 +5,8 @@ import SwiftUI
 struct NearbyBusStopsMap: View {
     let places: [BusPlace]
     let center: LocationCoordinate
-    var centerTitle: String?
+    var place: BusStopMapView.Place?
+    let onTap: () -> Void
 
     @State private var position: MapCameraPosition = .automatic
 
@@ -23,8 +24,8 @@ struct NearbyBusStopsMap: View {
     var body: some View {
         // Scrolling the list over a draggable map would keep catching the map instead
         Map(position: $position, interactionModes: []) {
-            if let centerTitle {
-                Marker(centerTitle, coordinate: center.toCLLocation().coordinate)
+            if let place {
+                Marker(place.name.title, coordinate: place.coordinate.toCLLocation().coordinate)
             } else {
                 UserAnnotation()
             }
@@ -37,5 +38,22 @@ struct NearbyBusStopsMap: View {
         .onChange(of: preferredPosition, initial: true) {
             position = preferredPosition
         }
+        .frame(height: 160)
+        .overlay {
+            Button(action: onTap) {
+                Color.clear
+                    .contentShape(.rect)
+                    .overlay(alignment: .topTrailing) {
+                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                            .font(.footnote.weight(.semibold))
+                            .padding(8)
+                            .glassEffect(.regular, in: .circle)
+                            .padding(8)
+                    }
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(.busStopMapButtonTitle))
+        }
+        .navigationTransitionSource(.busStopMap(around: place?.name))
     }
 }

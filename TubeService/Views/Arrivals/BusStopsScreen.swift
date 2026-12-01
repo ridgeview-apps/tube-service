@@ -116,7 +116,7 @@ struct BusStopsScreen: View {
         case .tappedStop(let stop):
             navigator.push(.busStop(.arrivals(stop)))
         case .tappedMap:
-            navigator.push(.busStop(.map))
+            navigator.push(.busStop(.map(around: nil)))
         case .tappedFindStop:
             isSearchPresented = true
         case .tappedRefreshNearby:

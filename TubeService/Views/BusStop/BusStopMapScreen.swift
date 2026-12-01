@@ -6,6 +6,8 @@ import SwiftUI
 @MainActor
 struct BusStopMapScreen: View {
 
+    let place: BusStopMapView.Place?
+
     @Environment(Navigator.self) private var navigator
     @Environment(LocationDataStore.self) private var location
 
@@ -20,14 +22,15 @@ struct BusStopMapScreen: View {
 
     var body: some View {
         BusStopMapView(
-            center: location.currentLocationCoordinate ?? Self.centralLondon,
+            center: place?.coordinate ?? location.currentLocationCoordinate ?? Self.centralLondon,
+            place: place,
             pins: pins,
             onAction: handleAction
         )
         .navigationTitle(Text(L10n.busStopMapTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { CloseToolbarItem() }
-        .zoomTransition(from: .busStopMap)
+        .zoomTransition(from: .busStopMap(around: place?.name))
     }
 
     private func handleAction(_ action: BusStopMapView.Action) {
@@ -56,7 +59,7 @@ struct BusStopMapScreen: View {
 #if DEBUG
     #Preview {
         PreviewEnvironment(withNavigationHost: true) {
-            BusStopMapScreen()
+            BusStopMapScreen(place: nil)
         }
     }
 #endif

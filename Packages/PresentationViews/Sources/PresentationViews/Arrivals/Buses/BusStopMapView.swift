@@ -15,6 +15,17 @@ public struct BusStopMapView: View {
         case zoomedOut
     }
 
+    public struct Place: Hashable, Sendable {
+        public let name: LocationName
+        public let coordinate: LocationCoordinate
+
+        public init(name: LocationName, coordinate: LocationCoordinate) {
+            self.name = name
+            self.coordinate = coordinate
+        }
+    }
+
+    let place: Place?
     let pins: Pins
     let onAction: (Action) -> Void
 
@@ -34,7 +45,8 @@ public struct BusStopMapView: View {
         stops.first { $0.id == selectedStopID }
     }
 
-    public init(center: LocationCoordinate, pins: Pins, onAction: @escaping (Action) -> Void) {
+    public init(center: LocationCoordinate, place: Place? = nil, pins: Pins, onAction: @escaping (Action) -> Void) {
+        self.place = place
         self.pins = pins
         self.onAction = onAction
         let region = MKCoordinateRegion(
@@ -49,6 +61,9 @@ public struct BusStopMapView: View {
         MapReader { proxy in
             Map(position: $position, selection: $selectedStopID) {
                 UserAnnotation()
+                if let place {
+                    Marker(place.name.title, coordinate: place.coordinate.toCLLocation().coordinate)
+                }
                 ForEach(stops) { stop in
                     BusStopPin(stop: stop, isSelected: stop.id == selectedStopID)
                         .tag(stop.id)
