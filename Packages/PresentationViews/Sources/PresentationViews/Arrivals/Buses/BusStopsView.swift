@@ -24,7 +24,12 @@ public struct BusStopsView: View {
     let locationAccess: LocationAccess
     let onAction: (Action) -> Void
 
+    private enum ScrollTarget {
+        case map
+    }
+
     private static let maxNearbyStopRows = 4
+    private static let mapScrollDuration: Duration = .seconds(0.35)
 
     @State private var editMode: EditMode = .inactive
     @State private var expandedPlaceIDs: Set<BusPlace.ID> = []
@@ -56,27 +61,29 @@ public struct BusStopsView: View {
     }
 
     public var body: some View {
-        List {
-            favouritesSection
-            NearbySection(
-                title: .searchNearbySectionTitle,
-                locationAccess: locationAccess,
-                isEmpty: nearby.isEmpty,
-                stopKind: .busStops,
-                onRefresh: { onAction(.tappedRefreshNearby) }
-            ) {
-                mapRow
-            } rows: {
-                ForEach(visibleNearby) { place in
-                    BusPlaceCell(place: place, isExpanded: expandedPlaceIDs.contains(place.id)) { action in
-                        handlePlaceAction(action, in: place)
+        ScrollViewReader { proxy in
+            List {
+                favouritesSection
+                NearbySection(
+                    title: .searchNearbySectionTitle,
+                    locationAccess: locationAccess,
+                    isEmpty: nearby.isEmpty,
+                    stopKind: .busStops,
+                    onRefresh: { onAction(.tappedRefreshNearby) }
+                ) {
+                    mapRow
+                } rows: {
+                    ForEach(visibleNearby) { place in
+                        BusPlaceCell(place: place, isExpanded: expandedPlaceIDs.contains(place.id)) { action in
+                            handlePlaceAction(action, in: place)
+                        }
                     }
                 }
+                if isShowingNearby {
+                    NearbyMapButton { showMap(scrollingWith: proxy) }
+                }
+                recentsSection
             }
-            if isShowingNearby {
-                NearbyMapButton { onAction(.tappedMap) }
-            }
-            recentsSection
         }
         .onChange(of: Set(nearby.map(\.id))) {
             expandedPlaceIDs = []
@@ -91,6 +98,18 @@ public struct BusStopsView: View {
     private var mapRow: some View {
         NearbyBusStopsMap(places: visibleNearby, center: mapCenter) { onAction(.tappedMap) }
             .listRowInsets(EdgeInsets())
+            .id(ScrollTarget.map)
+    }
+
+    private func showMap(scrollingWith proxy: ScrollViewProxy) {
+        withAnimation {
+            proxy.scrollTo(ScrollTarget.map)
+        }
+        // withAnimation's completion fires before a List's scroll finishes, so wait for it instead
+        Task {
+            try? await Task.sleep(for: Self.mapScrollDuration)
+            onAction(.tappedMap)
+        }
     }
 
     private var favouritesSection: some View {

@@ -2,15 +2,31 @@ import SwiftUI
 
 struct BusStopTile: View {
     let letter: String?
+    let isOutlined: Bool
 
     @ScaledMetric private var size: CGFloat
 
-    init(letter: String?, size: CGFloat = 30) {
+    private var outlineWidth: CGFloat { isOutlined ? size * 0.08 : 0 }
+
+    init(letter: String?, size: CGFloat = 30, isOutlined: Bool = false) {
         self.letter = letter
+        self.isOutlined = isOutlined
         self._size = ScaledMetric(wrappedValue: size, relativeTo: .subheadline)
     }
 
     var body: some View {
+        tile
+            .padding(outlineWidth)
+            .background {
+                if isOutlined {
+                    RoundedRectangle(cornerRadius: size * 0.25 + outlineWidth, style: .continuous)
+                        .fill(.white)
+                }
+            }
+            .accessibilityHidden(true)
+    }
+
+    private var tile: some View {
         RoundedRectangle(cornerRadius: size * 0.25, style: .continuous)
             .fill(Color.bus)
             .frame(width: size, height: size)
@@ -26,7 +42,6 @@ struct BusStopTile: View {
                 }
                 .foregroundStyle(.white)
             }
-            .accessibilityHidden(true)
     }
 }
 
@@ -35,6 +50,8 @@ struct BusStopTile: View {
         BusStopTile(letter: "H")
         BusStopTile(letter: "HA")
         BusStopTile(letter: nil)
+        BusStopTile(letter: "H", isOutlined: true)
     }
     .padding()
+    .background(.gray)
 }

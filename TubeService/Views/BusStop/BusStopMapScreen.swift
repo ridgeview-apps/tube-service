@@ -10,6 +10,7 @@ struct BusStopMapScreen: View {
 
     @Environment(Navigator.self) private var navigator
     @Environment(LocationDataStore.self) private var location
+    @Environment(\.dismiss) private var dismiss
 
     static let centralLondon = LocationCoordinate(lat: 51.5080, lon: -0.1281)
     private static let maxVisibleAreaSide: Double = 2_000
@@ -29,7 +30,17 @@ struct BusStopMapScreen: View {
         )
         .navigationTitle(Text(L10n.busStopMapTitle))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { CloseToolbarItem() }
+        .toolbar {
+            CloseToolbarItem()
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    dismiss()
+                } label: {
+                    Label(L10n.busStopMapCollapseButtonTitle, systemImage: "arrow.down.right.and.arrow.up.left")
+                }
+                .buttonStyle(.glassProminent)
+            }
+        }
         .zoomTransition(from: .busStopMap(around: place?.name))
     }
 

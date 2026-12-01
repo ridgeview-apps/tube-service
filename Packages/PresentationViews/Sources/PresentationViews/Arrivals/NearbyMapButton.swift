@@ -8,7 +8,7 @@ struct NearbyMapButton: View {
     var body: some View {
         NearbyFooterSection {
             Button(action: onTap) {
-                Label(.nearbyShowOnMapButtonTitle, systemImage: "map")
+                Label(.nearbyShowOnMapButtonTitle, systemImage: "mappin.and.ellipse")
             }
         }
     }

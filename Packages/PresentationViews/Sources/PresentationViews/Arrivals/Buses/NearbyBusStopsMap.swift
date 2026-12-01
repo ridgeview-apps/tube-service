@@ -45,9 +45,10 @@ struct NearbyBusStopsMap: View {
                     .contentShape(.rect)
                     .overlay(alignment: .topTrailing) {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
-                            .font(.footnote.weight(.semibold))
-                            .padding(8)
-                            .glassEffect(.regular, in: .circle)
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(.white)
+                            .padding(10)
+                            .glassEffect(.regular.tint(.accentColor), in: .circle)
                             .padding(8)
                     }
             }

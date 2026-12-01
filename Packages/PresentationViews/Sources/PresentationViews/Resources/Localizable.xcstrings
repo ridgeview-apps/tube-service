@@ -307,6 +307,17 @@
         }
       }
     },
+    "bus.stop.map.collapse.button.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to list"
+          }
+        }
+      }
+    },
     "bus.stop.map.title" : {
       "extractionState" : "manual",
       "localizations" : {

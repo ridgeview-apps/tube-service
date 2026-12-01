@@ -12,6 +12,7 @@ struct NearbyFooterSection<Content: View>: View {
                 content
                     .buttonStyle(.borderless)
                     .font(.subheadline)
+                    .labelIconToTitleSpacing(6)
                 Spacer()
             }
         }
