@@ -10,7 +10,7 @@ struct AppDependencies: Sendable {
     let systemStatusAPI: SystemStatusAPIClientType
     let locationManager: LocationManagerType
     let reverseGeocoder: ReverseGeocoderType
-    let localSearchCompleterClient: LocalSearchCompleterClientType
+    let makeLocalSearchCompleterClient: @MainActor @Sendable () -> LocalSearchCompleterClientType
     let userDefaults: UserDefaultsProvider
     let pushNotificationEnvironment: PushNotificationEnvironment
     let purchaseProductIDs: [PurchaseStore.ProductID]
@@ -25,7 +25,7 @@ struct AppDependencies: Sendable {
         systemStatusAPI: SystemStatusAPIClientType,
         locationManager: LocationManagerType,
         reverseGeocoder: ReverseGeocoderType = MapKitReverseGeocoder(),
-        localSearchCompleterClient: LocalSearchCompleterClientType,
+        makeLocalSearchCompleterClient: @escaping @MainActor @Sendable () -> LocalSearchCompleterClientType,
         userDefaults: UserDefaultsProvider,
         pushNotificationEnvironment: PushNotificationEnvironment,
         purchaseProductIDs: [PurchaseStore.ProductID],
@@ -38,7 +38,7 @@ struct AppDependencies: Sendable {
         self.systemStatusAPI = systemStatusAPI
         self.locationManager = locationManager
         self.reverseGeocoder = reverseGeocoder
-        self.localSearchCompleterClient = localSearchCompleterClient
+        self.makeLocalSearchCompleterClient = makeLocalSearchCompleterClient
         self.userDefaults = userDefaults
         self.pushNotificationEnvironment = pushNotificationEnvironment
         self.purchaseProductIDs = purchaseProductIDs

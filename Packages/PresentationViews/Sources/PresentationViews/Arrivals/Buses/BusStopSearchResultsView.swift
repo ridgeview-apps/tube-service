@@ -5,12 +5,14 @@ public struct BusStopSearchResultsView: View {
 
     public enum Action: Sendable {
         case tappedStop(BusStop)
+        case tappedPlace(LocationName)
     }
 
     public enum Results: Sendable {
         case stopsWithCode([BusStop])
         case stopsOnRoute(String, places: [BusPlace])
-        case nameMatches([BusPlace])
+        /// `places` is `nil` while place search is still loading.
+        case nameMatches([BusPlace], places: [LocationName]?)
     }
 
     let searchTerm: String
@@ -31,8 +33,10 @@ public struct BusStopSearchResultsView: View {
     }
 
     @ViewBuilder private var content: some View {
-        if codeStops.isEmpty && places.isEmpty {
-            ContentUnavailableView.search(text: searchTerm)
+        if codeStops.isEmpty && places.isEmpty && mapPlaces.isEmpty {
+            if !isLoadingMapPlaces {
+                ContentUnavailableView.search(text: searchTerm)
+            }
         } else {
             List {
                 Section {
@@ -61,12 +65,51 @@ public struct BusStopSearchResultsView: View {
                     }
                 }
                 .lineGroupListRowStyle()
+                if !mapPlaces.isEmpty {
+                    mapPlacesSection
+                }
             }
             .listSectionSpacing(.compact)
             .onChange(of: Set(places.map(\.id))) {
                 expandedPlaceIDs = []
             }
         }
+    }
+
+    private var mapPlacesSection: some View {
+        Section {
+            ForEach(mapPlaces) { place in
+                Button {
+                    onAction(.tappedPlace(place))
+                } label: {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(place.title)
+                        if !place.subtitle.isEmpty {
+                            Text(place.subtitle)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            }
+        } header: {
+            LineGroupSectionHeader(title: .busSearchPlacesSectionHeaderTitle, imageName: "mappin.and.ellipse")
+                .secondarySectionHeaderStyle()
+        }
+        .lineGroupListRowStyle()
+    }
+
+    private var mapPlaces: [LocationName] {
+        guard case .nameMatches(_, let places?) = results else { return [] }
+        return places
+    }
+
+    private var isLoadingMapPlaces: Bool {
+        guard case .nameMatches(_, .none) = results else { return false }
+        return true
     }
 
     private var codeStops: [BusStop] {
@@ -82,7 +125,7 @@ public struct BusStopSearchResultsView: View {
     private var places: [BusPlace] {
         switch results {
         case .stopsWithCode: []
-        case .stopsOnRoute(_, let places), .nameMatches(let places): places
+        case .stopsOnRoute(_, let places), .nameMatches(let places, _): places
         }
     }
 
@@ -108,6 +151,7 @@ extension [BusPlace] {
 
 private struct Previewer: View {
     let searchTerm: String
+    var mapPlaces: [LocationName]? = []
     var location: LocationCoordinate? = LocationCoordinate(lat: 51.530823, lon: -0.123821)
 
     private var results: BusStopSearchResultsView.Results {
@@ -118,7 +162,7 @@ private struct Previewer: View {
         if let route = database.route(matching: searchTerm) {
             return .stopsOnRoute(route, places: database.places(onRoute: route, near: location))
         }
-        return .nameMatches(database.searchPlaces(matching: searchTerm, near: location, limit: 30))
+        return .nameMatches(database.searchPlaces(matching: searchTerm, near: location, limit: 30), places: mapPlaces)
     }
 
     var body: some View {
@@ -139,7 +183,20 @@ private struct Previewer: View {
 }
 
 #Preview("King's Cross") {
-    Previewer(searchTerm: "kings cross")
+    Previewer(
+        searchTerm: "kings cross",
+        mapPlaces: [
+            LocationName(title: "King's Cross", subtitle: "London N1C, England"),
+            LocationName(title: "King's Cross St. Pancras", subtitle: "Euston Road, London")
+        ]
+    )
+}
+
+#Preview("Places only") {
+    Previewer(
+        searchTerm: "british library",
+        mapPlaces: [LocationName(title: "The British Library", subtitle: "96 Euston Road, London, NW1 2DB, England")]
+    )
 }
 
 #Preview("Stop code") {

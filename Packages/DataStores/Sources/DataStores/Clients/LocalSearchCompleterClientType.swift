@@ -5,6 +5,8 @@ import Models
 public protocol LocalSearchCompleterClientType: AnyObject, Sendable {
     var queryFragment: String { get set }
     var resultTypes: MKLocalSearchCompleter.ResultType { get set }
+    var region: MKCoordinateRegion { get set }
+    var regionPriority: MKLocalSearchRegionPriority { get set }
     var searchResults: [LocationName] { get }
 
     func cancel()

@@ -12,7 +12,7 @@ extension AppDependencies {
         notificationsAPI: TubeServiceAPIClient.live,
         systemStatusAPI: SystemStatusAPIClient.live,
         locationManager: CLLocationManager(),
-        localSearchCompleterClient: MKLocalSearchCompleter(),
+        makeLocalSearchCompleterClient: { MKLocalSearchCompleter() },
         userDefaults: .live,
         pushNotificationEnvironment: .live,
         purchaseProductIDs: .live

@@ -219,6 +219,50 @@
     "Bus stops" : {
 
     },
+    "bus.place.nearby.section.header.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops nearby"
+          }
+        }
+      }
+    },
+    "bus.place.no.stops.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No bus stops nearby"
+          }
+        }
+      }
+    },
+    "bus.place.unavailable.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't find this place"
+          }
+        }
+      }
+    },
+    "bus.search.places.section.header.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Places"
+          }
+        }
+      }
+    },
     "bus.search.route.section.header.title %@" : {
       "extractionState" : "manual",
       "localizations" : {

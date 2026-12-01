@@ -47,7 +47,7 @@ extension View {
             .environment(dataStore.stations)
             .environment(dataStore.busStops)
             .environment(dataStore.location)
-            .environment(dataStore.localSearchResults)
+            .environment(dataStore.journeyPlannerPlaceSearch)
             .environment(dataStore.systemStatus)
             .environment(dataStore.purchases)
             .environment(dataStore.notifications)

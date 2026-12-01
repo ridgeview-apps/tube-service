@@ -9,7 +9,7 @@ import Testing
 struct LocalSearchResultsStoreTests {
 
     @Test
-    func searchForPlacesClearsResultsAndForwardsQuery() {
+    func searchForPlacesKeepsPreviousResultsAndForwardsQuery() {
         // Given
         let completerClient = StubLocalSearchCompleterClient()
         let model = LocalSearchResultsStore(completerClient: completerClient)
@@ -20,7 +20,7 @@ struct LocalSearchResultsStoreTests {
         model.searchForPlaces(matching: "waterloo")
 
         // Then
-        #expect(model.results.isEmpty)
+        #expect(model.results == [.init(title: "King's Cross", subtitle: "London")])
         #expect(completerClient.cancelCallCount == 1)
         #expect(completerClient.queryFragment == "waterloo")
     }
@@ -62,6 +62,72 @@ struct LocalSearchResultsStoreTests {
         // Then
         #expect(model.lastErrorMessage == TestError.expected.localizedDescription)
     }
+
+    @Test
+    func limitingResultsToRegionRequiresTheCompleterToStayInIt() {
+        // Given
+        let completerClient = StubLocalSearchCompleterClient()
+        let region = MKCoordinateRegion(
+            center: .init(latitude: 51.5, longitude: -0.1),
+            span: .init(latitudeDelta: 0.4, longitudeDelta: 0.8)
+        )
+
+        // When
+        _ = LocalSearchResultsStore(completerClient: completerClient, searchRegion: region, limitsResultsToRegion: true)
+
+        // Then
+        #expect(completerClient.region.center.latitude == 51.5)
+        #expect(completerClient.region.span.longitudeDelta == 0.8)
+        #expect(completerClient.regionPriority == .required)
+    }
+
+    @Test
+    func notLimitingResultsLeavesTheCompleterRegionAlone() {
+        // Given
+        let completerClient = StubLocalSearchCompleterClient()
+
+        // When
+        _ = LocalSearchResultsStore(completerClient: completerClient)
+
+        // Then
+        #expect(completerClient.region.span.latitudeDelta == 0)
+        #expect(completerClient.regionPriority == .default)
+    }
+
+    @Test
+    func completedQueryIsTheQueryTheResultsAnswer() {
+        // Given
+        let completerClient = StubLocalSearchCompleterClient()
+        let model = LocalSearchResultsStore(completerClient: completerClient)
+        model.searchForPlaces(matching: "angel")
+        completerClient.simulateDidUpdateResults()
+        #expect(model.completedQuery == "angel")
+
+        // When
+        model.searchForPlaces(matching: "angel islington")
+
+        // Then
+        #expect(model.completedQuery == nil)
+        completerClient.simulateDidUpdateResults()
+        #expect(model.completedQuery == "angel islington")
+    }
+
+    @Test
+    func aFailedQueryCompletesWithNoResults() {
+        // Given
+        let completerClient = StubLocalSearchCompleterClient()
+        let model = LocalSearchResultsStore(completerClient: completerClient)
+        completerClient.searchResults = [.init(title: "Angel", subtitle: "London")]
+        completerClient.simulateDidUpdateResults()
+        model.searchForPlaces(matching: "angel")
+
+        // When
+        completerClient.simulateDidFailWithError(TestError.expected)
+
+        // Then
+        #expect(model.completedQuery == "angel")
+        #expect(model.results.isEmpty)
+    }
 }
 
 private enum TestError: Error {
@@ -71,6 +137,8 @@ private enum TestError: Error {
 private final class StubLocalSearchCompleterClient: LocalSearchCompleterClientType, @unchecked Sendable {
     var queryFragment: String = ""
     var resultTypes: MKLocalSearchCompleter.ResultType = []
+    var region = MKCoordinateRegion()
+    var regionPriority = MKLocalSearchRegionPriority.default
     var searchResults: [LocationName] = []
 
     private(set) var cancelCallCount = 0
