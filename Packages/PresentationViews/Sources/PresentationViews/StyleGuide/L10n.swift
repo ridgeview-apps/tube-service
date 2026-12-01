@@ -9,6 +9,7 @@ public enum L10n {
     public static let arrivalsTabTitle = LocalizedStringResource.arrivalsTabTitle
 
     public static let busStopInfoTitle = LocalizedStringResource.busStopInfoTitle
+    public static let busStopMapCollapseButtonTitle = LocalizedStringResource.busStopMapCollapseButtonTitle
     public static let busStopMapTitle = LocalizedStringResource.busStopMapTitle
 
     public static let busesNavigationTitle = LocalizedStringResource.busesNavigationTitle
