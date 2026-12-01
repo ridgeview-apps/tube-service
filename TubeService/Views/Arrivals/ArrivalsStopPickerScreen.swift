@@ -24,7 +24,7 @@ struct ArrivalsStopPickerScreen: View {
     )
     private var featureFlags: FeatureFlags = .default
 
-    private static let maxNearby = 9
+    private static let maxNearby = 3
 
     @State private var searchText = ""
     @State private var isSearchPresented = false
@@ -34,6 +34,8 @@ struct ArrivalsStopPickerScreen: View {
     var body: some View {
         ArrivalsStopPickerView(
             content: content,
+            mapCenter: mapCenter,
+            mapStations: mapStations,
             locationAccess: location.locationAccess,
             onAction: handleAction
         )
@@ -61,7 +63,7 @@ struct ArrivalsStopPickerScreen: View {
             .browse(
                 favourites: favouriteStations.map { StopRow(station: $0) },
                 recents: recentRows,
-                nearby: location.nearestStations.prefix(Self.maxNearby).map(StopRow.init)
+                nearby: nearbyStations.map(StopRow.init)
             )
         } else {
             .searchResults(
@@ -69,6 +71,19 @@ struct ArrivalsStopPickerScreen: View {
                 stations: stations.filteredStations(matchingName: searchText).map { StopRow(station: $0) }
             )
         }
+    }
+
+    private var nearbyStations: ArraySlice<NearbyStation> {
+        location.nearestStations.prefix(Self.maxNearby)
+    }
+
+    private var mapCenter: LocationCoordinate {
+        location.currentLocationCoordinate ?? BusStopMapScreen.centralLondon
+    }
+
+    private var mapStations: [Station] {
+        guard location.currentLocationCoordinate == nil else { return nearbyStations.map(\.station) }
+        return stations.allLondon.nearestStations(to: mapCenter).prefix(Self.maxNearby).map(\.station)
     }
 
     private var favouriteStations: [Station] {
@@ -87,6 +102,8 @@ struct ArrivalsStopPickerScreen: View {
         switch action {
         case .tappedStation(let station):
             navigator.push(.station(.arrivals(station)))
+        case .tappedMap:
+            navigator.push(.station(.map))
         case .tappedFindStation:
             isSearchPresented = true
         case .tappedRefreshNearby:

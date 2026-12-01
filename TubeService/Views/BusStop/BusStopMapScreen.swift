@@ -38,7 +38,6 @@ struct BusStopMapScreen: View {
                 } label: {
                     Label(L10n.busStopMapCollapseButtonTitle, systemImage: "arrow.down.right.and.arrow.up.left")
                 }
-                .buttonStyle(.glassProminent)
             }
         }
         .zoomTransition(from: .busStopMap(around: place?.name))

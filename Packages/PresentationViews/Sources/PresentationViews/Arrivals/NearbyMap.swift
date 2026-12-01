@@ -50,9 +50,9 @@ struct NearbyMap<Stop: MapStop, Pin: MapContent>: View {
                     .overlay(alignment: .topTrailing) {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.tint)
                             .padding(10)
-                            .glassEffect(.regular.tint(.accentColor), in: .circle)
+                            .glassEffect(.regular, in: .circle)
                             .padding(8)
                     }
             }

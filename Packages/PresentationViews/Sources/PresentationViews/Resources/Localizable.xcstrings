@@ -156,7 +156,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap ★ on a stop to see its arrivals here."
+            "value" : "Tap ★ on a stop to add it here."
           }
         }
       }
@@ -178,7 +178,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap ★ on a station to see its arrivals here."
+            "value" : "Tap ★ on a station to add it here."
           }
         }
       }
@@ -2683,35 +2683,13 @@
         }
       }
     },
-    "nearby.show.all.button.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show all"
-          }
-        }
-      }
-    },
-    "nearby.show.less.button.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show less"
-          }
-        }
-      }
-    },
     "nearby.show.on.map.button.title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show on map"
+            "value" : "See more on the map"
           }
         }
       }
@@ -3975,6 +3953,28 @@
         }
       }
     },
+    "station.map.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stations"
+          }
+        }
+      }
+    },
+    "station.map.zoom.in" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom in to see stations"
+          }
+        }
+      }
+    },
     "station.notices.caption %@ %@" : {
       "comment" : "A notice's kind and when it starts, e.g. \"Exit only · 21:30–22:40\"",
       "extractionState" : "manual",
@@ -4112,6 +4112,9 @@
           }
         }
       }
+    },
+    "Stations" : {
+
     },
     "Stop point circles" : {
 

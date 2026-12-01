@@ -71,6 +71,17 @@ struct StationsDataStoreTests {
         #expect(stations.filteredStations(matchingName: "n", limit: 2) == [kingsCross, paddington])
     }
 
+    @Test
+    func stationsInBoundsLeaveOutThoseBeyondAnyEdge() {
+        let stations = makeStore()
+        let aroundKingsCross = LocationBounds(
+            southWest: LocationCoordinate(lat: 51.52, lon: -0.15),
+            northEast: LocationCoordinate(lat: 51.54, lon: -0.11)
+        )
+
+        #expect(stations.stations(in: aroundKingsCross) == [kingsCross])
+    }
+
     // MARK: - Notices
 
     @Test

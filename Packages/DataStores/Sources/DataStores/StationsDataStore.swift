@@ -66,6 +66,10 @@ public final class StationsDataStore {
         )
     }
 
+    public func stations(in bounds: LocationBounds) -> [Station] {
+        allLondon.filter { bounds.contains($0.location) }
+    }
+
     public func filteredNationalRailStations(matching name: String, limit: Int = 30) -> [StopPoint] {
         Array(
             nationRailStations

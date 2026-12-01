@@ -30,6 +30,10 @@ public struct LocationBounds: Hashable, Sendable {
         return max(height, width)
     }
 
+    public func contains(_ coordinate: LocationCoordinate) -> Bool {
+        (southWest.lat...northEast.lat).contains(coordinate.lat) && (southWest.lon...northEast.lon).contains(coordinate.lon)
+    }
+
     /// The same centre, with each side grown by `fraction` of its length at both ends.
     public func expanded(by fraction: Double) -> LocationBounds {
         let scale = 1 + (2 * fraction)
