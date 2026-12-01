@@ -25,7 +25,6 @@ struct ArrivalsStopPickerScreen: View {
     private var featureFlags: FeatureFlags = .default
 
     private static let maxNearby = 9
-    private static let maxRecents = 3
 
     @State private var searchText = ""
     @State private var isSearchPresented = false
@@ -81,7 +80,6 @@ struct ArrivalsStopPickerScreen: View {
         return userPreferences.recentlySelectedStations
             .filter { !favouriteIDs.contains($0) }
             .compactMap { stations.station(forID: $0) }
-            .prefix(Self.maxRecents)
             .map { StopRow(station: $0) }
     }
 

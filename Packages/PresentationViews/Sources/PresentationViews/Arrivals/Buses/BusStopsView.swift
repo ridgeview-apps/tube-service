@@ -3,7 +3,7 @@ import Models
 import SwiftUI
 
 /// Arrivals' Buses mode: favourite stops, then a map of the nearby stops above the nearest of them, grouped into
-/// places, then recent stops.
+/// places. Recent stops replace them while search is active.
 public struct BusStopsView: View {
 
     public enum Action: Sendable {
@@ -61,6 +61,38 @@ public struct BusStopsView: View {
     }
 
     public var body: some View {
+        content
+            .onChange(of: Set(nearby.map(\.id))) {
+                expandedPlaceIDs = []
+            }
+            .defaultMaxWidthWithFullBackground()
+            .environment(\.editMode, $editMode)
+            .onChange(of: canEditFavourites) {
+                if !canEditFavourites { editMode = .inactive }
+            }
+    }
+
+    @ViewBuilder private var content: some View {
+        if isSearching {
+            RecentStopsList(
+                stops: recents,
+                emptyTitle: .searchEmptyBusesTitle,
+                emptyDescription: .searchEmptyBusesDescription,
+                onAction: handleRecentsAction
+            ) { stop in
+                Button {
+                    onAction(.tappedStop(stop))
+                } label: {
+                    BusStopCell(stop: stop)
+                }
+                .buttonStyle(.plain)
+            }
+        } else {
+            landingList
+        }
+    }
+
+    private var landingList: some View {
         ScrollViewReader { proxy in
             List {
                 favouritesSection
@@ -82,16 +114,7 @@ public struct BusStopsView: View {
                 if isShowingNearby {
                     NearbyMapButton { showMap(scrollingWith: proxy) }
                 }
-                recentsSection
             }
-        }
-        .onChange(of: Set(nearby.map(\.id))) {
-            expandedPlaceIDs = []
-        }
-        .defaultMaxWidthWithFullBackground()
-        .environment(\.editMode, $editMode)
-        .onChange(of: canEditFavourites) {
-            if !canEditFavourites { editMode = .inactive }
         }
     }
 
@@ -117,7 +140,7 @@ public struct BusStopsView: View {
             if favourites.isEmpty {
                 NoFavouritesHintRow(
                     subtitle: .arrivalsNoFavouritesBusSubtitle,
-                    findButton: isSearching ? nil : (.arrivalsNoFavouritesBusButtonTitle, { onAction(.tappedFindStop) })
+                    onFind: { onAction(.tappedFindStop) }
                 )
             } else {
                 ForEach(favourites) { stop in
@@ -144,31 +167,12 @@ public struct BusStopsView: View {
         .lineGroupListRowStyle()
     }
 
-    @ViewBuilder private var recentsSection: some View {
-        if !recents.isEmpty {
-            Section {
-                ForEach(recents) { stop in
-                    Button {
-                        onAction(.tappedStop(stop))
-                    } label: {
-                        BusStopCell(stop: stop)
-                    }
-                    .buttonStyle(.plain)
-                    .swipeToRemove {
-                        onAction(.removeRecent(stop.id))
-                    }
-                }
-            } header: {
-                HStack {
-                    LineGroupSectionHeader(title: .searchRecentSectionTitle, imageName: "clock")
-                    Spacer()
-                    SectionHeaderButton(title: .searchRecentClearButtonTitle) {
-                        withAnimation { onAction(.tappedClearRecents) }
-                    }
-                }
-                .secondarySectionHeaderStyle()
-            }
-            .lineGroupListRowStyle()
+    private func handleRecentsAction<Row>(_ action: RecentStopsList<BusStop, Row>.Action) {
+        switch action {
+        case .remove(let stop):
+            onAction(.removeRecent(stop.id))
+        case .clearAll:
+            onAction(.tappedClearRecents)
         }
     }
 
@@ -220,6 +224,7 @@ private struct Previewer: View {
     var placeCount = 30
     var favouriteIDs = ["490000129D", "490000129R"]
     var recentIDs = ["490000129E"]
+    var isSearchPresented = false
 
     private var places: [BusPlace] {
         BusStopDatabase.london.nearbyPlaces(to: location, within: 500, limit: placeCount)
@@ -237,12 +242,21 @@ private struct Previewer: View {
             )
             .navigationTitle("Live arrivals")
             .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: .constant(""), isPresented: .constant(isSearchPresented))
         }
     }
 }
 
 #Preview("King's Cross") {
     Previewer()
+}
+
+#Preview("Searching - recents") {
+    Previewer(recentIDs: ["490000129E", "490000129D", "490000129R"], isSearchPresented: true)
+}
+
+#Preview("Searching - no recents") {
+    Previewer(recentIDs: [], isSearchPresented: true)
 }
 
 #Preview("No favourites or recents") {

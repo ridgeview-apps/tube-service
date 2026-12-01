@@ -18,7 +18,6 @@ struct BusStopsScreen: View {
     )
     private var userPreferences: UserPreferences = .default
 
-    private static let maxRecents = 3
     private static let maxNearbyPlaces = 30
     private static let maxPlaceDistance: Double = 500
 
@@ -110,7 +109,7 @@ struct BusStopsScreen: View {
     private var recentStops: [BusStop] {
         let favouriteIDs = Set(userPreferences.favouriteStops.busStopIDs)
         let recentIDs = userPreferences.recentlySelectedBusStops.filter { !favouriteIDs.contains($0) }
-        return Array(BusStopDatabase.london.stops(ids: recentIDs).prefix(Self.maxRecents))
+        return BusStopDatabase.london.stops(ids: recentIDs)
     }
 
     private func handleBusStopsAction(_ action: BusStopsView.Action) {
