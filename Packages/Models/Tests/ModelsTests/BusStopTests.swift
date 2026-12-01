@@ -248,6 +248,23 @@ struct BusStopTests {
     }
 
     @Test
+    func stopsByCodeIncludeEveryStopSharingIt() {
+        let database = BusStopDatabase(stops: [
+            makeBusStop("A", stopCode: "54174"),
+            makeBusStop("B", stopCode: "54174", metresNorth: 5_000),
+            makeBusStop("C", stopCode: "54175")
+        ])
+
+        #expect(database.stops(code: "54174").map(\.id) == ["A", "B"])
+        #expect(database.stops(code: "99999").isEmpty)
+    }
+
+    @Test(arguments: [("54174", "54174"), (" 54174 ", "54174"), ("5417", nil), ("541745", nil), ("5417a", nil), ("５４１７４", nil)])
+    func stopCodesAreExactlyFiveDigits(text: String, code: String?) {
+        #expect(BusStop.stopCode(in: text) == code)
+    }
+
+    @Test
     func boundsLongerSideIsTheLongerOfWidthAndHeight() {
         let tall = LocationBounds(center: testOrigin, latitudeDelta: 2_000 / 111_195, longitudeDelta: longitudeDelta(metres: 500))
 
