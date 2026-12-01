@@ -21,6 +21,7 @@ public struct BusStopsView: View {
     let recents: [BusStop]
     let nearby: [BusPlace]
     let mapCenter: LocationCoordinate
+    let mapPlaces: [BusPlace]
     let locationAccess: LocationAccess
     let onAction: (Action) -> Void
 
@@ -38,16 +39,12 @@ public struct BusStopsView: View {
 
     private var visibleNearby: [BusPlace] { nearby.prefix(fittingStopRows: Self.maxNearbyStopRows) }
 
-    private var isShowingNearby: Bool {
-        guard case .allowed = locationAccess.state else { return false }
-        return !nearby.isEmpty
-    }
-
     public init(
         favourites: [BusStop],
         recents: [BusStop],
         nearby: [BusPlace],
         mapCenter: LocationCoordinate,
+        mapPlaces: [BusPlace],
         locationAccess: LocationAccess,
         onAction: @escaping (Action) -> Void
     ) {
@@ -55,6 +52,7 @@ public struct BusStopsView: View {
         self.recents = recents
         self.nearby = nearby
         self.mapCenter = mapCenter
+        self.mapPlaces = mapPlaces
         self.locationAccess = locationAccess
         self.onAction = onAction
     }
@@ -110,15 +108,13 @@ public struct BusStopsView: View {
                         }
                     }
                 }
-                if isShowingNearby {
-                    NearbyMapButton(mapID: ScrollTarget.map, scrollProxy: proxy) { onAction(.tappedMap) }
-                }
+                NearbyMapButton(mapID: ScrollTarget.map, scrollProxy: proxy) { onAction(.tappedMap) }
             }
         }
     }
 
     private var mapRow: some View {
-        NearbyBusStopsMap(places: visibleNearby, center: mapCenter) { onAction(.tappedMap) }
+        NearbyBusStopsMap(places: mapPlaces.prefix(fittingStopRows: Self.maxNearbyStopRows), center: mapCenter) { onAction(.tappedMap) }
             .listRowInsets(EdgeInsets())
             .id(ScrollTarget.map)
     }
@@ -225,6 +221,7 @@ private struct Previewer: View {
                 recents: BusStopDatabase.london.stops(ids: recentIDs),
                 nearby: places,
                 mapCenter: location,
+                mapPlaces: BusStopDatabase.london.nearbyPlaces(to: location, within: 500, limit: 30),
                 locationAccess: .init(state: locationAccessState) {},
                 onAction: { print($0) }
             )

@@ -203,7 +203,7 @@ private struct Timestamped<Value> {
 }
 
 extension Sequence where Element == Station {
-    func nearestStations(to location: LocationCoordinate) -> [NearbyStation] {
+    public func nearestStations(to location: LocationCoordinate) -> [NearbyStation] {
         map { station in
             NearbyStation(station, distance: location.distance(to: station.location))
         }.sorted {

@@ -11,6 +11,7 @@ public struct ArrivalsStopPickerView: View {
 
     public enum Action: Sendable {
         case tappedStation(Station)
+        case tappedMap
         case tappedFindStation
         case tappedRefreshNearby
         case tappedClearRecents
@@ -20,13 +21,16 @@ public struct ArrivalsStopPickerView: View {
     }
 
     let content: Content
+    let mapCenter: LocationCoordinate
+    let mapStations: [Station]
     let locationAccess: LocationAccess
     let onAction: (Action) -> Void
 
-    private static let collapsedNearbyCount = 3
+    private enum ScrollTarget {
+        case map
+    }
 
     @State private var editMode: EditMode = .inactive
-    @State private var isNearbyExpanded = false
     @Environment(\.isSearching) private var isSearching
 
     private var favourites: [StopRow] {
@@ -43,27 +47,18 @@ public struct ArrivalsStopPickerView: View {
         return nearby
     }
 
-    private var isNearbyExpandable: Bool { nearby.count > Self.collapsedNearbyCount }
-
-    private var visibleNearby: [StopRow] {
-        isNearbyExpanded ? nearby : Array(nearby.prefix(Self.collapsedNearbyCount))
-    }
-
-    private var firstNewNearbyScrollID: String? {
-        nearby.dropFirst(Self.collapsedNearbyCount).first.map(Self.nearbyScrollID)
-    }
-
-    // A nearby station can also be a favourite, so the row's own ID isn't unique in the list
-    private static func nearbyScrollID(for row: StopRow) -> String { "nearby-\(row.id)" }
-
     // MARK: - Init
 
     public init(
         content: Content,
+        mapCenter: LocationCoordinate,
+        mapStations: [Station],
         locationAccess: LocationAccess,
         onAction: @escaping (Action) -> Void
     ) {
         self.content = content
+        self.mapCenter = mapCenter
+        self.mapStations = mapStations
         self.locationAccess = locationAccess
         self.onAction = onAction
     }
@@ -108,7 +103,7 @@ public struct ArrivalsStopPickerView: View {
     }
 
     private func browseList(favourites: [StopRow]) -> some View {
-        ScrollViewReader { reader in
+        ScrollViewReader { proxy in
             List {
                 favouritesSection(favourites)
                 NearbySection(
@@ -116,10 +111,11 @@ public struct ArrivalsStopPickerView: View {
                     locationAccess: locationAccess,
                     isEmpty: nearby.isEmpty,
                     stopKind: .stations,
-                    onRefresh: { onAction(.tappedRefreshNearby) },
-                    map: { EmptyView() }
+                    onRefresh: { onAction(.tappedRefreshNearby) }
                 ) {
-                    ForEach(visibleNearby) { row in
+                    mapRow
+                } rows: {
+                    ForEach(nearby) { row in
                         Button {
                             handleTap(on: row)
                         } label: {
@@ -127,24 +123,18 @@ public struct ArrivalsStopPickerView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier(AccessibilityID.Nearby.station(row.stationID))
-                        .id(Self.nearbyScrollID(for: row))
                     }
                 }
-                if isNearbyExpandable {
-                    NearbyExpansionButton(isExpanded: $isNearbyExpanded)
-                }
-            }
-            .onChange(of: isNearbyExpanded) {
-                // With no anchor, this only scrolls if the station is off screen, and only far enough to show it
-                if isNearbyExpanded, let firstNewNearbyScrollID {
-                    withAnimation { reader.scrollTo(firstNewNearbyScrollID) }
-                }
-            }
-            .onChange(of: Set(nearby.map(\.id))) {
-                isNearbyExpanded = false
+                NearbyMapButton(mapID: ScrollTarget.map, scrollProxy: proxy) { onAction(.tappedMap) }
             }
         }
         .accessibilityIdentifier(AccessibilityID.ArrivalsStopPicker.list)
+    }
+
+    private var mapRow: some View {
+        NearbyStationsMap(stations: mapStations, center: mapCenter) { onAction(.tappedMap) }
+            .listRowInsets(EdgeInsets())
+            .id(ScrollTarget.map)
     }
 
     @ViewBuilder private func favouritesSection(_ favourites: [StopRow]) -> some View {
@@ -285,6 +275,8 @@ private struct Previewer: View {
         NavigationStack {
             ArrivalsStopPickerView(
                 content: content,
+                mapCenter: LocationCoordinate(lat: 51.6302, lon: -0.1791),
+                mapStations: previewNearbyStations.map(\.station),
                 locationAccess: .init(state: locationAccessState) {
                     print("Permissions requested")
                 },
@@ -306,11 +298,13 @@ private let previewFavourites = ModelStubs.stations
 
 private let previewRecents = [ModelStubs.eastFinchleyStation].map { StopRow(station: $0) }
 
-private let previewNearby = [
+private let previewNearbyStations = [
     ModelStubs.nearbyStationWoodsidePark,
     ModelStubs.nearbyStationWestFinchley,
     ModelStubs.nearbyStationTotteridgeAndWhetstone
-].map(StopRow.init)
+]
+
+private let previewNearby = previewNearbyStations.map(StopRow.init)
 
 #Preview("Favourites, recents and nearby") {
     Previewer()
@@ -325,10 +319,6 @@ private let previewNearby = [
 
 #Preview("Searching - no recents") {
     Previewer(recents: [], isSearchPresented: true)
-}
-
-#Preview("Nearby - expandable") {
-    Previewer(nearby: previewNearby + [StopRow(ModelStubs.nearbyStationFinchleyCentral)])
 }
 
 #Preview("New user - location not asked") {

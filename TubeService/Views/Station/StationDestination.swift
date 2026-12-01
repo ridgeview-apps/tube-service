@@ -4,6 +4,7 @@ import SwiftUI
 enum StationDestination: Hashable {
     case arrivals(Station)
     case info(Station)
+    case map
 
     @MainActor
     @ViewBuilder
@@ -13,6 +14,8 @@ enum StationDestination: Hashable {
             StationArrivalsScreen(station: station)
         case .info(let station):
             StationInfoScreen(station: station)
+        case .map:
+            StationMapScreen()
         }
     }
 }

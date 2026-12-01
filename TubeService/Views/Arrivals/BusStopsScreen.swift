@@ -50,11 +50,13 @@ struct BusStopsScreen: View {
 
     @ViewBuilder private var content: some View {
         if searchText.trimmed().isEmpty {
+            let nearby = nearbyPlaces
             BusStopsView(
                 favourites: favouriteStops,
                 recents: recentStops,
-                nearby: nearbyPlaces,
-                mapCenter: location.currentLocationCoordinate ?? BusStopMapScreen.centralLondon,
+                nearby: nearby,
+                mapCenter: mapCenter,
+                mapPlaces: location.currentLocationCoordinate == nil ? nearbyPlaces(to: mapCenter) : nearby,
                 locationAccess: location.locationAccess,
                 onAction: handleBusStopsAction
             )
@@ -69,11 +71,15 @@ struct BusStopsScreen: View {
 
     private var nearbyPlaces: [BusPlace] {
         guard let coordinate = location.currentLocationCoordinate else { return [] }
-        return BusStopDatabase.london.nearbyPlaces(
-            to: coordinate,
-            within: Self.maxPlaceDistance,
-            limit: Self.maxNearbyPlaces
-        )
+        return nearbyPlaces(to: coordinate)
+    }
+
+    private var mapCenter: LocationCoordinate {
+        location.currentLocationCoordinate ?? BusStopMapScreen.centralLondon
+    }
+
+    private func nearbyPlaces(to coordinate: LocationCoordinate) -> [BusPlace] {
+        BusStopDatabase.london.nearbyPlaces(to: coordinate, within: Self.maxPlaceDistance, limit: Self.maxNearbyPlaces)
     }
 
     private var searchResults: BusStopSearchResultsView.Results {

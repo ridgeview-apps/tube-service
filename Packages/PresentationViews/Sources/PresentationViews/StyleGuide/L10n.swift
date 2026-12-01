@@ -51,6 +51,8 @@ public enum L10n {
     public static let settingsNavigationTitle = LocalizedStringResource.settingsNavigationTitle
     public static let settingsSystemStatusTitle = LocalizedStringResource.settingsSystemStatusTitle
 
+    public static let stationMapTitle = LocalizedStringResource.stationMapTitle
+
     public static let trainsNavigationTitle = LocalizedStringResource.trainsNavigationTitle
     public static let trainsTabTitle = LocalizedStringResource.trainsTabTitle
 

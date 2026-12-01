@@ -4,6 +4,7 @@ import SwiftUI
 /// A view that a pushed screen zooms in from.
 public enum NavigationTransitionSource: Hashable, Sendable {
     case busStopMap(around: LocationName?)
+    case stationMap
 }
 
 extension EnvironmentValues {
