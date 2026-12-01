@@ -54,7 +54,7 @@ public struct ArrivalsStopPickerView: View {
         nearby.dropFirst(Self.collapsedNearbyCount).first.map(Self.nearbyScrollID)
     }
 
-    // A nearby station can also be in Recents, so the row's own ID isn't unique in the list
+    // A nearby station can also be a favourite, so the row's own ID isn't unique in the list
     private static func nearbyScrollID(for row: StopRow) -> String { "nearby-\(row.id)" }
 
     // MARK: - Init
@@ -82,8 +82,12 @@ public struct ArrivalsStopPickerView: View {
 
     @ViewBuilder private var contentView: some View {
         switch content {
-        case .browse(let favourites, let recents, _):
-            browseList(favourites: favourites, recents: recents)
+        case .browse(_, let recents, _) where isSearching && !recents.isEmpty:
+            RecentStopsList(stops: recents, onAction: handleRecentsAction) { row in
+                stationButton(for: row)
+            }
+        case .browse(let favourites, _, _):
+            browseList(favourites: favourites)
         case .searchResults(let searchTerm, let stations) where stations.isEmpty:
             ContentUnavailableView.search(text: searchTerm)
         case .searchResults(_, let stations):
@@ -99,7 +103,7 @@ public struct ArrivalsStopPickerView: View {
         }
     }
 
-    private func browseList(favourites: [StopRow], recents: [StopRow]) -> some View {
+    private func browseList(favourites: [StopRow]) -> some View {
         ScrollViewReader { reader in
             List {
                 favouritesSection(favourites)
@@ -125,7 +129,6 @@ public struct ArrivalsStopPickerView: View {
                 if isNearbyExpandable {
                     NearbyExpansionButton(isExpanded: $isNearbyExpanded)
                 }
-                recentsSection(recents)
             }
             .onChange(of: isNearbyExpanded) {
                 // With no anchor, this only scrolls if the station is off screen, and only far enough to show it
@@ -181,29 +184,6 @@ public struct ArrivalsStopPickerView: View {
         )
     }
 
-    @ViewBuilder private func recentsSection(_ recents: [StopRow]) -> some View {
-        if !recents.isEmpty {
-            Section {
-                ForEach(recents) { row in
-                    stationButton(for: row)
-                        .swipeToRemove {
-                            onAction(.removeRecent(row.stationID))
-                        }
-                }
-            } header: {
-                HStack {
-                    LineGroupSectionHeader(title: .searchRecentSectionTitle, imageName: "clock")
-                    Spacer()
-                    SectionHeaderButton(title: .searchRecentClearButtonTitle) {
-                        withAnimation { onAction(.tappedClearRecents) }
-                    }
-                }
-                .secondarySectionHeaderStyle()
-            }
-            .lineGroupListRowStyle()
-        }
-    }
-
     private func stationButton(for row: StopRow) -> some View {
         Button {
             handleTap(on: row)
@@ -212,6 +192,15 @@ public struct ArrivalsStopPickerView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(AccessibilityID.ArrivalsStopPicker.station(row.stationID))
+    }
+
+    private func handleRecentsAction<Row>(_ action: RecentStopsList<StopRow, Row>.Action) {
+        switch action {
+        case .remove(let row):
+            onAction(.removeRecent(row.stationID))
+        case .clearAll:
+            onAction(.tappedClearRecents)
+        }
     }
 
     private func handleTap(on row: StopRow) {
@@ -279,6 +268,7 @@ private struct Previewer: View {
     var nearby: [StopRow] = previewNearby
     var searchResults: (searchTerm: String, stations: [StopRow])?
     var locationAccessState: LocationAccess.State = .allowed(.loaded)
+    var isSearchPresented = false
 
     private var content: ArrivalsStopPickerView.Content {
         if let searchResults {
@@ -298,6 +288,7 @@ private struct Previewer: View {
                 onAction: { print($0) }
             )
             .navigationTitle("Live arrivals")
+            .searchable(text: .constant(""), isPresented: .constant(isSearchPresented))
         }
     }
 }
@@ -320,6 +311,13 @@ private let previewNearby = [
 
 #Preview("Favourites, recents and nearby") {
     Previewer()
+}
+
+#Preview("Searching - recents") {
+    Previewer(
+        recents: [ModelStubs.eastFinchleyStation, ModelStubs.finchleyCentralStation].map { StopRow(station: $0) },
+        isSearchPresented: true
+    )
 }
 
 #Preview("Nearby - expandable") {
