@@ -25,11 +25,15 @@ struct BusStopCell: View {
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel([stop.name, stop.accessibilityDescription(locale: locale)].joined(separator: ", "))
+        .accessibilityLabel(stop.accessibilityLabel(locale: locale))
     }
 }
 
 extension BusStop {
+    func accessibilityLabel(locale: Locale) -> String {
+        [name, accessibilityDescription(locale: locale)].joined(separator: ", ")
+    }
+
     /// The stop's letter, direction and routes, starting with `leadingRoute`, without its name.
     func accessibilityDescription(locale: Locale, leadingRoute: String? = nil) -> String {
         let parts = [

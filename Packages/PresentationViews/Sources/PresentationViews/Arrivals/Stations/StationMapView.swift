@@ -18,6 +18,8 @@ public struct StationMapView: View {
     let pins: Pins
     let onAction: (Action) -> Void
 
+    @Environment(\.locale) private var locale
+
     static let initialSpan: Double = 2_000
 
     private var mapPins: MapPins<Station> {
@@ -42,7 +44,7 @@ public struct StationMapView: View {
             zoomInTitle: .stationMapZoomIn,
             onAction: handleAction
         ) { station, isSelected in
-            StationPin(station: station, isSelected: isSelected)
+            StationPin(station: station, locale: locale, isSelected: isSelected)
         } card: { station in
             StationCell(station: station)
         }

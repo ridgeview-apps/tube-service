@@ -12,7 +12,7 @@ enum MapPins<Stop: MapStop>: Hashable {
 }
 
 /// A map of stops that reports the area on screen whenever it stops moving, for the caller to load its stops. Tapping a pin
-/// shows the stop's card, which opens the stop.
+/// shows the stop's card, which opens the stop. With VoiceOver on, a pin opens its stop directly.
 struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
 
     enum Action: Sendable {
@@ -33,6 +33,8 @@ struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
     @State private var camera: MapCamera?
     @State private var cardFrame: CGRect = .zero
 
+    @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverEnabled
+
     private static var pinClearance: CGFloat { 32 }
 
     private var stops: [Stop] {
@@ -42,6 +44,18 @@ struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
 
     private var selectedStop: Stop? {
         stops.first { $0.id == selectedStopID }
+    }
+
+    private var pinSelection: Binding<Stop.ID?> {
+        Binding {
+            selectedStopID
+        } set: { stopID in
+            if isVoiceOverEnabled, let stop = stops.first(where: { $0.id == stopID }) {
+                onAction(.tappedStop(stop))
+            } else {
+                selectedStopID = stopID
+            }
+        }
     }
 
     init(
@@ -71,7 +85,7 @@ struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
 
     var body: some View {
         MapReader { proxy in
-            Map(position: $position, selection: $selectedStopID) {
+            Map(position: $position, selection: pinSelection) {
                 UserAnnotation()
                 if let place {
                     Marker(place.name.title, coordinate: place.coordinate.toCLLocation().coordinate)

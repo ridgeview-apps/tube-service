@@ -4,10 +4,11 @@ import SwiftUI
 
 struct BusStopPin: MapContent {
     let stop: BusStop
+    let locale: Locale
     var isSelected = false
 
     var body: some MapContent {
-        Annotation(stop.name, coordinate: stop.location.toCLLocation().coordinate, anchor: .center) {
+        Annotation(stop.accessibilityLabel(locale: locale), coordinate: stop.location.toCLLocation().coordinate, anchor: .center) {
             BusStopTile(letter: stop.letter, size: 24, isOutlined: isSelected)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .shadow(color: .black.opacity(isSelected ? 0.3 : 0), radius: 3, y: 1)
