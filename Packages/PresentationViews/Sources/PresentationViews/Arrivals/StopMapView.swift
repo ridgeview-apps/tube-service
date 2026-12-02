@@ -139,7 +139,7 @@ struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
             .onChange(of: cardFrame) {
                 revealSelectedStop(with: proxy)
             }
-            .sensoryFeedback(.selection, trigger: selectedStopID) { _, newStopID in
+            .sensoryFeedback(.impact(weight: .medium), trigger: selectedStopID) { _, newStopID in
                 newStopID != nil
             }
         }
@@ -213,6 +213,7 @@ struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
         }
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 24))
+        .background(.background.opacity(0.6), in: .rect(cornerRadius: 24))
         .padding()
         .transition(.move(edge: .bottom).combined(with: .opacity))
     }
