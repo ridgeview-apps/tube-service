@@ -58,7 +58,7 @@ public struct BusStopDatabase: Sendable {
             orderedBy: ordering,
             orderingParameters
         )
-        return stops.map { NearbyBusStop($0, distance: location?.distance(to: $0.location)) }.groupedByPlace()
+        return stops.map { BusPlace.Stop($0, distance: location?.distance(to: $0.location)) }.groupedByPlace()
     }
 
     /// The stop across the road, when the stop's place has just one other stop.
@@ -97,7 +97,7 @@ public struct BusStopDatabase: Sendable {
         )
     }
 
-    private func stops(within radius: Double, of location: LocationCoordinate) -> [NearbyBusStop] {
+    private func stops(within radius: Double, of location: LocationCoordinate) -> [BusPlace.Stop] {
         let latSpan = radius / Self.minimumMetresPerDegree
         let lonSpan = latSpan / cos(location.lat * .pi / 180)
         let candidates = connection.stops(
@@ -114,7 +114,7 @@ public struct BusStopDatabase: Sendable {
             .map { (stop: $0, distance: location.distance(to: $0.location)) }
             .filter { $0.distance <= radius }
             .sorted { $0.distance < $1.distance }
-            .map { NearbyBusStop($0.stop, distance: $0.distance) }
+            .map { BusPlace.Stop($0.stop, distance: $0.distance) }
     }
 }
 

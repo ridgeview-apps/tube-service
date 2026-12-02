@@ -6,13 +6,13 @@ import SwiftUI
 public struct BusStopInfoView: View {
     let stop: BusStop
     /// Closures first, and none that have ended; nil until they first arrive.
-    let notices: [StationNotice]?
+    let notices: [StopNotice]?
     /// True until the notices first arrive or fail to load.
     let isLoadingNotices: Bool
 
     @Environment(\.locale) private var locale
 
-    public init(stop: BusStop, notices: [StationNotice]?, isLoadingNotices: Bool) {
+    public init(stop: BusStop, notices: [StopNotice]?, isLoadingNotices: Bool) {
         self.stop = stop
         self.notices = notices
         self.isLoadingNotices = isLoadingNotices
@@ -51,7 +51,7 @@ private let previewStop = BusStopDatabase.london.stops(ids: ["490000129R"])[0]
         NavigationStack {
             BusStopInfoView(
                 stop: previewStop,
-                notices: [StationNotice(text: "This stop is closed due to roadworks. Please use the temporary stop on Euston Road.", kind: "Closure")],
+                notices: [StopNotice(text: "This stop is closed due to roadworks. Please use the temporary stop on Euston Road.", kind: "Closure")],
                 isLoadingNotices: false
             )
         }

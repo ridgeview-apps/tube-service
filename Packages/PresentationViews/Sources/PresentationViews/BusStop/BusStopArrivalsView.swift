@@ -18,7 +18,7 @@ public struct BusStopArrivalsView: View {
     let selectedRoute: String?
     let arrivals: LiveArrivals
     /// Nil until they first arrive.
-    let notices: [StationNotice]?
+    let notices: [StopNotice]?
     @Binding var isFavourite: Bool
     let onRefresh: @Sendable () async -> Void
     let onAction: (Action) -> Void
@@ -31,7 +31,7 @@ public struct BusStopArrivalsView: View {
         routes: [String],
         selectedRoute: String?,
         arrivals: LiveArrivals,
-        notices: [StationNotice]?,
+        notices: [StopNotice]?,
         isFavourite: Binding<Bool>,
         onRefresh: @escaping @Sendable () async -> Void,
         onAction: @escaping (Action) -> Void
@@ -49,7 +49,7 @@ public struct BusStopArrivalsView: View {
 
     private var hasChips: Bool { routes.count > 1 }
 
-    private var currentNotice: StationNotice? {
+    private var currentNotice: StopNotice? {
         notices?.first { $0.timing(at: clock.now) == .current }
     }
 
@@ -70,7 +70,7 @@ public struct BusStopArrivalsView: View {
                     }
                 }
                 .padding(.horizontal, 16)
-                StationBoardsView(arrivals: arrivals, style: .bus)
+                StopBoardsView(arrivals: arrivals, style: .bus)
                 FavouritesButton(.busStop, style: .large, isSelected: $isFavourite)
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, 16)
@@ -141,7 +141,7 @@ private struct OppositeStopRow: View {
 }
 
 private struct BusStopNoticeRow: View {
-    let notice: StationNotice
+    let notice: StopNotice
     let stopName: String
     let action: () -> Void
 
@@ -151,7 +151,7 @@ private struct BusStopNoticeRow: View {
                 Image(systemName: notice.isClosure ? "exclamationmark.triangle.fill" : "info.circle")
                     .foregroundStyle(notice.isClosure ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
                     .accessibilityHidden(true)
-                Text(notice.text.removingStationNamePrefix(stopName))
+                Text(notice.text.removingStopNamePrefix(stopName))
                     .foregroundStyle(.primary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
@@ -194,7 +194,7 @@ private struct Previewer: View {
     var busArrivals: [BusArrival] = ModelStubs.busArrivalsKingsCrossStationR
     var loadingState: LoadingState = .loaded
     var refreshDate: Date? = .now
-    var notices: [StationNotice]? = []
+    var notices: [StopNotice]? = []
     var hasOpposite = true
     @State var selectedRoute: String?
     @State private var isFavourite = false
@@ -304,7 +304,7 @@ private struct Previewer: View {
 #Preview("Closure") {
     Previewer(
         notices: [
-            StationNotice(
+            StopNotice(
                 text: "King's Cross Station (R) towards Euston: This stop is closed due to roadworks. Please use the temporary stop 50 metres before it on Euston Road.",
                 kind: "Closure"
             )

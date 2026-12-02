@@ -1,9 +1,9 @@
 import Shared
 import XCTest
 
-struct ArrivalsStopPickerPage: Page {
+struct StationsPage: Page {
     let app: XCUIApplication
-    var rootElement: XCUIElement { app.collectionViews[AccessibilityID.ArrivalsStopPicker.list] }
+    var rootElement: XCUIElement { app.collectionViews[AccessibilityID.Stations.list] }
 
     /// Taps a station in the Nearby section, which opens its Station screen.
     ///
@@ -17,7 +17,7 @@ struct ArrivalsStopPickerPage: Page {
     ///
     /// - Parameter stationID: A `Station` ID, e.g. "HUBKGX".
     func favouriteStation(_ stationID: String) -> XCUIElement {
-        app.buttons[AccessibilityID.ArrivalsStopPicker.favouriteStation(stationID)]
+        app.buttons[AccessibilityID.Stations.favouriteStation(stationID)]
     }
 
     /// Taps a favourite station, which opens its Station screen.

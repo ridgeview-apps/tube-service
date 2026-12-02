@@ -11,7 +11,7 @@ public final class BusStopsDataStore {
     private let tflAPI: TflAPIClientType
     private let now: () -> Date
 
-    private(set) var noticesByStopID: [BusStop.ID: RemoteData<[StationNotice]>] = [:]
+    private(set) var noticesByStopID: [BusStop.ID: RemoteData<[StopNotice]>] = [:]
 
     public init(tflAPI: TflAPIClientType, now: @escaping () -> Date = { .now }) {
         self.tflAPI = tflAPI
@@ -21,7 +21,7 @@ public final class BusStopsDataStore {
     // MARK: - Outputs
 
     /// The stop's notices that haven't ended, closures first, or nil until they first arrive.
-    public func notices(forStopID stopID: BusStop.ID) -> [StationNotice]? {
+    public func notices(forStopID stopID: BusStop.ID) -> [StopNotice]? {
         guard let notices = noticesByStopID[stopID], notices.fetchedAt != nil else { return nil }
         let now = now()
         return notices.value.filter { $0.timing(at: now) != .ended }
@@ -50,7 +50,7 @@ public final class BusStopsDataStore {
 
         do {
             let disruptedPoints = try await tflAPI.fetchBusStopDisruptions(stopID: stopID).decodedModel
-            noticesByStopID[stopID]?.succeed(with: disruptedPoints.compactMap(StationNotice.init).prioritised(), fetchedAt: now())
+            noticesByStopID[stopID]?.succeed(with: disruptedPoints.compactMap(StopNotice.init).prioritised(), fetchedAt: now())
         } catch {
             noticesByStopID[stopID]?.fetchState = .failure(error)
         }

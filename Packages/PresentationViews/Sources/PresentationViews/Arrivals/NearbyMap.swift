@@ -6,7 +6,7 @@ import SwiftUI
 struct NearbyMap<Stop: MapStop, Pin: MapContent>: View {
     let stops: [Stop]
     let center: LocationCoordinate
-    let place: BusStopMapView.Place?
+    let place: MapPlace?
     let initialSpan: Double
     let transitionSource: NavigationTransitionSource
     let onTap: () -> Void
@@ -57,7 +57,7 @@ struct NearbyMap<Stop: MapStop, Pin: MapContent>: View {
                     }
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(Text(.busStopMapButtonTitle))
+            .accessibilityLabel(Text(.nearbyMapButtonTitle))
         }
         .navigationTransitionSource(transitionSource)
     }

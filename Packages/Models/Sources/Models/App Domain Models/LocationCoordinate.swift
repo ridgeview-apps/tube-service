@@ -8,6 +8,8 @@ public struct LocationCoordinate: Codable, Hashable, Sendable {
         self.lat = lat
         self.lon = lon
     }
+
+    public static let centralLondon = LocationCoordinate(lat: 51.5080, lon: -0.1281)
 }
 
 extension LocationCoordinate: Identifiable {

@@ -56,7 +56,7 @@ struct StationArrivalsScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem {
-                StationInfoButton {
+                StopInfoButton {
                     openInfo()
                 }
             }

@@ -12,7 +12,7 @@ public struct BusStopsNearPlaceView: View {
     public enum Status: Sendable {
         case loading
         case failed
-        case loaded(BusStopMapView.Place, places: [BusPlace])
+        case loaded(MapPlace, places: [BusPlace])
     }
 
     let status: Status
@@ -52,7 +52,7 @@ public struct BusStopsNearPlaceView: View {
         }
     }
 
-    private func stopsList(around place: BusStopMapView.Place, places: [BusPlace]) -> some View {
+    private func stopsList(around place: MapPlace, places: [BusPlace]) -> some View {
         List {
             Section {
                 NearbyBusStopsMap(places: places, center: place.coordinate, place: place) { onAction(.tappedMap) }
@@ -94,7 +94,7 @@ private struct Previewer: View {
     private var status: BusStopsNearPlaceView.Status {
         guard let center else { return .failed }
         return .loaded(
-            BusStopMapView.Place(name: LocationName(title: placeName, subtitle: ""), coordinate: center),
+            MapPlace(name: LocationName(title: placeName, subtitle: ""), coordinate: center),
             places: BusStopDatabase.london.nearbyPlaces(to: center, within: 500, limit: 30)
         )
     }

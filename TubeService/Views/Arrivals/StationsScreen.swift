@@ -5,7 +5,7 @@ import Shared
 import SwiftUI
 
 @MainActor
-struct ArrivalsStopPickerScreen: View {
+struct StationsScreen: View {
 
     @Environment(Navigator.self) private var navigator
     @Environment(StationsDataStore.self) private var stations
@@ -32,7 +32,7 @@ struct ArrivalsStopPickerScreen: View {
     // MARK: - Layout
 
     var body: some View {
-        ArrivalsStopPickerView(
+        StationsView(
             content: content,
             mapCenter: mapCenter,
             mapStations: mapStations,
@@ -58,7 +58,7 @@ struct ArrivalsStopPickerScreen: View {
         featureFlags.isBusesEnabled ? L10n.trainsNavigationTitle : L10n.arrivalsNavigationTitle
     }
 
-    private var content: ArrivalsStopPickerView.Content {
+    private var content: StationsView.Content {
         if searchText.trimmed().isEmpty {
             .browse(
                 favourites: favouriteStations.map { StopRow(station: $0) },
@@ -78,7 +78,7 @@ struct ArrivalsStopPickerScreen: View {
     }
 
     private var mapCenter: LocationCoordinate {
-        location.currentLocationCoordinate ?? BusStopMapScreen.centralLondon
+        location.currentLocationCoordinate ?? .centralLondon
     }
 
     private var mapStations: [Station] {
@@ -98,7 +98,7 @@ struct ArrivalsStopPickerScreen: View {
             .map { StopRow(station: $0) }
     }
 
-    private func handleAction(_ action: ArrivalsStopPickerView.Action) {
+    private func handleAction(_ action: StationsView.Action) {
         switch action {
         case .tappedStation(let station):
             navigator.push(.station(.arrivals(station)))
@@ -126,7 +126,7 @@ struct ArrivalsStopPickerScreen: View {
 #if DEBUG
     #Preview {
         PreviewEnvironment(withNavigationHost: true) {
-            ArrivalsStopPickerScreen()
+            StationsScreen()
         }
     }
 #endif

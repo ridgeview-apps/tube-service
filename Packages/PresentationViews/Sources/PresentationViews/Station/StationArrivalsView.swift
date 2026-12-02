@@ -66,7 +66,7 @@ public struct StationArrivalsView: View {
                     onTap: lineStatus.isDisruption ? { onAction(.tappedLineStatusRow) } : nil
                 )
                 .padding(.horizontal, 16)
-                StationBoardsView(arrivals: arrivals)
+                StopBoardsView(arrivals: arrivals)
                 FavouritesButton(.station, style: .large, isSelected: $isFavourite)
                     .frame(maxWidth: .infinity)
                     .padding(.horizontal, 16)

@@ -285,28 +285,6 @@
         }
       }
     },
-    "bus.stop.map.button.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Map"
-          }
-        }
-      }
-    },
-    "bus.stop.map.collapse.button.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back to list"
-          }
-        }
-      }
-    },
     "bus.stop.map.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2683,6 +2661,28 @@
         }
       }
     },
+    "nearby.load.failure.subtitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap refresh to try again"
+          }
+        }
+      }
+    },
+    "nearby.map.button.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map"
+          }
+        }
+      }
+    },
     "nearby.show.on.map.button.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2690,17 +2690,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "See more on the map"
-          }
-        }
-      }
-    },
-    "nearby.stations.load.failure.subtitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap refresh to try again"
           }
         }
       }
@@ -2716,7 +2705,7 @@
         }
       }
     },
-    "nearby.stations.update.failure" : {
+    "nearby.update.failure" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3830,50 +3819,6 @@
         }
       }
     },
-    "station.arrivals.empty" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No live arrivals right now"
-          }
-        }
-      }
-    },
-    "station.arrivals.empty.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pull down to refresh."
-          }
-        }
-      }
-    },
-    "station.arrivals.failure.retry.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pull down to try again."
-          }
-        }
-      }
-    },
-    "station.arrivals.refresh.failed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't update. Pull down to try again."
-          }
-        }
-      }
-    },
     "station.info.title" : {
       "comment" : "Labels the Station screen's toolbar button that opens the station's notices and location",
       "extractionState" : "manual",
@@ -3920,39 +3865,6 @@
         }
       }
     },
-    "station.location.directions.button.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get directions"
-          }
-        }
-      }
-    },
-    "station.location.section.header.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Location"
-          }
-        }
-      }
-    },
-    "station.location.show.in.maps.button.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show in Maps"
-          }
-        }
-      }
-    },
     "station.map.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3975,18 +3887,6 @@
         }
       }
     },
-    "station.notices.caption %@ %@" : {
-      "comment" : "A notice's kind and when it starts, e.g. \"Exit only · 21:30–22:40\"",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$@"
-          }
-        }
-      }
-    },
     "station.notices.empty" : {
       "comment" : "Shown in the station info sheet when TfL has no notices for the station",
       "extractionState" : "manual",
@@ -3995,120 +3895,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No closures or lift problems reported at this station."
-          }
-        }
-      }
-    },
-    "station.notices.kind.closure" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Closure"
-          }
-        }
-      }
-    },
-    "station.notices.kind.exit.only" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exit only"
-          }
-        }
-      }
-    },
-    "station.notices.kind.information" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Information"
-          }
-        }
-      }
-    },
-    "station.notices.kind.interchange" : {
-      "comment" : "A notice about changing between lines at the station",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Interchange"
-          }
-        }
-      }
-    },
-    "station.notices.kind.part.closure" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Part closure"
-          }
-        }
-      }
-    },
-    "station.notices.section.closures" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Closures"
-          }
-        }
-      }
-    },
-    "station.notices.section.later" : {
-      "comment" : "Notices that haven't started yet",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Later"
-          }
-        }
-      }
-    },
-    "station.notices.section.notices" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notices"
-          }
-        }
-      }
-    },
-    "station.notices.time.from %@" : {
-      "comment" : "When an upcoming notice starts, e.g. \"From 21:30\" or \"From Thu 19 Nov\"",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "From %@"
-          }
-        }
-      }
-    },
-    "station.notices.unavailable" : {
-      "comment" : "Shown in the station info sheet when the station's notices couldn't be loaded",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notices unavailable"
           }
         }
       }
@@ -4124,6 +3910,220 @@
     },
     "Stop point ticks" : {
 
+    },
+    "stop.arrivals.empty" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No live arrivals right now"
+          }
+        }
+      }
+    },
+    "stop.arrivals.empty.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull down to refresh."
+          }
+        }
+      }
+    },
+    "stop.arrivals.failure.retry.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull down to try again."
+          }
+        }
+      }
+    },
+    "stop.arrivals.refresh.failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't update. Pull down to try again."
+          }
+        }
+      }
+    },
+    "stop.location.directions.button.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get directions"
+          }
+        }
+      }
+    },
+    "stop.location.section.header.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location"
+          }
+        }
+      }
+    },
+    "stop.location.show.in.maps.button.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Maps"
+          }
+        }
+      }
+    },
+    "stop.map.collapse.button.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to list"
+          }
+        }
+      }
+    },
+    "stop.notices.caption %@ %@" : {
+      "comment" : "A notice's kind and when it starts, e.g. \"Exit only · 21:30–22:40\"",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "stop.notices.kind.closure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Closure"
+          }
+        }
+      }
+    },
+    "stop.notices.kind.exit.only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exit only"
+          }
+        }
+      }
+    },
+    "stop.notices.kind.information" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Information"
+          }
+        }
+      }
+    },
+    "stop.notices.kind.interchange" : {
+      "comment" : "A notice about changing between lines at the station",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interchange"
+          }
+        }
+      }
+    },
+    "stop.notices.kind.part.closure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part closure"
+          }
+        }
+      }
+    },
+    "stop.notices.section.closures" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Closures"
+          }
+        }
+      }
+    },
+    "stop.notices.section.later" : {
+      "comment" : "Notices that haven't started yet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        }
+      }
+    },
+    "stop.notices.section.notices" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notices"
+          }
+        }
+      }
+    },
+    "stop.notices.time.from %@" : {
+      "comment" : "When an upcoming notice starts, e.g. \"From 21:30\" or \"From Thu 19 Nov\"",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %@"
+          }
+        }
+      }
+    },
+    "stop.notices.unavailable" : {
+      "comment" : "Shown in the station info sheet when the station's notices couldn't be loaded",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notices unavailable"
+          }
+        }
+      }
     },
     "Straight lines" : {
 

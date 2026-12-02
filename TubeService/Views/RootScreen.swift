@@ -19,7 +19,7 @@ struct RootScreen: View {
         TabView(selection: $appNavigator.selectedTab) {
             lineStatusTab
             journeyPlannerTab
-            liveArrivalsTab
+            trainsTab
             if featureFlags.isBusesEnabled {
                 busesTab
             }
@@ -30,7 +30,7 @@ struct RootScreen: View {
         .systemStatusRefreshable()
         .onChange(of: featureFlags.isBusesEnabled) { _, isBusesEnabled in
             if !isBusesEnabled && appNavigator.selectedTab == .buses {
-                appNavigator.selectedTab = .arrivals
+                appNavigator.selectedTab = .trains
             }
         }
     }
@@ -59,16 +59,16 @@ struct RootScreen: View {
         .accessibilityIdentifier(AccessibilityID.Tab.journeyPlanner)
     }
 
-    private var liveArrivalsTab: some TabContent<AppTab> {
-        Tab(value: AppTab.arrivals) {
-            NavigationHost(navigator: appNavigator.arrivals) {
-                ArrivalsStopPickerScreen()
+    private var trainsTab: some TabContent<AppTab> {
+        Tab(value: AppTab.trains) {
+            NavigationHost(navigator: appNavigator.trains) {
+                StationsScreen()
                     .toolbar { SettingsToolbarItem() }
             }
         } label: {
             Label(arrivalsTabTitle, systemImage: arrivalsTabImage)
         }
-        .accessibilityIdentifier(AccessibilityID.Tab.arrivals)
+        .accessibilityIdentifier(AccessibilityID.Tab.trains)
     }
 
     private var arrivalsTabTitle: LocalizedStringResource {

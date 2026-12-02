@@ -11,6 +11,16 @@ enum MapPins<Stop: MapStop>: Hashable {
     case zoomedOut
 }
 
+public struct MapPlace: Hashable, Sendable {
+    public let name: LocationName
+    public let coordinate: LocationCoordinate
+
+    public init(name: LocationName, coordinate: LocationCoordinate) {
+        self.name = name
+        self.coordinate = coordinate
+    }
+}
+
 /// A map of stops that reports the area on screen whenever it stops moving, for the caller to load its stops. Tapping a pin
 /// shows the stop's card, which opens the stop. With VoiceOver on, a pin opens its stop directly.
 struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
@@ -20,7 +30,7 @@ struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
         case tappedStop(Stop)
     }
 
-    let place: BusStopMapView.Place?
+    let place: MapPlace?
     let pins: MapPins<Stop>
     let initialSpan: Double
     let zoomInTitle: LocalizedStringResource
@@ -60,7 +70,7 @@ struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
 
     init(
         center: LocationCoordinate,
-        place: BusStopMapView.Place?,
+        place: MapPlace?,
         pins: MapPins<Stop>,
         initialSpan: Double,
         zoomInTitle: LocalizedStringResource,

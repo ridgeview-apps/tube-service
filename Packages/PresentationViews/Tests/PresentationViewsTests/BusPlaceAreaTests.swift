@@ -34,7 +34,7 @@ struct BusPlaceAreaTests {
     private func places(_ namesAndAreas: [(name: String, area: String?)]) -> [BusPlace] {
         namesAndAreas.enumerated()
             .map { index, place in
-                NearbyBusStop(
+                BusPlace.Stop(
                     BusStop(
                         id: "\(index)",
                         name: place.name,

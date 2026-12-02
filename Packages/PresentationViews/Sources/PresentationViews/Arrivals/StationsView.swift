@@ -2,7 +2,7 @@ import Shared
 import SwiftUI
 import Models
 
-public struct ArrivalsStopPickerView: View {
+public struct StationsView: View {
 
     public enum Content: Sendable {
         case browse(favourites: [StopRow], recents: [StopRow], nearby: [StopRow])
@@ -128,7 +128,7 @@ public struct ArrivalsStopPickerView: View {
                 NearbyMapButton(mapID: ScrollTarget.map, scrollProxy: proxy) { onAction(.tappedMap) }
             }
         }
-        .accessibilityIdentifier(AccessibilityID.ArrivalsStopPicker.list)
+        .accessibilityIdentifier(AccessibilityID.Stations.list)
     }
 
     private var mapRow: some View {
@@ -184,7 +184,7 @@ public struct ArrivalsStopPickerView: View {
             StopRowCell(row: row)
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier(AccessibilityID.ArrivalsStopPicker.station(row.stationID))
+        .accessibilityIdentifier(AccessibilityID.Stations.station(row.stationID))
     }
 
     private func handleRecentsAction<Row>(_ action: RecentStopsList<StopRow, Row>.Action) {
@@ -237,7 +237,7 @@ private struct FavouriteStopRowCell: View {
                 .buttonStyle(.plain)
             }
         }
-        .accessibilityIdentifier(AccessibilityID.ArrivalsStopPicker.favouriteStation(row.stationID))
+        .accessibilityIdentifier(AccessibilityID.Stations.favouriteStation(row.stationID))
     }
 }
 
@@ -263,7 +263,7 @@ private struct Previewer: View {
     var locationAccessState: LocationAccess.State = .allowed(.loaded)
     var isSearchPresented = false
 
-    private var content: ArrivalsStopPickerView.Content {
+    private var content: StationsView.Content {
         if let searchResults {
             .searchResults(searchTerm: searchResults.searchTerm, stations: searchResults.stations)
         } else {
@@ -273,7 +273,7 @@ private struct Previewer: View {
 
     var body: some View {
         NavigationStack {
-            ArrivalsStopPickerView(
+            StationsView(
                 content: content,
                 mapCenter: LocationCoordinate(lat: 51.6302, lon: -0.1791),
                 mapStations: previewNearbyStations.map(\.station),

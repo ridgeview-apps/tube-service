@@ -2,12 +2,12 @@ import Foundation
 import Models
 
 /// The notices sheet's sections. Closures and notices keep `StationsDataStore`'s order; later ones come soonest first.
-struct StationNoticeSections: Equatable {
+struct StopNoticeSections: Equatable {
 
     struct Row: Identifiable, Equatable {
         /// TfL's text as published, which identifies the notice.
         let id: String
-        /// Without TfL's station name prefix.
+        /// Without TfL's stop name prefix.
         let text: String
         let kind: Kind?
         let isClosure: Bool
@@ -39,7 +39,7 @@ struct StationNoticeSections: Equatable {
         closures.isEmpty && notices.isEmpty && later.isEmpty
     }
 
-    init(notices: [StationNotice], stationName: String, now: Date, calendar: Calendar = .current) {
+    init(notices: [StopNotice], stopName: String, now: Date, calendar: Calendar = .current) {
         var closures: [Row] = []
         var current: [Row] = []
         var later: [(row: Row, start: Date)] = []
@@ -49,7 +49,7 @@ struct StationNoticeSections: Equatable {
             func row(startTime: StartTime?) -> Row {
                 Row(
                     id: notice.text,
-                    text: notice.text.removingStationNamePrefix(stationName),
+                    text: notice.text.removingStopNamePrefix(stopName),
                     kind: notice.kind.map(Kind.init(tflKind:)),
                     isClosure: notice.isClosure,
                     startTime: startTime
@@ -81,7 +81,7 @@ struct StationNoticeSections: Equatable {
     }
 }
 
-extension StationNoticeSections.Kind {
+extension StopNoticeSections.Kind {
     init(tflKind: String) {
         self =
             switch tflKind.lowercased() {
@@ -92,5 +92,18 @@ extension StationNoticeSections.Kind {
             case "interchange message": .interchange
             default: .other(tflKind)
             }
+    }
+}
+
+extension String {
+    /// TfL starts most notices with the stop's name, which only repeats the screen's title,
+    /// e.g. "KENTISH TOWN UNDERGROUND STATION: The station will close…" or "Pimlico: reduced escalator service…".
+    func removingStopNamePrefix(_ stopName: String) -> String {
+        guard let separator = range(of: ": ") else { return self }
+        let prefix = self[..<separator.lowerBound]
+        let isNamePrefix =
+            prefix.uppercased().hasSuffix("STATION")
+            || prefix.compare(stopName, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
+        return isNamePrefix ? String(self[separator.upperBound...]) : self
     }
 }

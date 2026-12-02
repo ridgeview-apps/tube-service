@@ -51,7 +51,7 @@ struct BusStopArrivalsScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem {
-                StationInfoButton(title: L10n.busStopInfoTitle) {
+                StopInfoButton(title: L10n.busStopInfoTitle) {
                     openInfo()
                 }
             }

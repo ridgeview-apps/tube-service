@@ -45,16 +45,3 @@ extension Sequence where Element == Station.LineGroup {
         return Set(filter { !disruptedLineIDs.isDisjoint(with: $0.lineIds) }.map(\.id))
     }
 }
-
-extension String {
-    /// TfL starts most notices with the station's name, which only repeats the screen's title,
-    /// e.g. "KENTISH TOWN UNDERGROUND STATION: The station will close…" or "Pimlico: reduced escalator service…".
-    func removingStationNamePrefix(_ stationName: String) -> String {
-        guard let separator = range(of: ": ") else { return self }
-        let prefix = self[..<separator.lowerBound]
-        let isStationName =
-            prefix.uppercased().hasSuffix("STATION")
-            || prefix.compare(stationName, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
-        return isStationName ? String(self[separator.upperBound...]) : self
-    }
-}

@@ -19,7 +19,7 @@ final class StationInfoTests: UITestCase {
         let app = try launchApp(with: configuration)
         let station =
             LineStatusPage.waitingToAppear(in: app)
-            .tabBar.tapArrivalsTab()
+            .tabBar.tapTrainsTab()
             .tapNearbyStation(kingsCrossStationID)
 
         let returnedStation =
