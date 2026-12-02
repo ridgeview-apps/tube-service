@@ -34,7 +34,7 @@ struct StationsScreen: View {
     var body: some View {
         StationsView(
             content: content,
-            mapCenter: mapCenter,
+            userLocation: location.currentLocationCoordinate,
             mapStations: mapStations,
             locationAccess: location.locationAccess,
             onAction: handleAction

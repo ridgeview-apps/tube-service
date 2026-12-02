@@ -6,6 +6,7 @@ import SwiftUI
 struct NearbyMap<Stop: MapStop, Pin: MapContent>: View {
     let stops: [Stop]
     let center: LocationCoordinate
+    let userLocation: LocationCoordinate?
     let place: MapPlace?
     let initialSpan: Double
     let transitionSource: NavigationTransitionSource
@@ -30,8 +31,12 @@ struct NearbyMap<Stop: MapStop, Pin: MapContent>: View {
         Map(position: $position, interactionModes: []) {
             if let place {
                 Marker(place.name.title, coordinate: place.coordinate.toCLLocation().coordinate)
-            } else {
-                UserAnnotation()
+            } else if let userLocation {
+                // Use a static dot (not UserAnnotation): MapKit keeps location updates running while the map exists, even on a hidden tab
+                Annotation("", coordinate: userLocation.toCLLocation().coordinate, anchor: .center) {
+                    UserLocationDot()
+                }
+                .annotationTitles(.hidden)
             }
             ForEach(stops) { stop in
                 pin(stop)
@@ -60,5 +65,16 @@ struct NearbyMap<Stop: MapStop, Pin: MapContent>: View {
             .accessibilityLabel(Text(.nearbyMapButtonTitle))
         }
         .navigationTransitionSource(transitionSource)
+    }
+}
+
+private struct UserLocationDot: View {
+    var body: some View {
+        Circle()
+            .fill(.blue)
+            .frame(width: 12, height: 12)
+            .padding(3)
+            .background(.white, in: .circle)
+            .shadow(color: .black.opacity(0.3), radius: 2)
     }
 }
