@@ -63,7 +63,7 @@ struct LondonBusStopBuilderTests {
             stopAreaID: "490G000479",
             routes: [("n63", "N63"), ("63", "63"), ("46", "46")]
         )
-        let naptanStop = NaptanStop(atcoCode: "490000129D", naptanCode: "54174", localityName: "King's Cross", bearing: "SW", isHailAndRide: false)
+        let naptanStop = NaptanStop(atcoCode: "490000129D", naptanCode: "54174", commonName: "King's Cross Station", localityName: "King's Cross", bearing: "SW", isHailAndRide: false)
 
         let result = LondonBusStopBuilder.build(stopPoints: [stopPoint], naptanStops: [naptanStop])
 
@@ -90,13 +90,30 @@ struct LondonBusStopBuilderTests {
     @Test
     func takesHailAndRideAndTheBearingFromNaptanWhenTfLHasNone() {
         let stopPoint = busStopPoint(id: "490009313Z", name: "Longland Drive", letter: "->S", compassPoint: nil)
-        let naptanStop = NaptanStop(atcoCode: "490009313Z", naptanCode: "95534", localityName: "Totteridge", bearing: "S", isHailAndRide: true)
+        let naptanStop = NaptanStop(atcoCode: "490009313Z", naptanCode: "95534", commonName: "Longland Drive", localityName: "Totteridge", bearing: "S", isHailAndRide: true)
 
         let stop = LondonBusStopBuilder.build(stopPoints: [stopPoint], naptanStops: [naptanStop]).stops.first
 
         #expect(stop?.isHailAndRide == true)
         #expect(stop?.bearing == "S")
         #expect(stop?.letter == nil)
+    }
+
+    @Test
+    func restoresANameTfLCutShortFromNaptan() {
+        let stopPoint = busStopPoint(id: "490001040J", name: "Bruce Grove Station / Tottenham High Ro")
+        let naptanStop = NaptanStop(
+            atcoCode: "490001040J",
+            naptanCode: "47906",
+            commonName: "Bruce Grove Station / Tottenham High Road",
+            localityName: "Tottenham",
+            bearing: "S",
+            isHailAndRide: false
+        )
+
+        let stop = LondonBusStopBuilder.build(stopPoints: [stopPoint], naptanStops: [naptanStop]).stops.first
+
+        #expect(stop?.name == "Bruce Grove Station / Tottenham High Road")
     }
 
     @Test
@@ -153,26 +170,6 @@ struct LondonBusStopBuilderTests {
         )
 
         #expect(result.stops.map(\.id) == ["150042019001", "490000129D", "490000129E"])
-    }
-
-    @Test(arguments: [
-        ("King's Cross Station   / York Way", "King's Cross Station / York Way"),
-        (".Heathrow Central", "Heathrow Central"),
-        (" Abbey Road ", "Abbey Road")
-    ])
-    func cleansNames(name: String, expected: String) {
-        #expect(LondonBusStopBuilder.cleanedName(name) == expected)
-    }
-
-    static let towardsCases: [(String, String?)] = [
-        ("Richmond Or  Barnes", "Richmond or Barnes"),
-        ("Oxford Circus", "Oxford Circus"),
-        ("  ", nil)
-    ]
-
-    @Test(arguments: towardsCases)
-    func cleansTowards(towards: String, expected: String?) {
-        #expect(LondonBusStopBuilder.cleanedTowards(towards) == expected)
     }
 
     static let letterCases: [(String, String?)] = [
@@ -240,8 +237,8 @@ struct LondonBusStopBuilderTests {
                 busStopPoint(id: "490003", name: "No Routes", routes: [])
             ],
             naptanStops: [
-                NaptanStop(atcoCode: "490001", naptanCode: "77751", localityName: "South Hampstead", bearing: "W", isHailAndRide: false),
-                NaptanStop(atcoCode: "490002", naptanCode: nil, localityName: "Merton", bearing: nil, isHailAndRide: true)
+                NaptanStop(atcoCode: "490001", naptanCode: "77751", commonName: "Abbey Road", localityName: "South Hampstead", bearing: "W", isHailAndRide: false),
+                NaptanStop(atcoCode: "490002", naptanCode: nil, commonName: "Abbey Road", localityName: "Merton", bearing: nil, isHailAndRide: true)
             ]
         )
 

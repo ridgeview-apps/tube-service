@@ -2,13 +2,15 @@
 public struct NaptanStop: Equatable, Sendable {
     public let atcoCode: String
     public let naptanCode: String?
+    public let commonName: String?
     public let localityName: String?
     public let bearing: String?
     public let isHailAndRide: Bool
 
-    public init(atcoCode: String, naptanCode: String?, localityName: String?, bearing: String?, isHailAndRide: Bool) {
+    public init(atcoCode: String, naptanCode: String?, commonName: String?, localityName: String?, bearing: String?, isHailAndRide: Bool) {
         self.atcoCode = atcoCode
         self.naptanCode = naptanCode
+        self.commonName = commonName
         self.localityName = localityName
         self.bearing = bearing
         self.isHailAndRide = isHailAndRide
@@ -26,7 +28,7 @@ public struct NaptanStop: Equatable, Sendable {
         guard !records.isEmpty else { return [] }
 
         let header = records.removeFirst()
-        let requiredColumns = ["ATCOCode", "NaptanCode", "LocalityName", "Bearing", "BusStopType"]
+        let requiredColumns = ["ATCOCode", "NaptanCode", "CommonName", "LocalityName", "Bearing", "BusStopType"]
         let missingColumns = requiredColumns.filter { !header.contains($0) }
         guard missingColumns.isEmpty else { throw MissingColumns(columns: missingColumns) }
 
@@ -40,6 +42,7 @@ public struct NaptanStop: Equatable, Sendable {
             return NaptanStop(
                 atcoCode: atcoCode,
                 naptanCode: value("NaptanCode"),
+                commonName: value("CommonName"),
                 localityName: value("LocalityName"),
                 bearing: value("Bearing"),
                 isHailAndRide: value("BusStopType") == "HAR"
