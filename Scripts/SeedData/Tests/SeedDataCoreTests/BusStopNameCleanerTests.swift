@@ -55,7 +55,9 @@ struct BusStopNameCleanerTests {
 
     @Test
     func keepsCommonAbbreviationsInANameThatWasNotCut() {
-        #expect(BusStopNameCleaner.name("Canada Square South / Canary Wharf Stn", fullName: "Canada Square South / Canary Wharf Station") == "Canada Square South / Canary Wharf Stn")
+        #expect(
+            BusStopNameCleaner.name("Canada Square South / Canary Wharf Stn", fullName: "Canada Square South / Canary Wharf Station") == "Canada Square South / Canary Wharf Stn"
+        )
     }
 
     @Test

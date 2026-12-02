@@ -19,7 +19,14 @@ struct NaptanStopTests {
 
         #expect(
             stops == [
-                NaptanStop(atcoCode: "490000129D", naptanCode: "54174", commonName: "King's Cross St. Pancras, Stop D", localityName: "King's Cross", bearing: "S", isHailAndRide: false),
+                NaptanStop(
+                    atcoCode: "490000129D",
+                    naptanCode: "54174",
+                    commonName: "King's Cross St. Pancras, Stop D",
+                    localityName: "King's Cross",
+                    bearing: "S",
+                    isHailAndRide: false
+                ),
                 NaptanStop(atcoCode: "490009313Z", naptanCode: "95534", commonName: "Longland Drive", localityName: "Totteridge", bearing: "S", isHailAndRide: true),
                 NaptanStop(atcoCode: "490002346HN", naptanCode: nil, commonName: "Aldrington Road \"North\"", localityName: "Streatham Park", bearing: nil, isHailAndRide: true)
             ]

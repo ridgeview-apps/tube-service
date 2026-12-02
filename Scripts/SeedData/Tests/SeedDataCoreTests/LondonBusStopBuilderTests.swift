@@ -63,7 +63,14 @@ struct LondonBusStopBuilderTests {
             stopAreaID: "490G000479",
             routes: [("n63", "N63"), ("63", "63"), ("46", "46")]
         )
-        let naptanStop = NaptanStop(atcoCode: "490000129D", naptanCode: "54174", commonName: "King's Cross Station", localityName: "King's Cross", bearing: "SW", isHailAndRide: false)
+        let naptanStop = NaptanStop(
+            atcoCode: "490000129D",
+            naptanCode: "54174",
+            commonName: "King's Cross Station",
+            localityName: "King's Cross",
+            bearing: "SW",
+            isHailAndRide: false
+        )
 
         let result = LondonBusStopBuilder.build(stopPoints: [stopPoint], naptanStops: [naptanStop])
 
