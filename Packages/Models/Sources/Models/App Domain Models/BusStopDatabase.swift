@@ -61,13 +61,18 @@ public struct BusStopDatabase: Sendable {
         return stops.map { BusPlace.Stop($0, distance: location?.distance(to: $0.location)) }.groupedByPlace()
     }
 
-    /// The stop across the road, when the stop's place has just one other stop.
+    /// The nearest stop running the other way, when that stop's own opposite is this stop.
     public func oppositeStop(of stop: BusStop) -> BusStop? {
-        let place = stops(within: BusPlace.maxSpan, of: stop.location)
-            .groupedByPlace()
-            .first { place in place.stops.contains { $0.stop.id == stop.id } }
-        guard let place, place.stops.count == 2 else { return nil }
-        return place.stops.first { $0.stop.id != stop.id }?.stop
+        guard let opposite = nearestStopRunningTheOtherWay(from: stop),
+            nearestStopRunningTheOtherWay(from: opposite)?.id == stop.id
+        else { return nil }
+        return opposite
+    }
+
+    private func nearestStopRunningTheOtherWay(from stop: BusStop) -> BusStop? {
+        stops(within: BusPlace.maxSpan, of: stop.location)
+            .map(\.stop)
+            .first(where: stop.runsTheOtherWay(to:))
     }
 
     /// The stops inside `bounds`, nearest its centre first, so a `limit` drops those at the edges.
@@ -115,6 +120,20 @@ public struct BusStopDatabase: Sendable {
             .filter { $0.distance <= radius }
             .sorted { $0.distance < $1.distance }
             .map { BusPlace.Stop($0.stop, distance: $0.distance) }
+    }
+}
+
+private extension BusStop {
+    static let compassPoints = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+
+    var headingInDegrees: Int? {
+        bearing.flatMap(Self.compassPoints.firstIndex(of:)).map { $0 * 45 }
+    }
+
+    func runsTheOtherWay(to other: BusStop) -> Bool {
+        guard let heading = headingInDegrees, let otherHeading = other.headingInDegrees else { return false }
+        let difference = abs(heading - otherHeading)
+        return min(difference, 360 - difference) >= 135
     }
 }
 

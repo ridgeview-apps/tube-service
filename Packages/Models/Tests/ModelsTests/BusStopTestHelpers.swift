@@ -12,7 +12,8 @@ func makeBusStop(
     stopCode: String? = nil,
     routes: [String] = [],
     metresNorth: Double = 0,
-    metresEast: Double = 0
+    metresEast: Double = 0,
+    bearing: String? = nil
 ) -> BusStop {
     BusStop(
         id: id,
@@ -26,7 +27,7 @@ func makeBusStop(
             lat: testOrigin.lat + metresNorth / 111_195,
             lon: testOrigin.lon + metresEast / (111_195 * cos(testOrigin.lat * .pi / 180))
         ),
-        bearing: nil,
+        bearing: bearing,
         isHailAndRide: false,
         routes: routes
     )

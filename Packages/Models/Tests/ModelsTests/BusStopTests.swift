@@ -172,33 +172,62 @@ struct BusStopTests {
     }
 
     @Test
-    func oppositeStopIsTheOtherStopAtAPlaceOfTwo() {
-        let northbound = makeBusStop("north", name: "Holloway Road", metresNorth: 0)
-        let southbound = makeBusStop("south", name: "Holloway Road", metresNorth: 30)
-        let database = BusStopDatabase(stops: [northbound, southbound, makeBusStop("other", name: "Other", metresNorth: 10)])
+    func oppositeStopIsTheNearestStopRunningTheOtherWay() {
+        let stops = [
+            makeBusStop("G", name: "Barnet Church", area: "490G1", bearing: "SE"),
+            makeBusStop("H", name: "Barnet Church", area: "490G1", metresNorth: -20, metresEast: 35, bearing: "SE"),
+            makeBusStop("K", name: "Barnet Church", area: "490G2", metresEast: -10, bearing: "NW"),
+            makeBusStop("L", name: "Barnet Church", area: "490G2", metresNorth: -20, metresEast: 20, bearing: "NW")
+        ]
+        let database = BusStopDatabase(stops: stops)
 
-        #expect(database.oppositeStop(of: northbound)?.id == "south")
-        #expect(database.oppositeStop(of: southbound)?.id == "north")
+        let opposites = stops.map { database.oppositeStop(of: $0)?.id }
+
+        #expect(opposites == ["K", "L", "G", "H"])
+    }
+
+    @Test(arguments: [
+        ("S", true),
+        ("SE", true),
+        ("E", false),
+        ("N", false),
+        (nil, false)
+    ])
+    func oppositeStopRunsRoughlyTheOtherWay(otherBearing: String?, isOpposite: Bool) {
+        let northbound = makeBusStop("north", bearing: "N")
+        let database = BusStopDatabase(stops: [northbound, makeBusStop("other", metresEast: 20, bearing: otherBearing)])
+
+        #expect((database.oppositeStop(of: northbound) != nil) == isOpposite)
     }
 
     @Test
-    func aStopAloneHasNoOppositeStop() {
-        let lone = makeBusStop("lone", name: "Swan Lane", metresNorth: 0)
-        let database = BusStopDatabase(stops: [lone, makeBusStop("other", name: "Other", metresNorth: 20)])
+    func aStopWithNoBearingHasNoOppositeStop() {
+        let unknown = makeBusStop("unknown")
+        let database = BusStopDatabase(stops: [unknown, makeBusStop("south", metresEast: 20, bearing: "S")])
 
-        #expect(database.oppositeStop(of: lone) == nil)
+        #expect(database.oppositeStop(of: unknown) == nil)
     }
 
     @Test
-    func aPlaceOfMoreThanTwoStopsHasNoOppositeStop() {
-        let first = makeBusStop("A", name: "King's Cross Station", metresNorth: 0)
-        let database = BusStopDatabase(stops: [
-            first,
-            makeBusStop("B", name: "King's Cross Station", metresNorth: 20),
-            makeBusStop("C", name: "King's Cross Station", metresNorth: 40)
-        ])
+    func aStopBeyond150MetresIsNotOpposite() {
+        let northbound = makeBusStop("north", bearing: "N")
+        let database = BusStopDatabase(stops: [northbound, makeBusStop("south", metresEast: 160, bearing: "S")])
 
-        #expect(database.oppositeStop(of: first) == nil)
+        #expect(database.oppositeStop(of: northbound) == nil)
+    }
+
+    @Test
+    func oppositeStopMustPickThisStopBack() {
+        let stops = [
+            makeBusStop("A", bearing: "N"),
+            makeBusStop("B", metresEast: 30, bearing: "S"),
+            makeBusStop("C", metresEast: 40, bearing: "N")
+        ]
+        let database = BusStopDatabase(stops: stops)
+
+        let opposites = stops.map { database.oppositeStop(of: $0)?.id }
+
+        #expect(opposites == [nil, "C", "B"])
     }
 
     @Test
