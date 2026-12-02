@@ -1,20 +1,18 @@
 import SwiftUI
 
-/// A route number tinted bus red.
+/// A route number on a bus-red badge, or plain on the accent colour.
 struct BusRouteTag: View {
     let route: String
     var isOnAccent = false
-
-    private var tint: Color { isOnAccent ? .white : .bus }
 
     var body: some View {
         Text(verbatim: route)
             .font(.footnote.weight(.semibold))
             .monospacedDigit()
-            .foregroundStyle(tint)
+            .foregroundStyle(.white)
             .padding(.horizontal, 5)
             .padding(.vertical, 1)
-            .background(tint.opacity(isOnAccent ? 0.22 : 0.14), in: .rect(cornerRadius: 4, style: .continuous))
+            .background(isOnAccent ? .clear : Color.busBadge, in: .rect(cornerRadius: 4, style: .continuous))
     }
 }
 

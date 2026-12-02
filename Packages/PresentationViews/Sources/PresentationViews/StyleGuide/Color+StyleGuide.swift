@@ -34,6 +34,10 @@ public extension Color {
         lightMode: rgb(220, 36, 31),
         darkMode: Color.midRed1
     )
+    static let busBadge = Color.adaptive(
+        lightMode: rgb(220, 36, 31),
+        darkMode: rgb(235, 65, 58)
+    )
     static let cableCar = Color.rgb(115, 79, 160)
     static let cycleHire = Color.rgb(236, 0, 0)
     static let coach = Color.rgb(255, 166, 0)
@@ -97,6 +101,7 @@ public extension ShapeStyle where Self == Color {
     static var tram: Color { .tram }
 
     static var bus: Color { .bus }
+    static var busBadge: Color { .busBadge }
     static var cableCar: Color { .cableCar }
     static var cycleHire: Color { .cycleHire }
     static var coach: Color { .coach }

@@ -50,7 +50,7 @@ struct ArrivalsBoardCellView: View {
                     .minimumScaleFactor(0.6)
                     .foregroundStyle(.white)
                     .frame(width: routeWidth, height: routeHeight)
-                    .background(Color.bus, in: .rect(cornerRadius: 5, style: .continuous))
+                    .background(Color.busBadge, in: .rect(cornerRadius: 5, style: .continuous))
             }
         }
     }

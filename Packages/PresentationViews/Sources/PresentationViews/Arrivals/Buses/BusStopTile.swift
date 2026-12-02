@@ -28,7 +28,7 @@ struct BusStopTile: View {
 
     private var tile: some View {
         RoundedRectangle(cornerRadius: size * 0.25, style: .continuous)
-            .fill(Color.bus)
+            .fill(Color.busBadge)
             .frame(width: size, height: size)
             .overlay {
                 Group {
