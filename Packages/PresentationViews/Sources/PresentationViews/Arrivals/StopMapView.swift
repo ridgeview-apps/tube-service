@@ -114,7 +114,8 @@ struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
                 camera = context.camera
                 onAction(.changedVisibleArea(LocationBounds(context.region)))
             }
-            .safeAreaInset(edge: .top) {
+            // Use overlay (not safeAreaInset): changing the map's safe area re-centres it on the user, so the hint toggled in a loop.
+            .overlay(alignment: .top) {
                 if pins == .zoomedOut {
                     zoomInButton
                 }
