@@ -4,23 +4,26 @@ import SwiftUI
 
 struct StationPin: MapContent {
     let station: Station
+    let locale: Locale
     var isSelected = false
 
     var body: some MapContent {
-        Annotation(station.name, coordinate: station.location.toCLLocation().coordinate, anchor: .center) {
-            StationPinSymbol(station: station, isSelected: isSelected)
+        Annotation(coordinate: station.location.toCLLocation().coordinate, anchor: .center) {
+            StationPinSymbol(isSelected: isSelected)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        } label: {
+            Text(station.name)
+            Text(station.lineNames(locale: locale))
         }
         .annotationTitles(.visible)
+        .annotationSubtitles(.hidden)
     }
 }
 
 private struct StationPinSymbol: View {
-    let station: Station
     let isSelected: Bool
 
     @ScaledMetric(relativeTo: .subheadline) private var size: CGFloat = 24
-    @Environment(\.locale) private var locale
 
     private var displayedSize: CGFloat { isSelected ? size * 1.6 : size }
 
@@ -40,7 +43,5 @@ private struct StationPinSymbol: View {
             }
             .shadow(color: .black.opacity(isSelected ? 0.3 : 0), radius: 3, y: 1)
             .animation(.snappy, value: isSelected)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(station.accessibilityLabel(locale: locale))
     }
 }

@@ -7,6 +7,8 @@ struct NearbyBusStopsMap: View {
     var place: BusStopMapView.Place?
     let onTap: () -> Void
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         NearbyMap(
             stops: places.flatMap(\.stops).map(\.stop),
@@ -16,7 +18,7 @@ struct NearbyBusStopsMap: View {
             transitionSource: .busStopMap(around: place?.name),
             onTap: onTap
         ) { stop in
-            BusStopPin(stop: stop)
+            BusStopPin(stop: stop, locale: locale)
         }
     }
 }

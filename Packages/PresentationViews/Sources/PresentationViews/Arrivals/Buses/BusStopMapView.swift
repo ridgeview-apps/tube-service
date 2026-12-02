@@ -29,6 +29,8 @@ public struct BusStopMapView: View {
     let pins: Pins
     let onAction: (Action) -> Void
 
+    @Environment(\.locale) private var locale
+
     static let initialSpan: Double = 800
 
     private var mapPins: MapPins<BusStop> {
@@ -54,7 +56,7 @@ public struct BusStopMapView: View {
             zoomInTitle: .busStopMapZoomIn,
             onAction: handleAction
         ) { stop, isSelected in
-            BusStopPin(stop: stop, isSelected: isSelected)
+            BusStopPin(stop: stop, locale: locale, isSelected: isSelected)
         } card: { stop in
             BusStopCell(stop: stop)
         }
