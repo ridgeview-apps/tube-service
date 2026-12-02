@@ -48,24 +48,33 @@ struct NearbySection<Map: View, Rows: View>: View {
 
     var body: some View {
         Section {
-            map
             switch locationAccess.state {
             case .notAsked:
                 allowLocationRow
+                map
             case .denied:
                 locationOffRow
-            case .allowed(.loaded) where isEmpty:
-                zeroResultsView
-            case .allowed(.failure) where isEmpty:
-                failureRow
-            case .allowed:
-                // A failed update keeps the last stops, which are usually still right
-                rows
+                map
+            case .allowed(let loadingState):
+                map
+                allowedRows(loadingState)
             }
         } header: {
             headerView
         }
         .lineGroupListRowStyle()
+    }
+
+    @ViewBuilder private func allowedRows(_ loadingState: LoadingState) -> some View {
+        switch loadingState {
+        case .loaded where isEmpty:
+            zeroResultsView
+        case .failure where isEmpty:
+            failureRow
+        default:
+            // A failed update keeps the last stops, which are usually still right
+            rows
+        }
     }
 
     @ViewBuilder private var headerView: some View {
