@@ -54,10 +54,10 @@ public enum LondonBusStopBuilder {
             }
             stopsByID[id] = LondonBusStop(
                 id: id,
-                name: cleanedName(commonName),
+                name: BusStopNameCleaner.name(commonName, fullName: naptanStop?.commonName),
                 locality: naptanStop?.localityName,
                 letter: letter,
-                towards: stopPoint.additionalProperty(category: "Direction", key: "Towards").flatMap(cleanedTowards),
+                towards: stopPoint.additionalProperty(category: "Direction", key: "Towards").flatMap(BusStopNameCleaner.towards),
                 stopCode: naptanStop?.naptanCode,
                 stopAreaID: stopPoint.stationNaptan,
                 lat: lat,
@@ -102,15 +102,6 @@ public enum LondonBusStopBuilder {
         return (String(prefix), Int(digits) ?? 0, String(suffix))
     }
 
-    static func cleanedName(_ name: String) -> String {
-        String(collapsingSpaces(in: name).drop { $0 == "." })
-    }
-
-    static func cleanedTowards(_ towards: String) -> String? {
-        let cleaned = collapsingSpaces(in: towards).replacingOccurrences(of: " Or ", with: " or ")
-        return cleaned.isEmpty ? nil : cleaned
-    }
-
     /// "Z2", "KX", "1-4" and "10A" are letters; arrows like "->N" and words like "E-bound" aren't.
     static func cleanedLetter(_ letter: String) -> String? {
         let cleaned = letter.trimmingCharacters(in: .whitespaces).uppercased()
@@ -120,9 +111,5 @@ public enum LondonBusStopBuilder {
             && cleaned.first != "-"
             && cleaned.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" }
         return isLetterLike ? cleaned : nil
-    }
-
-    private static func collapsingSpaces(in text: String) -> String {
-        text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
     }
 }
