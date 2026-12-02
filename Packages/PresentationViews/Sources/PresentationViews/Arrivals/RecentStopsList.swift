@@ -1,3 +1,4 @@
+import Shared
 import SwiftUI
 
 struct RecentStopsList<Stop: Identifiable, Row: View>: View {
@@ -47,5 +48,6 @@ struct RecentStopsList<Stop: Identifiable, Row: View>: View {
             .lineGroupListRowStyle()
         }
         .listSectionSpacing(.compact)
+        .accessibilityIdentifier(AccessibilityID.RecentStops.list)
     }
 }

@@ -23,6 +23,6 @@ public struct StopInfoButton: View {
                 Image(systemName: "info.circle")
             }
         }
-        .accessibilityIdentifier(AccessibilityID.StationArrivals.infoButton)
+        .accessibilityIdentifier(AccessibilityID.StopInfoButton.button)
     }
 }

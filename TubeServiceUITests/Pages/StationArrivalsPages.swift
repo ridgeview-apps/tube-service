@@ -31,7 +31,7 @@ struct StationArrivalsPage: Page {
 
     /// Taps the info button in the navigation bar, which presents the station's line statuses and notices.
     func tapInfoButton() -> StationInfoPage {
-        app.buttons[AccessibilityID.StationArrivals.infoButton].tapWhenHittable()
+        app.buttons[AccessibilityID.StopInfoButton.button].tapWhenHittable()
         return .waitingToAppear(in: app)
     }
 

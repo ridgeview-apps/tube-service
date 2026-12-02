@@ -96,4 +96,10 @@ extension XCUIApplication {
         // Inside a sheet, the screen underneath keeps a covered one too; the sheet's navigation bar comes first
         navigationBars.firstMatch.buttons["BackButton"].tapWhenHittable()
     }
+
+    /// The screen's search field.
+    var searchField: XCUIElement {
+        // SwiftUI's searchable modifier can't set an identifier, and each screen has one search field
+        searchFields.firstMatch
+    }
 }

@@ -1,5 +1,6 @@
 import MapKit
 import Models
+import Shared
 import SwiftUI
 
 /// Arrivals' Buses mode: favourite stops, then a map of the nearby stops above the nearest of them, grouped into
@@ -83,6 +84,7 @@ public struct BusStopsView: View {
                     BusStopCell(stop: stop)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier(AccessibilityID.BusStops.recentStop(stop.id))
             }
         } else {
             landingList
@@ -111,6 +113,7 @@ public struct BusStopsView: View {
                 NearbyMapButton(mapID: ScrollTarget.map, scrollProxy: proxy) { onAction(.tappedMap) }
             }
         }
+        .accessibilityIdentifier(AccessibilityID.BusStops.list)
     }
 
     private var mapRow: some View {
@@ -189,14 +192,17 @@ private struct FavouriteBusStopCell: View {
     @Environment(\.editMode) private var editMode
 
     var body: some View {
-        if editMode?.wrappedValue.isEditing == true {
-            BusStopCell(stop: stop)
-        } else {
-            Button(action: onTap) {
+        Group {
+            if editMode?.wrappedValue.isEditing == true {
                 BusStopCell(stop: stop)
+            } else {
+                Button(action: onTap) {
+                    BusStopCell(stop: stop)
+                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
         }
+        .accessibilityIdentifier(AccessibilityID.BusStops.favouriteStop(stop.id))
     }
 }
 

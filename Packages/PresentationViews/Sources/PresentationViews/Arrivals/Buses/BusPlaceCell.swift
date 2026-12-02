@@ -1,4 +1,5 @@
 import Models
+import Shared
 import SwiftUI
 
 struct BusPlaceCell: View {
@@ -61,6 +62,7 @@ struct BusPlaceCell: View {
                 .joined(separator: ", ")
         )
         .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier(AccessibilityID.BusPlace.stop(stop.id))
     }
 
     private var stopList: some View {
@@ -140,6 +142,7 @@ struct BusPlaceCell: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(stop.accessibilityDescription(locale: locale, leadingRoute: leadingRoute))
         .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier(AccessibilityID.BusPlace.stop(stop.id))
     }
 
     private func stopLabel(for stop: BusStop) -> some View {
