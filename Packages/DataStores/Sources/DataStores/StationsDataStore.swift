@@ -7,7 +7,7 @@ import Shared
 public final class StationsDataStore {
 
     struct FetchedDisruptionData {
-        var noticesByStationID: [Station.ID: [StationNotice]]
+        var noticesByStationID: [Station.ID: [StopNotice]]
         var fetchedAt: Date?
         var fetchState: DataFetchState
 
@@ -80,7 +80,7 @@ public final class StationsDataStore {
     }
 
     /// The station's notices that haven't ended, closures first, or nil until they first arrive.
-    public func notices(forStationID stationID: Station.ID) -> [StationNotice]? {
+    public func notices(forStationID stationID: Station.ID) -> [StopNotice]? {
         guard fetchedDisruptionData.fetchedAt != nil else { return nil }
         let now = now()
         return (fetchedDisruptionData.noticesByStationID[stationID] ?? []).filter { $0.timing(at: now) != .ended }
@@ -159,11 +159,11 @@ private extension String {
 
 private extension Sequence where Element == DisruptedPoint {
 
-    func toNoticesGroupedByStationID(stationsByAtcoCode: [String: Station]) -> [Station.ID: [StationNotice]] {
-        let stationNotices = compactMap { disruptedPoint -> (Station.ID, StationNotice)? in
+    func toNoticesGroupedByStationID(stationsByAtcoCode: [String: Station]) -> [Station.ID: [StopNotice]] {
+        let stationNotices = compactMap { disruptedPoint -> (Station.ID, StopNotice)? in
             guard let atcoCode = disruptedPoint.atcoCode,
                 let stationID = stationsByAtcoCode[atcoCode]?.id,
-                let notice = StationNotice(disruptedPoint)
+                let notice = StopNotice(disruptedPoint)
             else { return nil }
             return (stationID, notice)
         }

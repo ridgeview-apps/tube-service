@@ -14,18 +14,8 @@ public struct BusStopMapView: View {
         case zoomedOut
     }
 
-    public struct Place: Hashable, Sendable {
-        public let name: LocationName
-        public let coordinate: LocationCoordinate
-
-        public init(name: LocationName, coordinate: LocationCoordinate) {
-            self.name = name
-            self.coordinate = coordinate
-        }
-    }
-
     let center: LocationCoordinate
-    let place: Place?
+    let place: MapPlace?
     let pins: Pins
     let onAction: (Action) -> Void
 
@@ -40,7 +30,7 @@ public struct BusStopMapView: View {
         }
     }
 
-    public init(center: LocationCoordinate, place: Place? = nil, pins: Pins, onAction: @escaping (Action) -> Void) {
+    public init(center: LocationCoordinate, place: MapPlace? = nil, pins: Pins, onAction: @escaping (Action) -> Void) {
         self.center = center
         self.place = place
         self.pins = pins

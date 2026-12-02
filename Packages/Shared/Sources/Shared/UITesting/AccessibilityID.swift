@@ -11,7 +11,7 @@ public enum AccessibilityID {
     public enum Tab {
         public static let lineStatus = "tab.lineStatus"
         public static let journeyPlanner = "tab.journeyPlanner"
-        public static let arrivals = "tab.arrivals"
+        public static let trains = "tab.trains"
         public static let buses = "tab.buses"
         public static let maps = "tab.maps"
     }
@@ -68,14 +68,14 @@ public enum AccessibilityID {
         public static let stopsToggle = "journeyResults.stopsToggle"
     }
 
-    public enum ArrivalsStopPicker {
-        public static let list = "arrivalsStopPicker.list"
+    public enum Stations {
+        public static let list = "stations.list"
 
         /// A station row in the Recent section that opens its Station screen, by `Station` ID.
-        public static func station(_ stationID: String) -> String { "arrivalsStopPicker.station.\(stationID)" }
+        public static func station(_ stationID: String) -> String { "stations.station.\(stationID)" }
         /// A station row in the Favourites section that opens its Station screen, by `Station` ID.
         public static func favouriteStation(_ stationID: String) -> String {
-            "arrivalsStopPicker.favourite.station.\(stationID)"
+            "stations.favourite.station.\(stationID)"
         }
     }
 

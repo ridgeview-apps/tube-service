@@ -7,13 +7,13 @@ struct TabBar {
 
     /// The app's tabs, in the order it shows them.
     enum Tab: Int {
-        case lineStatus, journeyPlanner, arrivals, maps
+        case lineStatus, journeyPlanner, trains, maps
 
         var identifier: String {
             switch self {
             case .lineStatus: AccessibilityID.Tab.lineStatus
             case .journeyPlanner: AccessibilityID.Tab.journeyPlanner
-            case .arrivals: AccessibilityID.Tab.arrivals
+            case .trains: AccessibilityID.Tab.trains
             case .maps: AccessibilityID.Tab.maps
             }
         }
@@ -26,8 +26,8 @@ struct TabBar {
         return .waitingToAppear(in: app)
     }
 
-    func tapArrivalsTab() -> ArrivalsStopPickerPage {
-        tap(.arrivals)
+    func tapTrainsTab() -> StationsPage {
+        tap(.trains)
         return .waitingToAppear(in: app)
     }
 

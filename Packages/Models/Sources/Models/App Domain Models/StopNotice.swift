@@ -1,7 +1,7 @@
 import Foundation
 
-/// A TfL notice about a station, such as a closure, an exit only entrance or step-free access information.
-public struct StationNotice: Hashable, Sendable {
+/// A TfL notice about a station or bus stop, such as a closure, an exit only entrance or step-free access information.
+public struct StopNotice: Hashable, Sendable {
 
     public enum Timing: Equatable, Sendable {
         case current
@@ -63,7 +63,7 @@ public struct StationNotice: Hashable, Sendable {
     }
 }
 
-public extension StationNotice {
+public extension StopNotice {
     init?(_ disruptedPoint: DisruptedPoint) {
         // Some TfL descriptions break lines with an escaped "\n" followed by indentation, wrapped like a printed sign,
         // so a line starting in lower case carries on the sentence before it.

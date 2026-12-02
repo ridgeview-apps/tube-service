@@ -6,7 +6,7 @@ import SwiftUI
 /// The notices part of a Station or Stop info sheet: closures, other notices and later ones, or a row saying why there
 /// are none.
 struct NoticesSections: View {
-    let notices: [StationNotice]?
+    let notices: [StopNotice]?
     let isLoading: Bool
     /// Removed from the start of each notice, which TfL often begins with.
     let placeName: String
@@ -14,15 +14,15 @@ struct NoticesSections: View {
 
     @Environment(\.clock) private var clock
 
-    private var noticeSections: StationNoticeSections? {
-        notices.map { StationNoticeSections(notices: $0, stationName: placeName, now: clock.now) }
+    private var noticeSections: StopNoticeSections? {
+        notices.map { StopNoticeSections(notices: $0, stopName: placeName, now: clock.now) }
     }
 
     var body: some View {
         if let noticeSections, !noticeSections.isEmpty {
-            section(.stationNoticesSectionClosures, rows: noticeSections.closures)
-            section(.stationNoticesSectionNotices, rows: noticeSections.notices)
-            section(.stationNoticesSectionLater, rows: noticeSections.later)
+            section(.stopNoticesSectionClosures, rows: noticeSections.closures)
+            section(.stopNoticesSectionNotices, rows: noticeSections.notices)
+            section(.stopNoticesSectionLater, rows: noticeSections.later)
         } else {
             Section {
                 if noticeSections != nil {
@@ -32,21 +32,21 @@ struct NoticesSections: View {
                     ProgressView()
                         .frame(maxWidth: .infinity)
                 } else {
-                    Text(.stationNoticesUnavailable)
+                    Text(.stopNoticesUnavailable)
                         .foregroundStyle(.secondary)
                 }
             } header: {
-                Text(.stationNoticesSectionNotices)
+                Text(.stopNoticesSectionNotices)
             }
         }
     }
 
     @ViewBuilder
-    private func section(_ title: LocalizedStringResource, rows: [StationNoticeSections.Row]) -> some View {
+    private func section(_ title: LocalizedStringResource, rows: [StopNoticeSections.Row]) -> some View {
         if !rows.isEmpty {
             Section {
                 ForEach(rows) { row in
-                    StationNoticeRow(row: row)
+                    StopNoticeRow(row: row)
                 }
             } header: {
                 Text(title)
@@ -74,13 +74,13 @@ struct LocationSection: View {
                 .frame(height: 200)
                 .listRowInsets(EdgeInsets())
             if let mapURL {
-                linkRow(url: mapURL, text: .stationLocationShowInMapsButtonTitle)
+                linkRow(url: mapURL, text: .stopLocationShowInMapsButtonTitle)
             }
             if let directionsURL {
-                linkRow(url: directionsURL, text: .stationLocationDirectionsButtonTitle)
+                linkRow(url: directionsURL, text: .stopLocationDirectionsButtonTitle)
             }
         } header: {
-            Text(.stationLocationSectionHeaderTitle)
+            Text(.stopLocationSectionHeaderTitle)
         }
     }
 
@@ -119,8 +119,8 @@ private struct LocationMapView: View {
     }
 }
 
-private struct StationNoticeRow: View {
-    let row: StationNoticeSections.Row
+private struct StopNoticeRow: View {
+    let row: StopNoticeSections.Row
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -148,7 +148,7 @@ private struct StationNoticeRow: View {
 
     private var caption: String? {
         switch (kindLabel, timeLabel) {
-        case (let kind?, let time?): String(localized: .stationNoticesCaption(kind, time))
+        case (let kind?, let time?): String(localized: .stopNoticesCaption(kind, time))
         case (let kind?, nil): kind
         case (nil, let time?): time
         case (nil, nil): nil
@@ -157,11 +157,11 @@ private struct StationNoticeRow: View {
 
     private var kindLabel: String? {
         switch row.kind {
-        case .closure: String(localized: .stationNoticesKindClosure)
-        case .partClosure: String(localized: .stationNoticesKindPartClosure)
-        case .exitOnly: String(localized: .stationNoticesKindExitOnly)
-        case .information: String(localized: .stationNoticesKindInformation)
-        case .interchange: String(localized: .stationNoticesKindInterchange)
+        case .closure: String(localized: .stopNoticesKindClosure)
+        case .partClosure: String(localized: .stopNoticesKindPartClosure)
+        case .exitOnly: String(localized: .stopNoticesKindExitOnly)
+        case .information: String(localized: .stopNoticesKindInformation)
+        case .interchange: String(localized: .stopNoticesKindInterchange)
         case .other(let kind): kind
         case nil: nil
         }
@@ -172,9 +172,9 @@ private struct StationNoticeRow: View {
         case .laterToday(let start, let end?):
             (start..<end).formatted(.interval.hour().minute())
         case .laterToday(let start, nil):
-            String(localized: .stationNoticesTimeFrom(start.formatted(date: .omitted, time: .shortened)))
+            String(localized: .stopNoticesTimeFrom(start.formatted(date: .omitted, time: .shortened)))
         case .laterDay(let start):
-            String(localized: .stationNoticesTimeFrom(start.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))))
+            String(localized: .stopNoticesTimeFrom(start.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))))
         case nil:
             nil
         }

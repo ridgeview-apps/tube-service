@@ -5,7 +5,7 @@ import SwiftUI
 enum BusStopDestination: Hashable {
     case arrivals(BusStop)
     case info(BusStop)
-    case map(around: BusStopMapView.Place?)
+    case map(around: MapPlace?)
     case nearPlace(LocationName)
 
     @MainActor

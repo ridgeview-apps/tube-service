@@ -20,7 +20,7 @@ struct StationMapScreen: View {
 
     var body: some View {
         StationMapView(
-            center: location.currentLocationCoordinate ?? BusStopMapScreen.centralLondon,
+            center: location.currentLocationCoordinate ?? .centralLondon,
             pins: pins,
             onAction: handleAction
         )
@@ -32,7 +32,7 @@ struct StationMapScreen: View {
                 Button {
                     dismiss()
                 } label: {
-                    Label(L10n.busStopMapCollapseButtonTitle, systemImage: "arrow.down.right.and.arrow.up.left")
+                    Label(L10n.stopMapCollapseButtonTitle, systemImage: "arrow.down.right.and.arrow.up.left")
                 }
             }
         }

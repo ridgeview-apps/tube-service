@@ -35,8 +35,8 @@ struct StationArrivalsPage: Page {
         return .waitingToAppear(in: app)
     }
 
-    /// Taps the back button, which returns to the Arrivals screen the Station screen was opened from.
-    func tapBackButton() -> ArrivalsStopPickerPage {
+    /// Taps the back button, which returns to the Stations screen the Station screen was opened from.
+    func tapBackButton() -> StationsPage {
         app.tapBackButton()
         return .waitingToAppear(in: app)
     }

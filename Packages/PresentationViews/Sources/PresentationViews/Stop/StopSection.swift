@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A titled block on the Station screen, shared by its header, arrivals and info parts.
-struct StationSection<Content: View, Header: View>: View {
+/// A titled block on a Station or Stop screen.
+struct StopSection<Content: View, Header: View>: View {
     var cardBackground = true
     @ViewBuilder let content: () -> Content
     @ViewBuilder let header: () -> Header
@@ -24,7 +24,7 @@ struct StationSection<Content: View, Header: View>: View {
     }
 }
 
-extension StationSection where Header == EmptyView {
+extension StopSection where Header == EmptyView {
     init(cardBackground: Bool = true, @ViewBuilder content: @escaping () -> Content) {
         self.init(cardBackground: cardBackground, content: content, header: { EmptyView() })
     }

@@ -49,7 +49,7 @@ struct BusPlacesPrefixTests {
         stopCounts.enumerated()
             .flatMap { placeIndex, stopCount in
                 (0..<stopCount).map { stopIndex in
-                    NearbyBusStop(
+                    BusPlace.Stop(
                         stop(id: "\(placeIndex)-\(stopIndex)", name: "Place \(placeIndex)"),
                         distance: Double(placeIndex * 100 + stopIndex)
                     )

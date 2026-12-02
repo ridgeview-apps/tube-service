@@ -4,7 +4,7 @@ import Testing
 
 @testable import PresentationViews
 
-struct StationNoticeViewStateTests {
+struct StopNoticeViewStateTests {
 
     private static let london: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
@@ -18,15 +18,15 @@ struct StationNoticeViewStateTests {
 
     private static let twoPM = date("2026-11-12T14:00:00Z")
 
-    private static let information = StationNotice(text: "Mini ramps are available.", kind: "Information")
-    private static let currentClosure = StationNotice(text: "WEMBLEY PARK STATION: Westbound trains will not stop.", kind: "Part Closure")
-    private static let closureThisEvening = StationNotice(
+    private static let information = StopNotice(text: "Mini ramps are available.", kind: "Information")
+    private static let currentClosure = StopNotice(text: "WEMBLEY PARK STATION: Westbound trains will not stop.", kind: "Part Closure")
+    private static let closureThisEvening = StopNotice(
         text: "Exit only after the event.",
         kind: "Exit Only",
         startDate: date("2026-11-12T21:30:00Z"),
         endDate: date("2026-11-12T22:40:00Z")
     )
-    private static let closureNextWeek = StationNotice(
+    private static let closureNextWeek = StopNotice(
         text: "The station will close.",
         kind: "Closure",
         startDate: date("2026-11-19T00:00:00Z")
@@ -34,8 +34,8 @@ struct StationNoticeViewStateTests {
 
     // MARK: - Sheet sections
 
-    private func sections(_ notices: [StationNotice]) -> StationNoticeSections {
-        StationNoticeSections(notices: notices, stationName: "Wembley Park", now: Self.twoPM, calendar: Self.london)
+    private func sections(_ notices: [StopNotice]) -> StopNoticeSections {
+        StopNoticeSections(notices: notices, stopName: "Wembley Park", now: Self.twoPM, calendar: Self.london)
     }
 
     @Test
@@ -58,7 +58,7 @@ struct StationNoticeViewStateTests {
 
     @Test
     func laterTodayShowsItsEndOnlyWhenItEndsTheSameDay() {
-        let endsAfterMidnight = StationNotice(
+        let endsAfterMidnight = StopNotice(
             text: "Exit only after the concert.",
             kind: "Exit Only",
             startDate: Self.date("2026-11-12T23:00:00Z"),
@@ -89,8 +89,29 @@ struct StationNoticeViewStateTests {
 
     @Test
     func tflKindsMapToLabels() {
-        #expect(StationNoticeSections.Kind(tflKind: "Part Closure") == .partClosure)
-        #expect(StationNoticeSections.Kind(tflKind: "Interchange Message") == .interchange)
-        #expect(StationNoticeSections.Kind(tflKind: "Lift Works") == .other("Lift Works"))
+        #expect(StopNoticeSections.Kind(tflKind: "Part Closure") == .partClosure)
+        #expect(StopNoticeSections.Kind(tflKind: "Interchange Message") == .interchange)
+        #expect(StopNoticeSections.Kind(tflKind: "Lift Works") == .other("Lift Works"))
+    }
+
+    @Test
+    func stopNamePrefixIsRemovedFromANotice() {
+        let notice = "KINGS CROSS ST. PANCRAS STATION: The escalator to platform 5 is closed."
+
+        #expect(notice.removingStopNamePrefix("King's Cross & St Pancras International") == "The escalator to platform 5 is closed.")
+    }
+
+    @Test
+    func noticeWithoutAStopNamePrefixIsUnchanged() {
+        let notice = "Step-free access: lifts are out of service."
+
+        #expect(notice.removingStopNamePrefix("Pimlico") == notice)
+    }
+
+    @Test
+    func noticeStartingWithTheStopsOwnNameHasItRemoved() {
+        let notice = "Pimlico: reduced escalator service."
+
+        #expect(notice.removingStopNamePrefix("Pimlico") == "reduced escalator service.")
     }
 }

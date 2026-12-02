@@ -131,27 +131,6 @@ struct StationViewStateTests {
 
         #expect(disruptedIDs == [subSurface.id, metropolitanOnly.id])
     }
-
-    @Test
-    func stationNamePrefixIsRemovedFromANotice() {
-        let notice = "KINGS CROSS ST. PANCRAS STATION: The escalator to platform 5 is closed."
-
-        #expect(notice.removingStationNamePrefix("King's Cross & St Pancras International") == "The escalator to platform 5 is closed.")
-    }
-
-    @Test
-    func noticeWithoutAStationNamePrefixIsUnchanged() {
-        let notice = "Step-free access: lifts are out of service."
-
-        #expect(notice.removingStationNamePrefix("Pimlico") == notice)
-    }
-
-    @Test
-    func noticeStartingWithTheStationsOwnNameHasItRemoved() {
-        let notice = "Pimlico: reduced escalator service."
-
-        #expect(notice.removingStationNamePrefix("Pimlico") == "reduced escalator service.")
-    }
 }
 
 // MARK: - Private helpers

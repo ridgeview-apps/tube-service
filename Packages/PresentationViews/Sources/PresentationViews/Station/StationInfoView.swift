@@ -78,16 +78,16 @@ private let previewLines = [
     // 14:00 today, so the exit only notice starts later today
     let now = Calendar.current.date(bySettingHour: 14, minute: 0, second: 0, of: .now) ?? .now
     let notices = [
-        StationNotice(text: "WEMBLEY PARK STATION: Westbound trains will not stop here until 30 November.", kind: "Part Closure"),
-        StationNotice(text: "Wembley Park: No Step Free Access - Step free access is not available to the Jubilee line.", kind: "Information"),
-        StationNotice(text: "Step-free interchange between the Jubilee and Metropolitan lines.", kind: "Interchange Message"),
-        StationNotice(
+        StopNotice(text: "WEMBLEY PARK STATION: Westbound trains will not stop here until 30 November.", kind: "Part Closure"),
+        StopNotice(text: "Wembley Park: No Step Free Access - Step free access is not available to the Jubilee line.", kind: "Information"),
+        StopNotice(text: "Step-free interchange between the Jubilee and Metropolitan lines.", kind: "Interchange Message"),
+        StopNotice(
             text: "WEMBLEY PARK STATION: Thursday, between 2130 and 2240, the station will be exit only after the event.",
             kind: "Exit Only",
             startDate: Calendar.current.date(bySettingHour: 21, minute: 30, second: 0, of: now),
             endDate: Calendar.current.date(bySettingHour: 22, minute: 40, second: 0, of: now)
         ),
-        StationNotice(
+        StopNotice(
             text: "The lifts to platforms 5 and 6 will be closed for maintenance.",
             kind: "Information",
             startDate: Calendar.current.date(byAdding: .day, value: 7, to: now)

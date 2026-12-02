@@ -58,45 +58,46 @@ extension BusStop {
     }
 }
 
-public struct NearbyBusStop: Hashable, Sendable {
-    public let stop: BusStop
-    public let distance: Double?
-
-    public init(_ stop: BusStop, distance: Double?) {
-        self.stop = stop
-        self.distance = distance
-    }
-}
-
 /// Stops that read as one place, e.g. a stop on each side of the road.
 public struct BusPlace: Identifiable, Hashable, Sendable {
+
+    public struct Stop: Hashable, Sendable {
+        public let stop: BusStop
+        public let distance: Double?
+
+        public init(_ stop: BusStop, distance: Double?) {
+            self.stop = stop
+            self.distance = distance
+        }
+    }
+
     /// The first stop's ID.
     public let id: BusStop.ID
     public let name: String
     public let distance: Double?
     /// In the order they were grouped.
-    public let stops: [NearbyBusStop]
+    public let stops: [Stop]
 
     public var locality: String? { stops.first?.stop.locality }
 
     static let maxSpan: Double = 150
 }
 
-extension Sequence where Element == NearbyBusStop {
+extension Sequence where Element == BusPlace.Stop {
 
     /// Groups stops into places, keeping their order. Stops join a place if they share its stop area or name, and are
     /// within 150 m of its first stop, since some stop areas stretch along a road for half a kilometre.
     public func groupedByPlace() -> [BusPlace] {
-        var groups: [[NearbyBusStop]] = []
-        for nearbyStop in self {
+        var groups: [[BusPlace.Stop]] = []
+        for placeStop in self {
             let index = groups.firstIndex { group in
-                group[0].stop.location.distance(to: nearbyStop.stop.location) <= BusPlace.maxSpan
-                    && group.contains { $0.stop.isSamePlace(as: nearbyStop.stop) }
+                group[0].stop.location.distance(to: placeStop.stop.location) <= BusPlace.maxSpan
+                    && group.contains { $0.stop.isSamePlace(as: placeStop.stop) }
             }
             if let index {
-                groups[index].append(nearbyStop)
+                groups[index].append(placeStop)
             } else {
-                groups.append([nearbyStop])
+                groups.append([placeStop])
             }
         }
         return groups.map { stops in

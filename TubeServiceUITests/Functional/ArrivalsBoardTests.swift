@@ -18,7 +18,7 @@ final class ArrivalsBoardTests: UITestCase {
     @MainActor
     func testFavouritedBoardAddsItsStationToFavourites() throws {
         let app = try launchApp(with: configuration)
-        let arrivals = LineStatusPage.waitingToAppear(in: app).tabBar.tapArrivalsTab()
+        let arrivals = LineStatusPage.waitingToAppear(in: app).tabBar.tapTrainsTab()
         XCTAssertFalse(arrivals.favouriteStation(kingsCrossStationID).exists)
 
         let station =

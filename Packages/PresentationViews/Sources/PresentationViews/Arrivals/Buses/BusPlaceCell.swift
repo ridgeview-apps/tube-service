@@ -27,7 +27,7 @@ struct BusPlaceCell: View {
         isCollapsible(place) ? collapsedStopCount : place.stops.count
     }
 
-    private var visibleStops: [NearbyBusStop] {
+    private var visibleStops: [BusPlace.Stop] {
         Self.isCollapsible(place) && !isExpanded ? Array(place.stops.prefix(Self.collapsedStopCount)) : place.stops
     }
 
@@ -66,8 +66,8 @@ struct BusPlaceCell: View {
     private var stopList: some View {
         VStack(alignment: .leading, spacing: 10) {
             header
-            ForEach(visibleStops, id: \.stop.id) { nearbyStop in
-                stopButton(for: nearbyStop.stop)
+            ForEach(visibleStops, id: \.stop.id) { placeStop in
+                stopButton(for: placeStop.stop)
             }
             if hiddenStopCount > 0 {
                 Button {

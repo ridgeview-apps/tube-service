@@ -7,11 +7,11 @@ public struct StationInfo {
     /// True until the line statuses first arrive or fail to load.
     public let isLoadingLines: Bool
     /// Closures first, and none that have ended; nil until they first arrive.
-    public let notices: [StationNotice]?
+    public let notices: [StopNotice]?
     /// True until the notices first arrive or fail to load.
     public let isLoadingNotices: Bool
 
-    public init(lines: [Line], isLoadingLines: Bool = false, notices: [StationNotice]?, isLoadingNotices: Bool = false) {
+    public init(lines: [Line], isLoadingLines: Bool = false, notices: [StopNotice]?, isLoadingNotices: Bool = false) {
         self.lines = lines
         self.isLoadingLines = isLoadingLines
         self.notices = notices

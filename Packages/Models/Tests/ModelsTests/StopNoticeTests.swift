@@ -2,7 +2,7 @@ import Foundation
 import Models
 import Testing
 
-struct StationNoticeTests {
+struct StopNoticeTests {
 
     private static let london: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
@@ -56,7 +56,7 @@ struct StationNoticeTests {
             """#
         let point = try JSONDecoder.tflModelDecoder.decode(DisruptedPoint.self, from: Data(json.utf8))
 
-        let notice = try #require(StationNotice(point))
+        let notice = try #require(StopNotice(point))
 
         #expect(notice.text == "Bus Stop Closed\nPlease use the next stop or the previous stop to catch your bus")
     }
@@ -68,7 +68,7 @@ struct StationNoticeTests {
             """#
         let point = try JSONDecoder.tflModelDecoder.decode(DisruptedPoint.self, from: Data(json.utf8))
 
-        #expect(StationNotice(point)?.text == "Lifts closed\nUse the stairs or ramps")
+        #expect(StopNotice(point)?.text == "Lifts closed\nUse the stairs or ramps")
     }
 
     @Test
@@ -78,7 +78,7 @@ struct StationNoticeTests {
             """
         let point = try JSONDecoder.tflModelDecoder.decode(DisruptedPoint.self, from: Data(json.utf8))
 
-        #expect(StationNotice(point)?.text == "Exit only after the event.")
+        #expect(StopNotice(point)?.text == "Exit only after the event.")
     }
 
     @Test
@@ -88,20 +88,20 @@ struct StationNoticeTests {
             """#
         let point = try JSONDecoder.tflModelDecoder.decode(DisruptedPoint.self, from: Data(json.utf8))
 
-        #expect(StationNotice(point) == nil)
+        #expect(StopNotice(point) == nil)
     }
 
     // MARK: - Timing
 
     @Test
     func noticeWithoutDatesIsCurrent() {
-        let notice = StationNotice(text: "Mini ramps are available.")
+        let notice = StopNotice(text: "Mini ramps are available.")
         #expect(notice.timing(at: Self.twoPM, calendar: Self.london) == .current)
     }
 
     @Test
     func noticeThatHasStartedIsCurrent() {
-        let notice = StationNotice(
+        let notice = StopNotice(
             text: "Lifts are closed.",
             startDate: Self.date("2026-11-01T00:00:00Z"),
             endDate: Self.date("2026-11-30T00:00:00Z")
@@ -111,7 +111,7 @@ struct StationNoticeTests {
 
     @Test
     func noticeStartingThisEveningIsLaterToday() {
-        let notice = StationNotice(
+        let notice = StopNotice(
             text: "Exit only after the event.",
             startDate: Self.date("2026-11-12T21:30:00Z"),
             endDate: Self.date("2026-11-12T22:40:00Z")
@@ -121,13 +121,13 @@ struct StationNoticeTests {
 
     @Test
     func noticeStartingAfterMidnightIsLaterDay() {
-        let notice = StationNotice(text: "The station will close.", startDate: Self.date("2026-11-13T00:30:00Z"))
+        let notice = StopNotice(text: "The station will close.", startDate: Self.date("2026-11-13T00:30:00Z"))
         #expect(notice.timing(at: Self.date("2026-11-12T23:30:00Z"), calendar: Self.london) == .laterDay)
     }
 
     @Test
     func noticeWhoseEndHasPassedHasEnded() {
-        let notice = StationNotice(
+        let notice = StopNotice(
             text: "Exit only after the event.",
             startDate: Self.date("2026-11-12T11:30:00Z"),
             endDate: Self.date("2026-11-12T12:40:00Z")

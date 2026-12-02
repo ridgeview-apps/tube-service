@@ -2,7 +2,7 @@ import Shared
 import SwiftUI
 
 /// The Station or Stop screen's toolbar button that opens its info sheet.
-public struct StationInfoButton: View {
+public struct StopInfoButton: View {
     let title: LocalizedStringResource
     let action: () -> Void
 

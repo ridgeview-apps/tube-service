@@ -75,7 +75,7 @@ struct BusStopsScreen: View {
     }
 
     private var mapCenter: LocationCoordinate {
-        location.currentLocationCoordinate ?? BusStopMapScreen.centralLondon
+        location.currentLocationCoordinate ?? .centralLondon
     }
 
     private func nearbyPlaces(to coordinate: LocationCoordinate) -> [BusPlace] {

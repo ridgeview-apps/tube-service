@@ -6,13 +6,12 @@ import SwiftUI
 @MainActor
 struct BusStopMapScreen: View {
 
-    let place: BusStopMapView.Place?
+    let place: MapPlace?
 
     @Environment(Navigator.self) private var navigator
     @Environment(LocationDataStore.self) private var location
     @Environment(\.dismiss) private var dismiss
 
-    static let centralLondon = LocationCoordinate(lat: 51.5080, lon: -0.1281)
     private static let maxVisibleAreaSide: Double = 2_000
     private static let loadedMargin = 0.25
     private static let maxStops = 250
@@ -23,7 +22,7 @@ struct BusStopMapScreen: View {
 
     var body: some View {
         BusStopMapView(
-            center: place?.coordinate ?? location.currentLocationCoordinate ?? Self.centralLondon,
+            center: place?.coordinate ?? location.currentLocationCoordinate ?? .centralLondon,
             place: place,
             pins: pins,
             onAction: handleAction
@@ -36,7 +35,7 @@ struct BusStopMapScreen: View {
                 Button {
                     dismiss()
                 } label: {
-                    Label(L10n.busStopMapCollapseButtonTitle, systemImage: "arrow.down.right.and.arrow.up.left")
+                    Label(L10n.stopMapCollapseButtonTitle, systemImage: "arrow.down.right.and.arrow.up.left")
                 }
             }
         }

@@ -4,7 +4,7 @@ import SwiftUI
 struct NearbyBusStopsMap: View {
     let places: [BusPlace]
     let center: LocationCoordinate
-    var place: BusStopMapView.Place?
+    var place: MapPlace?
     let onTap: () -> Void
 
     @Environment(\.locale) private var locale

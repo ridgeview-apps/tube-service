@@ -2,7 +2,7 @@ import Shared
 import SwiftUI
 
 /// Live boards, with a placeholder while they first load and a message when there are none.
-struct StationBoardsView: View {
+struct StopBoardsView: View {
 
     let arrivals: LiveArrivals
     var style: ArrivalsBoardState.Style = .train
@@ -15,7 +15,7 @@ struct StationBoardsView: View {
     @Environment(\.pausesRepeatingAnimations) private var pausesRepeatingAnimations
 
     var body: some View {
-        StationSection(cardBackground: false) {
+        StopSection(cardBackground: false) {
             VStack(alignment: .leading, spacing: 8) {
                 refreshFailure
                 if !boardStates.isEmpty {
@@ -34,9 +34,9 @@ struct StationBoardsView: View {
                 } else {
                     switch loadingState {
                     case .loading: placeholderBoard
-                    case .loaded: messageBoard(Text(.stationArrivalsEmpty), hint: Text(.stationArrivalsEmptyHint))
+                    case .loaded: messageBoard(Text(.stopArrivalsEmpty), hint: Text(.stopArrivalsEmptyHint))
                     case .failure(let errorMessage):
-                        messageBoard(Text(errorMessage), hint: Text(.stationArrivalsFailureRetryHint))
+                        messageBoard(Text(errorMessage), hint: Text(.stopArrivalsFailureRetryHint))
                     }
                 }
             }
@@ -47,7 +47,7 @@ struct StationBoardsView: View {
     @ViewBuilder private var refreshFailure: some View {
         if case .failure = loadingState, !boardStates.isEmpty {
             Label {
-                Text(.stationArrivalsRefreshFailed)
+                Text(.stopArrivalsRefreshFailed)
             } icon: {
                 Image(systemName: "exclamationmark.circle.fill")
             }

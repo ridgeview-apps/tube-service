@@ -106,7 +106,7 @@ struct NearbySection<Map: View, Rows: View>: View {
     private var updateFailureView: some View {
         HStack(spacing: 8) {
             LoadingStatusView(
-                loadingState: .failure(errorMessage: String(localized: .nearbyStationsUpdateFailure))
+                loadingState: .failure(errorMessage: String(localized: .nearbyUpdateFailure))
             )
             .defaultLoadingStatusStyle()
             Button {
@@ -170,7 +170,7 @@ struct NearbySection<Map: View, Rows: View>: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(.locationDetectionFailure)
-                Text(.nearbyStationsLoadFailureSubtitle)
+                Text(.nearbyLoadFailureSubtitle)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

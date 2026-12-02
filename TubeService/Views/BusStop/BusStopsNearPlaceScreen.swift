@@ -39,7 +39,7 @@ struct BusStopsNearPlaceScreen: View {
                 within: Self.maxPlaceDistance,
                 limit: Self.maxPlaces
             )
-            status = .loaded(BusStopMapView.Place(name: place, coordinate: center), places: places)
+            status = .loaded(MapPlace(name: place, coordinate: center), places: places)
         } catch is CancellationError {
             return
         } catch {

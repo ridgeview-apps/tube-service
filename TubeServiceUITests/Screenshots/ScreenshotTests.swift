@@ -33,7 +33,7 @@ final class ScreenshotTests: ScreenshotTestCase {
         let journeyResults = journeyPlanner.tapFirstRecentJourney().tapFirstJourney().tapFirstStopsButton()
         capture(journeyResults, as: "JourneyPlannerResults")
 
-        let arrivals = journeyResults.tabBar.tapArrivalsTab()
+        let arrivals = journeyResults.tabBar.tapTrainsTab()
         capture(arrivals, as: "Arrivals")
 
         let abbeyWood = arrivals.tapFavouriteStation("HUBABW")

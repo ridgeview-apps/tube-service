@@ -8,8 +8,8 @@ struct BusStopTests {
     @Test
     func stopsSharingAStopAreaAreOnePlace() {
         let stops = [
-            nearbyStop("A", name: "Holloway Road", area: "490G1", metresNorth: 0),
-            nearbyStop("B", name: "Holloway Road / Nag's Head", area: "490G1", metresNorth: 30)
+            placeStop("A", name: "Holloway Road", area: "490G1", metresNorth: 0),
+            placeStop("B", name: "Holloway Road / Nag's Head", area: "490G1", metresNorth: 30)
         ]
 
         let places = stops.groupedByPlace()
@@ -20,8 +20,8 @@ struct BusStopTests {
     @Test
     func stopsWithTheSameNameAndNoStopAreaAreOnePlace() {
         let stops = [
-            nearbyStop("A", name: "King's Cross Station", area: nil, metresNorth: 0),
-            nearbyStop("B", name: "King's Cross Station", area: nil, metresNorth: 40)
+            placeStop("A", name: "King's Cross Station", area: nil, metresNorth: 0),
+            placeStop("B", name: "King's Cross Station", area: nil, metresNorth: 40)
         ]
 
         let places = stops.groupedByPlace()
@@ -32,8 +32,8 @@ struct BusStopTests {
     @Test
     func stopsInTheSameStopAreaFarApartAreSeparatePlaces() {
         let stops = [
-            nearbyStop("A", name: "Longland Drive", area: "490G1", metresNorth: 0),
-            nearbyStop("B", name: "Longland Drive", area: "490G1", metresNorth: 300)
+            placeStop("A", name: "Longland Drive", area: "490G1", metresNorth: 0),
+            placeStop("B", name: "Longland Drive", area: "490G1", metresNorth: 300)
         ]
 
         let places = stops.groupedByPlace()
@@ -44,8 +44,8 @@ struct BusStopTests {
     @Test
     func unrelatedStopsCloseTogetherAreSeparatePlaces() {
         let stops = [
-            nearbyStop("A", name: "Swinton Street", area: "490G1", metresNorth: 0),
-            nearbyStop("B", name: "Acton Street", area: "490G2", metresNorth: 20)
+            placeStop("A", name: "Swinton Street", area: "490G1", metresNorth: 0),
+            placeStop("B", name: "Acton Street", area: "490G2", metresNorth: 20)
         ]
 
         let places = stops.groupedByPlace()
@@ -56,9 +56,9 @@ struct BusStopTests {
     @Test
     func placesKeepTheOrderOfTheirStopsAndAreNamedAfterTheFirst() {
         let stops = [
-            nearbyStop("far", name: "Far Road", area: nil, metresNorth: 500),
-            nearbyStop("corner", name: "Near Road / Corner", area: "490G1", metresNorth: 120),
-            nearbyStop("near", name: "Near Road", area: "490G1", metresNorth: 100)
+            placeStop("far", name: "Far Road", area: nil, metresNorth: 500),
+            placeStop("corner", name: "Near Road / Corner", area: "490G1", metresNorth: 120),
+            placeStop("near", name: "Near Road", area: "490G1", metresNorth: 100)
         ]
 
         let places = stops.groupedByPlace()
@@ -290,7 +290,7 @@ struct BusStopTests {
         metres / (111_195 * cos(testOrigin.lat * .pi / 180))
     }
 
-    private func nearbyStop(_ id: String, name: String, area: String?, metresNorth: Double) -> NearbyBusStop {
-        NearbyBusStop(makeBusStop(id, name: name, area: area, metresNorth: metresNorth), distance: metresNorth)
+    private func placeStop(_ id: String, name: String, area: String?, metresNorth: Double) -> BusPlace.Stop {
+        BusPlace.Stop(makeBusStop(id, name: name, area: area, metresNorth: metresNorth), distance: metresNorth)
     }
 }
