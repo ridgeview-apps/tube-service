@@ -21,7 +21,7 @@ public struct StationsView: View {
     }
 
     let content: Content
-    let mapCenter: LocationCoordinate
+    let userLocation: LocationCoordinate?
     let mapStations: [Station]
     let locationAccess: LocationAccess
     let onAction: (Action) -> Void
@@ -51,13 +51,13 @@ public struct StationsView: View {
 
     public init(
         content: Content,
-        mapCenter: LocationCoordinate,
+        userLocation: LocationCoordinate?,
         mapStations: [Station],
         locationAccess: LocationAccess,
         onAction: @escaping (Action) -> Void
     ) {
         self.content = content
-        self.mapCenter = mapCenter
+        self.userLocation = userLocation
         self.mapStations = mapStations
         self.locationAccess = locationAccess
         self.onAction = onAction
@@ -132,7 +132,7 @@ public struct StationsView: View {
     }
 
     private var mapRow: some View {
-        NearbyStationsMap(stations: mapStations, center: mapCenter) { onAction(.tappedMap) }
+        NearbyStationsMap(stations: mapStations, userLocation: userLocation) { onAction(.tappedMap) }
             .listRowInsets(EdgeInsets())
             .id(ScrollTarget.map)
     }
@@ -275,7 +275,7 @@ private struct Previewer: View {
         NavigationStack {
             StationsView(
                 content: content,
-                mapCenter: LocationCoordinate(lat: 51.6302, lon: -0.1791),
+                userLocation: LocationCoordinate(lat: 51.6302, lon: -0.1791),
                 mapStations: previewNearbyStations.map(\.station),
                 locationAccess: .init(state: locationAccessState) {
                     print("Permissions requested")

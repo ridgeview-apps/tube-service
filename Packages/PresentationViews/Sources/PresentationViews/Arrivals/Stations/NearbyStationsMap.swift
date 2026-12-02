@@ -3,7 +3,7 @@ import SwiftUI
 
 struct NearbyStationsMap: View {
     let stations: [Station]
-    let center: LocationCoordinate
+    let userLocation: LocationCoordinate?
     let onTap: () -> Void
 
     @Environment(\.locale) private var locale
@@ -11,7 +11,8 @@ struct NearbyStationsMap: View {
     var body: some View {
         NearbyMap(
             stops: stations,
-            center: center,
+            center: userLocation ?? .centralLondon,
+            userLocation: userLocation,
             place: nil,
             initialSpan: StationMapView.initialSpan,
             transitionSource: .stationMap,

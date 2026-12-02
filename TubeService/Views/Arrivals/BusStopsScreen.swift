@@ -55,7 +55,7 @@ struct BusStopsScreen: View {
                 favourites: favouriteStops,
                 recents: recentStops,
                 nearby: nearby,
-                mapCenter: mapCenter,
+                userLocation: location.currentLocationCoordinate,
                 mapPlaces: location.currentLocationCoordinate == nil ? nearbyPlaces(to: mapCenter) : nearby,
                 locationAccess: location.locationAccess,
                 onAction: handleBusStopsAction

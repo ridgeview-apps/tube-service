@@ -21,7 +21,7 @@ public struct BusStopsView: View {
     let favourites: [BusStop]
     let recents: [BusStop]
     let nearby: [BusPlace]
-    let mapCenter: LocationCoordinate
+    let userLocation: LocationCoordinate?
     let mapPlaces: [BusPlace]
     let locationAccess: LocationAccess
     let onAction: (Action) -> Void
@@ -44,7 +44,7 @@ public struct BusStopsView: View {
         favourites: [BusStop],
         recents: [BusStop],
         nearby: [BusPlace],
-        mapCenter: LocationCoordinate,
+        userLocation: LocationCoordinate?,
         mapPlaces: [BusPlace],
         locationAccess: LocationAccess,
         onAction: @escaping (Action) -> Void
@@ -52,7 +52,7 @@ public struct BusStopsView: View {
         self.favourites = favourites
         self.recents = recents
         self.nearby = nearby
-        self.mapCenter = mapCenter
+        self.userLocation = userLocation
         self.mapPlaces = mapPlaces
         self.locationAccess = locationAccess
         self.onAction = onAction
@@ -117,9 +117,11 @@ public struct BusStopsView: View {
     }
 
     private var mapRow: some View {
-        NearbyBusStopsMap(places: mapPlaces.prefix(fittingStopRows: Self.maxNearbyStopRows), center: mapCenter) { onAction(.tappedMap) }
-            .listRowInsets(EdgeInsets())
-            .id(ScrollTarget.map)
+        NearbyBusStopsMap(places: mapPlaces.prefix(fittingStopRows: Self.maxNearbyStopRows), userLocation: userLocation) {
+            onAction(.tappedMap)
+        }
+        .listRowInsets(EdgeInsets())
+        .id(ScrollTarget.map)
     }
 
     private var favouritesSection: some View {
@@ -226,7 +228,7 @@ private struct Previewer: View {
                 favourites: BusStopDatabase.london.stops(ids: favouriteIDs),
                 recents: BusStopDatabase.london.stops(ids: recentIDs),
                 nearby: places,
-                mapCenter: location,
+                userLocation: location,
                 mapPlaces: BusStopDatabase.london.nearbyPlaces(to: location, within: 500, limit: 30),
                 locationAccess: .init(state: locationAccessState) {},
                 onAction: { print($0) }

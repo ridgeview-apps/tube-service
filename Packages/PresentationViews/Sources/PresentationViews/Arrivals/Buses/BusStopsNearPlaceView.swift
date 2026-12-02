@@ -55,7 +55,7 @@ public struct BusStopsNearPlaceView: View {
     private func stopsList(around place: MapPlace, places: [BusPlace]) -> some View {
         List {
             Section {
-                NearbyBusStopsMap(places: places, center: place.coordinate, place: place) { onAction(.tappedMap) }
+                NearbyBusStopsMap(places: places, place: place) { onAction(.tappedMap) }
                     .listRowInsets(EdgeInsets())
                 if places.isEmpty {
                     Text(.busPlaceNoStopsTitle)
