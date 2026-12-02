@@ -1,3 +1,4 @@
+import Shared
 import SwiftUI
 
 /// An "All" chip then one per route, at the top of the Stop screen at stops with more than one route.
@@ -26,6 +27,10 @@ struct BusRouteChipsView: View {
                 }
                 .buttonStyle(.filterChip(isSelected: chip == selectedChip))
                 .accessibilityAddTraits(chip == selectedChip ? .isSelected : [])
+                .accessibilityIdentifier(
+                    AccessibilityID.BusStopArrivals.routeChip(route(for: chip) ?? ""),
+                    isEnabled: route(for: chip) != nil
+                )
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)

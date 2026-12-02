@@ -79,6 +79,7 @@ public struct BusStopArrivalsView: View {
             .padding(.top, hasChips ? 8 : 16)
             .padding(.bottom, 16)
         }
+        .accessibilityIdentifier(AccessibilityID.BusStopArrivals.content)
         // Before the bar, so neither reaches the chips' scroll view, whose refresh inset hides the chips on reopening
         .refreshable(action: onRefresh)
         .safeAreaBar(edge: .top) {

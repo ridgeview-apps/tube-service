@@ -25,6 +25,7 @@ public struct BusStopInfoView: View {
             LocationSection(name: stop.name, location: stop.location)
         }
         .listStyle(.insetGrouped)
+        .accessibilityIdentifier(AccessibilityID.BusStopInfo.list)
     }
 
     private var routesSection: some View {

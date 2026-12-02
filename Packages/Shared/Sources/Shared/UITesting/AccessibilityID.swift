@@ -21,6 +21,11 @@ public enum AccessibilityID {
         public static let close = "navigationButton.close"
     }
 
+    /// The Station or Stop screen's info button.
+    public enum StopInfoButton {
+        public static let button = "stopInfoButton"
+    }
+
     public enum FavouritesButton {
         /// The add/remove favourite button, by `FavouritesButton.Style` raw value (`small` or `large`).
         public static func button(_ style: String) -> String { "favouritesButton.\(style)" }
@@ -79,6 +84,30 @@ public enum AccessibilityID {
         }
     }
 
+    public enum RecentStops {
+        /// The Recent list that replaces a tab's landing list while search is active with no text.
+        public static let list = "recentStops.list"
+    }
+
+    public enum BusStops {
+        public static let list = "busStops.list"
+
+        /// A bus stop row in the Recent list, by `BusStop` ID.
+        public static func recentStop(_ stopID: String) -> String { "busStops.recent.stop.\(stopID)" }
+        /// A bus stop row in the Favourites section, by `BusStop` ID.
+        public static func favouriteStop(_ stopID: String) -> String { "busStops.favourite.stop.\(stopID)" }
+    }
+
+    public enum BusPlace {
+        /// A stop's row inside a place, by `BusStop` ID. Places appear in Nearby, route search results and the stops
+        /// near a searched place.
+        public static func stop(_ stopID: String) -> String { "busPlace.stop.\(stopID)" }
+    }
+
+    public enum BusStopSearchResults {
+        public static let list = "busStopSearchResults.list"
+    }
+
     public enum ArrivalsBoard {
         /// Each platform board's name. Every board shares this; query with `firstMatch` or by index.
         public static let platformName = "arrivalsBoard.platformName"
@@ -91,7 +120,6 @@ public enum AccessibilityID {
 
     public enum StationArrivals {
         public static let content = "stationArrivals.content"
-        public static let infoButton = "stationArrivals.infoButton"
 
         /// The chip that shows a line group's boards, by `Station.LineGroup` ID.
         public static func lineChip(_ lineGroupID: String) -> String { "stationArrivals.lineChip.\(lineGroupID)" }
@@ -102,6 +130,17 @@ public enum AccessibilityID {
 
         /// A line's row, by `TrainLineID` raw value.
         public static func line(_ lineID: String) -> String { "stationInfo.line.\(lineID)" }
+    }
+
+    public enum BusStopArrivals {
+        public static let content = "busStopArrivals.content"
+
+        /// The chip that shows only one route's arrivals, by route name, e.g. "73".
+        public static func routeChip(_ route: String) -> String { "busStopArrivals.routeChip.\(route)" }
+    }
+
+    public enum BusStopInfo {
+        public static let list = "busStopInfo.list"
     }
 
     public enum Maps {

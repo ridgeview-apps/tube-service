@@ -1,4 +1,5 @@
 import Models
+import Shared
 import SwiftUI
 
 public struct BusStopSearchResultsView: View {
@@ -70,6 +71,7 @@ public struct BusStopSearchResultsView: View {
                 }
             }
             .listSectionSpacing(.compact)
+            .accessibilityIdentifier(AccessibilityID.BusStopSearchResults.list)
             .onChange(of: Set(places.map(\.id))) {
                 expandedPlaceIDs = []
             }
