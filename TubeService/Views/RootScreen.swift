@@ -7,12 +7,19 @@ struct RootScreen: View {
 
     @Environment(AppNavigator.self) private var appNavigator
     @Environment(\.adaptableTabBarPlacement) private var adaptableTabBarPlacement
+    @Environment(\.clock) private var clock
 
     @AppStorage(
         UserDefaults.Keys.featureFlags.rawValue,
         store: AppDependencies.current.userDefaults.value
     )
     private var featureFlags: FeatureFlags = .default
+
+    @AppStorage(
+        UserDefaults.Keys.newFeatureBadges.rawValue,
+        store: AppDependencies.current.userDefaults.value
+    )
+    private var newFeatureBadges: NewFeatureBadges = .default
 
     var body: some View {
         @Bindable var appNavigator = appNavigator
@@ -28,11 +35,27 @@ struct RootScreen: View {
         .tabViewStyle(.sidebarAdaptable)
         .defaultAdaptableTabBarPlacement(adaptableTabBarPlacement)
         .systemStatusRefreshable()
+        .onAppear(perform: recordBusesTabSeen)
         .onChange(of: featureFlags.isBusesEnabled) { _, isBusesEnabled in
+            recordBusesTabSeen()
             if !isBusesEnabled && appNavigator.selectedTab == .buses {
                 appNavigator.selectedTab = .trains
             }
         }
+        .onChange(of: appNavigator.selectedTab) { _, selectedTab in
+            if selectedTab == .buses {
+                newFeatureBadges.recordUsed(.buses)
+            }
+        }
+    }
+
+    private var showsBusesBadge: Bool {
+        newFeatureBadges.showsBadge(for: .buses, now: clock.now)
+    }
+
+    private func recordBusesTabSeen() {
+        guard featureFlags.isBusesEnabled else { return }
+        newFeatureBadges.recordSeen(.buses, at: clock.now)
     }
 
     private var lineStatusTab: some TabContent<AppTab> {
@@ -88,6 +111,7 @@ struct RootScreen: View {
         } label: {
             Label(L10n.busesTabTitle, systemImage: "bus.doubledecker")
         }
+        .badge(showsBusesBadge ? Text(L10n.globalNew) : nil)
         .accessibilityIdentifier(AccessibilityID.Tab.buses)
     }
 
