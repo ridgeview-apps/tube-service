@@ -11,7 +11,7 @@ struct StationMapScreen: View {
     @Environment(LocationDataStore.self) private var location
     @Environment(\.dismiss) private var dismiss
 
-    private static let maxVisibleAreaSide: Double = 6_000
+    private static let maxVisibleAreaSide: Double = 12_000
     private static let loadedMargin = 0.25
 
     @State private var pins = StationMapView.Pins.stations([])
