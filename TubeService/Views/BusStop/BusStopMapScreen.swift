@@ -13,10 +13,10 @@ struct BusStopMapScreen: View {
     @Environment(\.dismiss) private var dismiss
 
     private static let maxStopsAreaSide: Double = 1_500
-    private static let maxDotsAreaSide: Double = 3_000
+    private static let maxDotsAreaSide: Double = 4_000
     private static let loadedMargin = 0.25
     private static let maxStops = 400
-    private static let maxDotStops = 1_500
+    private static let maxDotStops = 2_500
 
     @State private var pins = BusStopMapView.Pins.stops([])
 
