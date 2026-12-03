@@ -60,7 +60,8 @@ import Shared
                 userDefaults.userPreferences = UserPreferences(
                     favouriteStops: [
                         .station(id: "HUBABW"),  // Abbey Wood
-                        .station(id: "HUBKGX")  // King's Cross & St Pancras International
+                        .station(id: "HUBKGX"),  // King's Cross & St Pancras International
+                        .busStop(id: "490000129R")  // King's Cross Station (R)
                     ],
                     favouriteLineIDs: [.elizabeth, .victoria],
                     journeyModePreset: .trainAndBus,
@@ -74,6 +75,10 @@ import Shared
                         )
                     ],
                     readSystemStatusMessage: nil
+                )
+                userDefaults.set(
+                    NewFeatureBadges(firstSeenAt: [:], usedFeatures: [.buses]).rawValue,
+                    forKey: UserDefaults.Keys.newFeatureBadges.rawValue
                 )
             }
         }

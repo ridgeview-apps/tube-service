@@ -17,6 +17,7 @@ struct ScreenshotFixturesTests {
         #expect(!Fixtures.lineStatusesFuture.isEmpty)
         #expect(!Fixtures.kingsCrossArrivals.isEmpty)
         #expect(!Fixtures.abbeyWoodDepartures.isEmpty)
+        #expect(!Fixtures.busStopArrivals.isEmpty)
         #expect(!Fixtures.disruptedStations.isEmpty)
         #expect(!(Fixtures.journeyResults.journeys ?? []).isEmpty)
     }

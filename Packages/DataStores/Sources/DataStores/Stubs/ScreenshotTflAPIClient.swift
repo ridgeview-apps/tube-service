@@ -5,7 +5,8 @@ import ModelStubs
 #if DEBUG
 
     /// Answers from the App Store screenshot fixtures. Unlike `StubTflAPIClient`, arrivals are filtered to the
-    /// requested station and lines, so each board shows its own trains (and stations that weren't captured show none).
+    /// requested station and lines (and bus arrivals to the requested stop), so each board shows its own trains or buses,
+    /// and stations or stops that weren't captured show none.
     public struct ScreenshotTflAPIClient: TflAPIClientType {
 
         private typealias Fixtures = ModelStubs.Screenshots
@@ -42,7 +43,7 @@ import ModelStubs
         }
 
         public func fetchBusArrivals(stopID: BusStop.ID) async throws -> HTTPResponse<[BusArrival]> {
-            .success200([])
+            .success200(Fixtures.busStopArrivals.filter { $0.naptanID == stopID })
         }
 
         public func fetchBusStopDisruptions(stopID: BusStop.ID) async throws -> HTTPResponse<[DisruptedPoint]> {
