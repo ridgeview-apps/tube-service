@@ -6,14 +6,24 @@ public struct NaptanStop: Equatable, Sendable {
     public let localityName: String?
     public let bearing: String?
     public let isHailAndRide: Bool
+    public let gridPosition: GridPosition?
 
-    public init(atcoCode: String, naptanCode: String?, commonName: String?, localityName: String?, bearing: String?, isHailAndRide: Bool) {
+    public init(
+        atcoCode: String,
+        naptanCode: String?,
+        commonName: String?,
+        localityName: String?,
+        bearing: String?,
+        isHailAndRide: Bool,
+        gridPosition: GridPosition? = nil
+    ) {
         self.atcoCode = atcoCode
         self.naptanCode = naptanCode
         self.commonName = commonName
         self.localityName = localityName
         self.bearing = bearing
         self.isHailAndRide = isHailAndRide
+        self.gridPosition = gridPosition
     }
 
     public struct MissingColumns: Error, CustomStringConvertible {
@@ -28,7 +38,7 @@ public struct NaptanStop: Equatable, Sendable {
         guard !records.isEmpty else { return [] }
 
         let header = records.removeFirst()
-        let requiredColumns = ["ATCOCode", "NaptanCode", "CommonName", "LocalityName", "Bearing", "BusStopType"]
+        let requiredColumns = ["ATCOCode", "NaptanCode", "CommonName", "LocalityName", "Bearing", "BusStopType", "Easting", "Northing"]
         let missingColumns = requiredColumns.filter { !header.contains($0) }
         guard missingColumns.isEmpty else { throw MissingColumns(columns: missingColumns) }
 
@@ -39,13 +49,18 @@ public struct NaptanStop: Equatable, Sendable {
                 return record[index]
             }
             guard let atcoCode = value("ATCOCode") else { return nil }
+            var gridPosition: GridPosition?
+            if let easting = value("Easting").flatMap(Double.init), let northing = value("Northing").flatMap(Double.init) {
+                gridPosition = GridPosition(easting: easting, northing: northing)
+            }
             return NaptanStop(
                 atcoCode: atcoCode,
                 naptanCode: value("NaptanCode"),
                 commonName: value("CommonName"),
                 localityName: value("LocalityName"),
                 bearing: value("Bearing"),
-                isHailAndRide: value("BusStopType") == "HAR"
+                isHailAndRide: value("BusStopType") == "HAR",
+                gridPosition: gridPosition
             )
         }
     }

@@ -14,6 +14,8 @@ public extension LondonBusStopBuilder.Result {
             "\(stops.count { $0.bearing == nil }) without a bearing",
             "\(stops.count(where: \.isHailAndRide)) hail and ride",
             "\(stopsNotInNaptanCount) not in NaPTAN's London data",
+            "\(stopsMovedCount) moved to TfL's bus stop feed position",
+            "\(stopsWithDisputedPositionCount) left at NaPTAN's position, over \(Int(LondonBusStopBuilder.maximumPositionGap)) m from the feed's",
             "\(namesInSeveralLocalities) names shared by stops in different localities",
             "Letters other than one or two letters: \(Self.listed(unusualLetters))",
             "Stop letters treated as none: \(Self.listed(discardedLetters))",

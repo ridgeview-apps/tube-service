@@ -133,6 +133,54 @@ struct LondonBusStopBuilderTests {
     }
 
     @Test
+    func movesAStopToTheFeedsPosition() {
+        let naptanStop = naptanStop(id: "490009313W", at: GridPosition(easting: 525849, northing: 193970))
+
+        let result = LondonBusStopBuilder.build(
+            stopPoints: [busStopPoint(id: "490009313W", name: "Longland Drive")],
+            naptanStops: [naptanStop],
+            feedPositions: ["490009313W": GridPosition(easting: 525862, northing: 193999)]
+        )
+
+        #expect(result.stops.map(\.lat) == [51.50026])
+        #expect(result.stops.map(\.lon) == [-0.0998])
+        #expect(result.stopsMovedCount == 1)
+        #expect(result.stopsWithDisputedPositionCount == 0)
+    }
+
+    @Test
+    func keepsTheStopWhereItIsWhenTheFeedIsOver150MetresAway() {
+        let naptanStop = naptanStop(id: "490009313W", at: GridPosition(easting: 525849, northing: 193970))
+
+        let result = LondonBusStopBuilder.build(
+            stopPoints: [busStopPoint(id: "490009313W", name: "Longland Drive")],
+            naptanStops: [naptanStop],
+            feedPositions: ["490009313W": GridPosition(easting: 525849, northing: 194121)]
+        )
+
+        #expect(result.stops.map(\.lat) == [51.5])
+        #expect(result.stops.map(\.lon) == [-0.1])
+        #expect(result.stopsMovedCount == 0)
+        #expect(result.stopsWithDisputedPositionCount == 1)
+    }
+
+    @Test
+    func keepsTheStopWhereItIsWithoutBothGridPositions() {
+        let feedPosition = GridPosition(easting: 525862, northing: 193999)
+
+        let result = LondonBusStopBuilder.build(
+            stopPoints: [busStopPoint(id: "490009313W", name: "No feed position"), busStopPoint(id: "490002256Y", name: "No NaPTAN position")],
+            naptanStops: [naptanStop(id: "490009313W", at: GridPosition(easting: 525849, northing: 193970)), naptanStop(id: "490002256Y", at: nil)],
+            feedPositions: ["490002256Y": feedPosition]
+        )
+
+        #expect(result.stops.map(\.lat) == [51.5, 51.5])
+        #expect(result.stops.map(\.lon) == [-0.1, -0.1])
+        #expect(result.stopsMovedCount == 0)
+        #expect(result.stopsWithDisputedPositionCount == 0)
+    }
+
+    @Test
     func keepsOnlyTopLevelBusStopsWithBusRoutes() {
         var stopPair = busStopPoint(id: "490G000479", name: "King's Cross")
         stopPair = TfLStopPoint(
@@ -244,8 +292,28 @@ struct LondonBusStopBuilderTests {
                 busStopPoint(id: "490003", name: "No Routes", routes: [])
             ],
             naptanStops: [
-                NaptanStop(atcoCode: "490001", naptanCode: "77751", commonName: "Abbey Road", localityName: "South Hampstead", bearing: "W", isHailAndRide: false),
-                NaptanStop(atcoCode: "490002", naptanCode: nil, commonName: "Abbey Road", localityName: "Merton", bearing: nil, isHailAndRide: true)
+                NaptanStop(
+                    atcoCode: "490001",
+                    naptanCode: "77751",
+                    commonName: "Abbey Road",
+                    localityName: "South Hampstead",
+                    bearing: "W",
+                    isHailAndRide: false,
+                    gridPosition: GridPosition(easting: 526000, northing: 184000)
+                ),
+                NaptanStop(
+                    atcoCode: "490002",
+                    naptanCode: nil,
+                    commonName: "Abbey Road",
+                    localityName: "Merton",
+                    bearing: nil,
+                    isHailAndRide: true,
+                    gridPosition: GridPosition(easting: 525000, northing: 169000)
+                )
+            ],
+            feedPositions: [
+                "490001": GridPosition(easting: 526020, northing: 184000),
+                "490002": GridPosition(easting: 525000, northing: 169200)
             ]
         )
 
@@ -258,6 +326,8 @@ struct LondonBusStopBuilderTests {
                 "1 without a bearing",
                 "1 hail and ride",
                 "0 not in NaPTAN's London data",
+                "1 moved to TfL's bus stop feed position",
+                "1 left at NaPTAN's position, over 150 m from the feed's",
                 "1 names shared by stops in different localities",
                 "Letters other than one or two letters: `1-4`",
                 "Stop letters treated as none: none",
@@ -265,6 +335,10 @@ struct LondonBusStopBuilderTests {
                 "Left out 0 stops missing an ID, name or location"
             ]
         )
+    }
+
+    private func naptanStop(id: String, at gridPosition: GridPosition?) -> NaptanStop {
+        NaptanStop(atcoCode: id, naptanCode: nil, commonName: nil, localityName: nil, bearing: nil, isHailAndRide: false, gridPosition: gridPosition)
     }
 
     private func busStopPoint(

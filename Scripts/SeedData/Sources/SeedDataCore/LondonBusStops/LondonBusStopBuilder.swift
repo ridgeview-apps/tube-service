@@ -11,21 +11,33 @@ public enum LondonBusStopBuilder {
         public let stopsNotInNaptanCount: Int
         /// TfL stop letters that aren't letters, e.g. "->N" or "E-bound", which the stops are given none for.
         public let discardedLetters: [String]
+        /// Stops moved to where TfL's bus stop feed puts them.
+        public let stopsMovedCount: Int
+        /// Stops left where they were because the feed and NaPTAN disagree by more than `maximumPositionGap`.
+        public let stopsWithDisputedPositionCount: Int
     }
 
     static let busStopType = "NaptanPublicBusCoachTram"
     static let maximumLetterLength = 4
+    static let maximumPositionGap = 150.0
 
-    /// One stop per NaPTAN ID: TfL's bus stops that have bus routes, with NaPTAN's stop code, locality and bearing.
+    /// One stop per NaPTAN ID: TfL's bus stops that have bus routes, with NaPTAN's stop code, locality and bearing, at
+    /// the position in TfL's bus stop feed when it has one.
     ///
     /// A stop pair lists its stops as children, but TfL also lists each of them on its own, so only the top-level
     /// stops are read.
-    public static func build(stopPoints: [TfLStopPoint], naptanStops: [NaptanStop]) -> Result {
+    public static func build(
+        stopPoints: [TfLStopPoint],
+        naptanStops: [NaptanStop],
+        feedPositions: [String: GridPosition] = [:]
+    ) -> Result {
         let naptanStopsByID = Dictionary(naptanStops.map { ($0.atcoCode, $0) }, uniquingKeysWith: { first, _ in first })
         var incompleteStopPointNames: [String] = []
         var stopsWithoutRoutesCount = 0
         var stopsNotInNaptanCount = 0
         var discardedLetters: Set<String> = []
+        var stopsMovedCount = 0
+        var stopsWithDisputedPositionCount = 0
         var stopsByID: [String: LondonBusStop] = [:]
 
         for stopPoint in stopPoints where stopPoint.stopType == busStopType {
@@ -52,6 +64,17 @@ public enum LondonBusStopBuilder {
             if naptanStop == nil {
                 stopsNotInNaptanCount += 1
             }
+            var location = (lat: lat, lon: lon)
+            if let naptanPosition = naptanStop?.gridPosition, let feedPosition = feedPositions[id] {
+                if naptanPosition.distance(to: feedPosition) > maximumPositionGap {
+                    stopsWithDisputedPositionCount += 1
+                } else {
+                    location = GridOffset.moving(lat: lat, lon: lon, from: naptanPosition, to: feedPosition)
+                    if location != (lat, lon) {
+                        stopsMovedCount += 1
+                    }
+                }
+            }
             stopsByID[id] = LondonBusStop(
                 id: id,
                 name: BusStopNameCleaner.name(commonName, fullName: naptanStop?.commonName),
@@ -60,8 +83,8 @@ public enum LondonBusStopBuilder {
                 towards: stopPoint.additionalProperty(category: "Direction", key: "Towards").flatMap(BusStopNameCleaner.towards),
                 stopCode: naptanStop?.naptanCode,
                 stopAreaID: stopPoint.stationNaptan,
-                lat: lat,
-                lon: lon,
+                lat: location.lat,
+                lon: location.lon,
                 bearing: stopPoint.additionalProperty(category: "Direction", key: "CompassPoint") ?? naptanStop?.bearing,
                 isHailAndRide: naptanStop?.isHailAndRide ?? false,
                 routes: routes
@@ -73,7 +96,9 @@ public enum LondonBusStopBuilder {
             incompleteStopPointNames: incompleteStopPointNames.sorted(),
             stopsWithoutRoutesCount: stopsWithoutRoutesCount,
             stopsNotInNaptanCount: stopsNotInNaptanCount,
-            discardedLetters: discardedLetters.sorted()
+            discardedLetters: discardedLetters.sorted(),
+            stopsMovedCount: stopsMovedCount,
+            stopsWithDisputedPositionCount: stopsWithDisputedPositionCount
         )
     }
 

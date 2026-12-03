@@ -202,8 +202,10 @@ struct SeedData {
 
         print("Fetching NaPTAN's London stops…")
         let naptanStops = try await NaptanClient().fetchLondonStops()
+        print("Fetching TfL's bus stop feed…")
+        let feedPositions = try await TfLBusStopFeedClient().fetchPositions()
 
-        let result = LondonBusStopBuilder.build(stopPoints: stopPoints, naptanStops: naptanStops)
+        let result = LondonBusStopBuilder.build(stopPoints: stopPoints, naptanStops: naptanStops, feedPositions: feedPositions)
         let currentStops = try BusStopSQL.read(from: fileURL)
         let issues = Validation.validate(result.stops, currentCount: currentStops?.count, allowShrink: options.allowShrink)
 
