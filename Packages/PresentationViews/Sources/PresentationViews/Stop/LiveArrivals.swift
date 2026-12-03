@@ -14,10 +14,8 @@ public struct LiveArrivals {
         self.loadingState = loadingState
     }
 
-    /// The update time, for the navigation bar's subtitle.
-    public var lastUpdatedSubtitle: Text {
-        guard let refreshDate else { return Text(verbatim: "") }
-        return Text(.refreshStatusLastUpdated(Self.timeText(refreshDate)))
+    var lastUpdatedText: Text? {
+        refreshDate.map { Text(.refreshStatusLastUpdated(Self.timeText($0))) }
     }
 
     // Just the time: live arrivals are never from another day, so "today" adds nothing

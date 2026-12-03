@@ -17,7 +17,7 @@ struct StopBoardsView: View {
     var body: some View {
         StopSection(cardBackground: false) {
             VStack(alignment: .leading, spacing: 8) {
-                refreshFailure
+                refreshStatus
                 if !boardStates.isEmpty {
                     VStack(spacing: 24) {
                         ForEach(boardStates) { boardState in
@@ -43,8 +43,7 @@ struct StopBoardsView: View {
         }
     }
 
-    // Only a failed refresh earns a row above the boards; the update time itself sits quietly in the navigation bar
-    @ViewBuilder private var refreshFailure: some View {
+    @ViewBuilder private var refreshStatus: some View {
         if case .failure = loadingState, !boardStates.isEmpty {
             Label {
                 Text(.stopArrivalsRefreshFailed)
@@ -53,6 +52,9 @@ struct StopBoardsView: View {
             }
             .labelStyle(.titleAndIcon)
             .defaultLastUpdatedTimeLabelStyle(foregroundStyle: Color.adaptiveRed)
+        } else if !boardStates.isEmpty, let lastUpdatedText = arrivals.lastUpdatedText {
+            lastUpdatedText
+                .defaultLastUpdatedTimeLabelStyle()
         }
     }
 
