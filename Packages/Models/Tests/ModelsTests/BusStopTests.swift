@@ -294,17 +294,17 @@ struct BusStopTests {
     }
 
     @Test
-    func boundsLongerSideIsTheLongerOfWidthAndHeight() {
+    func boundsShorterSideIsTheShorterOfWidthAndHeight() {
         let tall = LocationBounds(center: testOrigin, latitudeDelta: 2_000 / 111_195, longitudeDelta: longitudeDelta(metres: 500))
 
-        #expect(abs(tall.longerSide - 2_000) < 10)
+        #expect(abs(tall.shorterSide - 500) < 10)
     }
 
     @Test
     func expandedBoundsGrowEachSideAtBothEnds() {
         let expanded = bounds(metresAcross: 200).expanded(by: 0.25)
 
-        #expect(abs(expanded.longerSide - 300) < 1)
+        #expect(abs(expanded.shorterSide - 300) < 1)
         #expect(abs(expanded.center.lat - testOrigin.lat) < 1e-9)
         #expect(abs(expanded.center.lon - testOrigin.lon) < 1e-9)
     }

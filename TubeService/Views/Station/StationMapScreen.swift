@@ -49,7 +49,7 @@ struct StationMapScreen: View {
     }
 
     private func loadStations(in visibleArea: LocationBounds) {
-        guard visibleArea.longerSide <= Self.maxVisibleAreaSide else {
+        guard visibleArea.shorterSide <= Self.maxVisibleAreaSide else {
             pins = .zoomedOut
             return
         }
