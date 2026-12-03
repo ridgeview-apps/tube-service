@@ -12,9 +12,11 @@ struct BusStopMapScreen: View {
     @Environment(LocationDataStore.self) private var location
     @Environment(\.dismiss) private var dismiss
 
-    private static let maxVisibleAreaSide: Double = 1_500
+    private static let maxStopsAreaSide: Double = 1_500
+    private static let maxDotsAreaSide: Double = 3_000
     private static let loadedMargin = 0.25
     private static let maxStops = 400
+    private static let maxDotStops = 1_500
 
     @State private var pins = BusStopMapView.Pins.stops([])
 
@@ -52,13 +54,23 @@ struct BusStopMapScreen: View {
     }
 
     private func loadStops(in visibleArea: LocationBounds) {
-        guard visibleArea.shorterSide <= Self.maxVisibleAreaSide else {
+        if visibleArea.shorterSide <= Self.maxStopsAreaSide {
+            pins = .stops(
+                BusStopDatabase.london.stops(in: visibleArea.expanded(by: Self.loadedMargin), limit: Self.maxStops)
+            )
+        } else if visibleArea.shorterSide <= Self.maxDotsAreaSide {
+            pins = .dots(placeStops(in: visibleArea))
+        } else {
             pins = .zoomedOut
-            return
         }
-        pins = .stops(
-            BusStopDatabase.london.stops(in: visibleArea.expanded(by: Self.loadedMargin), limit: Self.maxStops)
-        )
+    }
+
+    // A dot per place, not per stop, halves the pins, and the stops either side of a road overlap at this zoom anyway.
+    private func placeStops(in visibleArea: LocationBounds) -> [BusStop] {
+        BusStopDatabase.london.stops(in: visibleArea, limit: Self.maxDotStops)
+            .map { BusPlace.Stop($0, distance: nil) }
+            .groupedByPlace()
+            .compactMap { $0.stops.first?.stop }
     }
 }
 

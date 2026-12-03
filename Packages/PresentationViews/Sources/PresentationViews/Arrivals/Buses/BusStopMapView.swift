@@ -11,6 +11,7 @@ public struct BusStopMapView: View {
 
     public enum Pins: Hashable, Sendable {
         case stops([BusStop])
+        case dots([BusStop])
         case zoomedOut
     }
 
@@ -25,9 +26,14 @@ public struct BusStopMapView: View {
 
     private var mapPins: MapPins<BusStop> {
         switch pins {
-        case .stops(let stops): .stops(stops)
+        case .stops(let stops), .dots(let stops): .stops(stops)
         case .zoomedOut: .zoomedOut
         }
+    }
+
+    private var pinsAreDots: Bool {
+        guard case .dots = pins else { return false }
+        return true
     }
 
     public init(center: LocationCoordinate, place: MapPlace? = nil, pins: Pins, onAction: @escaping (Action) -> Void) {
@@ -46,7 +52,7 @@ public struct BusStopMapView: View {
             zoomInTitle: .busStopMapZoomIn,
             onAction: handleAction
         ) { stop, isSelected in
-            BusStopPin(stop: stop, locale: locale, isSelected: isSelected)
+            BusStopPin(stop: stop, locale: locale, isSelected: isSelected, isDot: pinsAreDots)
         } card: { stop in
             BusStopCell(stop: stop)
         }
@@ -69,13 +75,15 @@ extension BusStop: MapStop {}
 private struct Previewer: View {
     var center = LocationCoordinate(lat: 51.530823, lon: -0.123821)
     var isZoomedOut = false
+    var showsDots = false
 
     @State private var visibleArea: LocationBounds?
 
     private var pins: BusStopMapView.Pins {
         guard !isZoomedOut else { return .zoomedOut }
         guard let visibleArea else { return .stops([]) }
-        return .stops(BusStopDatabase.london.stops(in: visibleArea, limit: 250))
+        let stops = BusStopDatabase.london.stops(in: visibleArea, limit: 250)
+        return showsDots ? .dots(stops) : .stops(stops)
     }
 
     var body: some View {
@@ -100,6 +108,10 @@ private struct Previewer: View {
 
 #Preview("Totteridge & Whetstone") {
     Previewer(center: LocationCoordinate(lat: 51.6302, lon: -0.1791))
+}
+
+#Preview("Dots") {
+    Previewer(showsDots: true)
 }
 
 #Preview("Zoomed out") {
