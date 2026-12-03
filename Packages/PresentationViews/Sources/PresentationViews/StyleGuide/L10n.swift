@@ -20,6 +20,7 @@ public enum L10n {
     public static let errorSomethingWentWrongTryAgain = LocalizedStringResource.errorSomethingWentWrongTryAgain
 
     public static let globalDeselectAll = LocalizedStringResource.globalDeselectAll
+    public static let globalNew = LocalizedStringResource.globalNew
     public static let globalSelectAll = LocalizedStringResource.globalSelectAll
 
     public static let journeyPlannerLocationPickerScreenFromNavigationTitle = LocalizedStringResource.journeyPlannerLocationPickerScreenFromNavigationTitle

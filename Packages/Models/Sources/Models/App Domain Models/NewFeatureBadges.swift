@@ -3,6 +3,7 @@ import Foundation
 public enum NewFeature: String, CaseIterable, Codable, CodingKeyRepresentable, Sendable {
     case statusHistory
     case lineNotifications
+    case buses
 }
 
 /// Tracks which features are still worth flagging as "New". A badge shows until the user taps the feature,
