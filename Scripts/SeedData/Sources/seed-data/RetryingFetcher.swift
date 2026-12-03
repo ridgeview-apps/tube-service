@@ -18,14 +18,12 @@ struct RetryingFetcher {
     }()
     private let maximumAttempts = 3
 
-    func data(from url: URL, userAgent: String? = nil) async throws -> Data {
-        var request = URLRequest(url: url)
-        request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
+    func data(from url: URL) async throws -> Data {
         for attempt in 1...maximumAttempts {
             let retryableError: any Error
             let reason: String
             do {
-                let (data, response) = try await session.data(for: request)
+                let (data, response) = try await session.data(from: url)
                 let statusCode = (response as? HTTPURLResponse)?.statusCode ?? 0
 
                 if (200..<300).contains(statusCode) {
