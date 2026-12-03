@@ -93,8 +93,8 @@ extension XCUIApplication {
 
     /// Taps the navigation bar's back button, which the system identifies as "BackButton" whatever its title.
     func tapBackButton() {
-        // Inside a sheet, the screen underneath keeps a covered one too; the sheet's navigation bar comes first
-        navigationBars.firstMatch.buttons["BackButton"].tapWhenHittable()
+        // The iPad sidebar has a navigation bar with no back button; inside a sheet, the sheet's bar comes first
+        navigationBars.containing(.button, identifier: "BackButton").firstMatch.buttons["BackButton"].tapWhenHittable()
     }
 
     /// The screen's search field.

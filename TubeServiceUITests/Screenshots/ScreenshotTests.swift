@@ -27,10 +27,12 @@ final class ScreenshotTests: ScreenshotTestCase {
         let weekend = lineDetail.tapBackButton().tapThisWeekendFilter()
         capture(weekend, as: "ServiceStatuses-Weekend")
 
-        let journeyPlanner = weekend.tabBar.tapJourneyPlannerTab()
-        capture(journeyPlanner, as: "JourneyPlannerForm")
-
-        let journeyResults = journeyPlanner.tapFirstRecentJourney().tapFirstJourney().tapFirstStopsButton()
+        let journeyResults =
+            weekend.tabBar
+            .tapJourneyPlannerTab()
+            .tapFirstRecentJourney()
+            .tapFirstJourney()
+            .tapFirstStopsButton()
         capture(journeyResults, as: "JourneyPlannerResults")
 
         let arrivals = journeyResults.tabBar.tapTrainsTab()
@@ -46,7 +48,13 @@ final class ScreenshotTests: ScreenshotTestCase {
             .tapLineChip("940GZZLUKSX-northern")
         capture(kingsCross, as: "Station-KingsCross")
 
-        let maps = kingsCross.tabBar.tapMapsTab()
+        let busStop = kingsCross.tabBar.tapBusesTab().tapFavouriteStop("490000129R")
+        capture(busStop, as: "BusStop-KingsCross")
+
+        let buses = busStop.tapBackButton()
+        capture(buses, as: "Buses")
+
+        let maps = buses.tabBar.tapMapsTab()
         capture(maps, as: "Maps")
     }
 }

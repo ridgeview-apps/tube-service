@@ -20,6 +20,14 @@ struct BusStopsPage: Page {
         app.buttons[AccessibilityID.BusStops.favouriteStop(stopID)]
     }
 
+    /// Taps a stop in the Favourites section, which opens its Stop screen.
+    ///
+    /// - Parameter stopID: A `BusStop` ID, e.g. "490000129R".
+    func tapFavouriteStop(_ stopID: String) -> BusStopArrivalsPage {
+        favouriteStop(stopID).tapWhenHittable()
+        return .waitingToAppear(in: app)
+    }
+
     /// Taps the search field, which shows the Recent list while there's no search text.
     func tapSearchField() -> RecentBusStopsPage {
         app.searchField.tapWhenHittable()
