@@ -96,19 +96,28 @@ public struct BusStopArrivalsView: View {
         HStack(spacing: 12) {
             BusStopTile(letter: stop.letter)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-            if let towards = stop.towards {
-                Text(.busStopTowards(towards))
-                    .font(.headline)
+            VStack(alignment: .leading, spacing: 2) {
+                if stop.isHailAndRide {
+                    Text(.busStopHailAndRide)
+                }
+                if let towards = stop.towards {
+                    Text(.busStopTowards(towards))
+                }
             }
+            .font(.headline)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(headerAccessibilityLabel)
     }
 
     private var headerAccessibilityLabel: String {
-        [stop.letter.map { String(localized: .busStopLetter($0)) }, stop.towards.map { String(localized: .busStopTowards($0)) }]
-            .compactMap { $0 }
-            .joined(separator: ", ")
+        [
+            stop.letter.map { String(localized: .busStopLetter($0)) },
+            stop.isHailAndRide ? String(localized: .busStopHailAndRide) : nil,
+            stop.towards.map { String(localized: .busStopTowards($0)) }
+        ]
+        .compactMap { $0 }
+        .joined(separator: ", ")
     }
 }
 
@@ -124,11 +133,16 @@ private struct OppositeStopRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(.busStopOppositeTitle)
                         .foregroundStyle(.primary)
-                    if let towards = stop.towards {
-                        Text(.busStopTowards(towards))
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                    Group {
+                        if stop.isHailAndRide {
+                            Text(.busStopHailAndRide)
+                        }
+                        if let towards = stop.towards {
+                            Text(.busStopTowards(towards))
+                        }
                     }
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 0)
                 RowChevron()
@@ -297,6 +311,25 @@ private struct Previewer: View {
             bearing: nil,
             isHailAndRide: false,
             routes: ["34", "125", "251"]
+        ),
+        hasOpposite: false
+    )
+}
+
+#Preview("Hail & ride") {
+    Previewer(
+        stop: BusStop(
+            id: "490009313W",
+            name: "Longland Drive",
+            locality: nil,
+            letter: nil,
+            towards: nil,
+            stopCode: nil,
+            stopAreaID: nil,
+            location: LocationCoordinate(lat: 51.6307, lon: -0.1829),
+            bearing: nil,
+            isHailAndRide: true,
+            routes: ["263"]
         ),
         hasOpposite: false
     )

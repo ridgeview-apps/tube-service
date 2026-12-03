@@ -20,6 +20,13 @@ public struct BusStopInfoView: View {
 
     public var body: some View {
         List {
+            if stop.isHailAndRide {
+                Section {
+                    Text(.busStopHailAndRideExplanation)
+                } header: {
+                    Text(.busStopHailAndRide)
+                }
+            }
             routesSection
             NoticesSections(notices: notices, isLoading: isLoadingNotices, placeName: stop.name, emptyText: .busStopNoticesEmpty)
             LocationSection(name: stop.name, location: stop.location)
@@ -63,6 +70,30 @@ private let previewStop = BusStopDatabase.london.stops(ids: ["490000129R"])[0]
     Color.clear.sheet(isPresented: .constant(true)) {
         NavigationStack {
             BusStopInfoView(stop: previewStop, notices: [], isLoadingNotices: false)
+        }
+    }
+}
+
+#Preview("Hail & ride") {
+    Color.clear.sheet(isPresented: .constant(true)) {
+        NavigationStack {
+            BusStopInfoView(
+                stop: BusStop(
+                    id: "490009313W",
+                    name: "Longland Drive",
+                    locality: nil,
+                    letter: nil,
+                    towards: nil,
+                    stopCode: nil,
+                    stopAreaID: nil,
+                    location: LocationCoordinate(lat: 51.6307, lon: -0.1829),
+                    bearing: nil,
+                    isHailAndRide: true,
+                    routes: ["263"]
+                ),
+                notices: [],
+                isLoadingNotices: false
+            )
         }
     }
 }

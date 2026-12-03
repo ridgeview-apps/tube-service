@@ -14,11 +14,16 @@ struct BusStopCell: View {
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             VStack(alignment: .leading, spacing: 4) {
                 Text(stop.name)
-                if let towards = stop.towards {
-                    Text(.busStopTowards(towards))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                Group {
+                    if stop.isHailAndRide {
+                        Text(.busStopHailAndRide)
+                    }
+                    if let towards = stop.towards {
+                        Text(.busStopTowards(towards))
+                    }
                 }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
                 BusRouteTags(routes: stop.routes)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -34,10 +39,11 @@ extension BusStop {
         [name, accessibilityDescription(locale: locale)].joined(separator: ", ")
     }
 
-    /// The stop's letter, direction and routes, starting with `leadingRoute`, without its name.
+    /// The stop's letter, whether it's hail & ride, its direction and routes, starting with `leadingRoute`, without its name.
     func accessibilityDescription(locale: Locale, leadingRoute: String? = nil) -> String {
         let parts = [
             letter.map { String(localized: .busStopLetter($0)) },
+            isHailAndRide ? String(localized: .busStopHailAndRide) : nil,
             towards.map { String(localized: .busStopTowards($0)) },
             String(localized: .busStopRoutes(routes.movingToFront(leadingRoute).formatted(.list(type: .and).locale(locale))))
         ]
