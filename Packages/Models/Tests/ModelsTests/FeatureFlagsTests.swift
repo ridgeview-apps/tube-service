@@ -10,16 +10,25 @@ struct FeatureFlagsTests {
         let decoded = try #require(FeatureFlags(rawValue: #"{"isStatusHistoryEnabled":true}"#))
 
         #expect(decoded.isStatusHistoryEnabled)
-        #expect(!decoded.isBusesEnabled)
+        #expect(!decoded.isNotificationsEnabled)
+    }
+
+    @Test
+    func decodingStoredValueIgnoresRemovedFlags() throws {
+        let decoded = try #require(
+            FeatureFlags(rawValue: #"{"isNotificationsEnabled":true,"isBusesEnabled":true}"#)
+        )
+
+        #expect(decoded.isNotificationsEnabled)
     }
 
     @Test
     func roundTripsThroughRawValue() throws {
-        let flags = FeatureFlags(isBusesEnabled: true)
+        let flags = FeatureFlags(isNotificationsEnabled: true)
 
         let decoded = try #require(FeatureFlags(rawValue: flags.rawValue))
 
-        #expect(decoded.isBusesEnabled)
+        #expect(decoded.isNotificationsEnabled)
         #expect(!decoded.isStatusHistoryEnabled)
     }
 }

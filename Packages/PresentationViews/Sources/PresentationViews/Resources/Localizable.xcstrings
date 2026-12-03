@@ -139,17 +139,6 @@
         }
       }
     },
-    "arrivals.navigation.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live arrivals"
-          }
-        }
-      }
-    },
     "arrivals.no.favourites.bus.subtitle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -190,17 +179,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No favourites yet"
-          }
-        }
-      }
-    },
-    "arrivals.tab.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrivals"
           }
         }
       }

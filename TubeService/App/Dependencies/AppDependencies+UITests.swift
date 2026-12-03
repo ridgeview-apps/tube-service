@@ -18,8 +18,7 @@ import Shared
             userDefaults.featureFlags = FeatureFlags(
                 isStatusHistoryEnabled: scenario.enablesUnreleasedFeatures,
                 isNotificationsEnabled: scenario.enablesUnreleasedFeatures,
-                isPaywallBypassed: scenario.hasTubeServicePlus,
-                isBusesEnabled: scenario.enablesUnreleasedFeatures
+                isPaywallBypassed: scenario.hasTubeServicePlus
             )
 
             let locationManager = StubLocationManager()

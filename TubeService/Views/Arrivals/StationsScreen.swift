@@ -18,12 +18,6 @@ struct StationsScreen: View {
     )
     private var userPreferences: UserPreferences = .default
 
-    @AppStorage(
-        UserDefaults.Keys.featureFlags.rawValue,
-        store: AppDependencies.current.userDefaults.value
-    )
-    private var featureFlags: FeatureFlags = .default
-
     private static let maxNearby = 3
 
     @State private var searchText = ""
@@ -39,7 +33,7 @@ struct StationsScreen: View {
             locationAccess: location.locationAccess,
             onAction: handleAction
         )
-        .navigationTitle(Text(navigationTitle))
+        .navigationTitle(Text(L10n.trainsNavigationTitle))
         .navigationBarTitleDisplayMode(.inline)
         .searchable(
             text: $searchText,
@@ -52,10 +46,6 @@ struct StationsScreen: View {
             location.refreshCurrentLocation()
         }
         .detectsLocationChanges()
-    }
-
-    private var navigationTitle: LocalizedStringResource {
-        featureFlags.isBusesEnabled ? L10n.trainsNavigationTitle : L10n.arrivalsNavigationTitle
     }
 
     private var content: StationsView.Content {

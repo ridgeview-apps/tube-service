@@ -5,7 +5,7 @@ import XCTest
 @MainActor
 struct TabBar {
 
-    /// The app's tabs, in the order it shows them. Buses only shows when a test turns on unreleased features.
+    /// The app's tabs, in the order it shows them.
     enum Tab: CaseIterable {
         case lineStatus, journeyPlanner, trains, buses, maps
 
@@ -52,13 +52,8 @@ struct TabBar {
             app.descendants(matching: .any).matching(identifier: tab.identifier).firstMatch
         } else {
             // The iPhone tab bar's buttons have no identifiers until the selected tab first changes (see `AccessibilityID.Tab`)
-            app.tabBars.buttons.element(boundBy: shownTabs.firstIndex(of: tab) ?? 0)
+            app.tabBars.buttons.element(boundBy: Tab.allCases.firstIndex(of: tab) ?? 0)
         }
-    }
-
-    private var shownTabs: [Tab] {
-        let isShowingBuses = app.tabBars.buttons.count == Tab.allCases.count
-        return isShowingBuses ? Tab.allCases : Tab.allCases.filter { $0 != .buses }
     }
 }
 

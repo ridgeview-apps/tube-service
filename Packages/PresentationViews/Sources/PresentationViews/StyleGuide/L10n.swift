@@ -5,9 +5,6 @@ import SwiftUI
 
 public enum L10n {
 
-    public static let arrivalsNavigationTitle = LocalizedStringResource.arrivalsNavigationTitle
-    public static let arrivalsTabTitle = LocalizedStringResource.arrivalsTabTitle
-
     public static let busStopInfoTitle = LocalizedStringResource.busStopInfoTitle
     public static let busStopMapTitle = LocalizedStringResource.busStopMapTitle
 
