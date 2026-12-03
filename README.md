@@ -8,12 +8,13 @@ Welcome to the Tube Service iOS app! This is a SwiftUI app and is available on [
 <img width="200" alt="Service statuses today" src="Docs/Images/Screenshots/01-ServiceStatuses-Today.png" />
 <img width="200" alt="Service status detail" src="Docs/Images/Screenshots/02-ServiceStatusDetail-Today.png" />
 <img width="200" alt="Service statuses at the weekend" src="Docs/Images/Screenshots/03-ServiceStatuses-Weekend.png" />
-<img width="200" alt="Journey planner form" src="Docs/Images/Screenshots/04-JourneyPlannerForm.png" />
-<img width="200" alt="Journey planner results" src="Docs/Images/Screenshots/05-JourneyPlannerResults.png" />
-<img width="200" alt="Arrivals" src="Docs/Images/Screenshots/06-Arrivals.png" />
-<img width="200" alt="Abbey Wood station" src="Docs/Images/Screenshots/07-Station-AbbeyWood.png" />
-<img width="200" alt="King's Cross station" src="Docs/Images/Screenshots/08-Station-KingsCross.png" />
-<img width="200" alt="Maps" src="Docs/Images/Screenshots/09-Maps.png" />
+<img width="200" alt="Journey planner results" src="Docs/Images/Screenshots/04-JourneyPlannerResults.png" />
+<img width="200" alt="Train arrivals" src="Docs/Images/Screenshots/05-Arrivals.png" />
+<img width="200" alt="Abbey Wood station" src="Docs/Images/Screenshots/06-Station-AbbeyWood.png" />
+<img width="200" alt="King's Cross station" src="Docs/Images/Screenshots/07-Station-KingsCross.png" />
+<img width="200" alt="King's Cross Station bus stop R" src="Docs/Images/Screenshots/08-BusStop-KingsCross.png" />
+<img width="200" alt="Bus arrivals" src="Docs/Images/Screenshots/09-Buses.png" />
+<img width="200" alt="Maps" src="Docs/Images/Screenshots/10-Maps.png" />
 </p>
 
 ## Getting Started
@@ -69,7 +70,7 @@ Line statuses are a good example of data used in multiple parts of the app. The 
 * The data objects (e.g. `Line`, `LineStatus`) are defined in the `Models` package.
 * The `PresentationViews` package uses these models to build reusable / previewable components.
 * The `LineStatusDataStore` (in the `DataStores` package) is responsible for loading and storing line status data (as an `Observable` / `Environment` object) which can then be used globally across the app. The `Observable` resides here rather than in the main app target as this makes it more reusable across other targets (for example, widget extensions, watch etc).
-* In the main app target, `LineStatusDataStore` is used in a couple of places (`LineStatusScreen` and `StationScreen`). These are completely separate screens and assembled with different presentation views but both share the same `LineStatusDataStore` object as their source of truth (hence any updates on one screen will automatically reflect on the other).
+* In the main app target, `LineStatusDataStore` is used in a couple of places (`LineStatusScreen` and `StationArrivalsScreen`). These are completely separate screens and assembled with different presentation views but both share the same `LineStatusDataStore` object as their source of truth (hence any updates on one screen will automatically reflect on the other).
 
 > Note: The `PresentationViews` package used to be a completely standalone package with its own separate models. However I found myself frequently transforming from a `Models` "model" -> `PresentationViews` "model". So I found it much simpler to cut out the middle man and gave `PresentationViews` direct access to the `Models` package (any "presentation"-specific properties could simply be added via Swift extensions). This also makes data stubbing much simpler (for example `ModelStubs` contains lots of pre-configured data models which are perfect for SwiftUI previews and unit testing).
 
