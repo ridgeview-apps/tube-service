@@ -21,13 +21,13 @@ public struct LocationBounds: Hashable, Sendable {
         LocationCoordinate(lat: (southWest.lat + northEast.lat) / 2, lon: (southWest.lon + northEast.lon) / 2)
     }
 
-    /// The length of the longer side in metres, measured through the centre.
-    public var longerSide: Double {
+    /// The length of the shorter side in metres, measured through the centre.
+    public var shorterSide: Double {
         let height = LocationCoordinate(lat: southWest.lat, lon: center.lon)
             .distance(to: LocationCoordinate(lat: northEast.lat, lon: center.lon))
         let width = LocationCoordinate(lat: center.lat, lon: southWest.lon)
             .distance(to: LocationCoordinate(lat: center.lat, lon: northEast.lon))
-        return max(height, width)
+        return min(height, width)
     }
 
     public func contains(_ coordinate: LocationCoordinate) -> Bool {

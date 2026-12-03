@@ -12,9 +12,9 @@ struct BusStopMapScreen: View {
     @Environment(LocationDataStore.self) private var location
     @Environment(\.dismiss) private var dismiss
 
-    private static let maxVisibleAreaSide: Double = 2_000
+    private static let maxVisibleAreaSide: Double = 1_500
     private static let loadedMargin = 0.25
-    private static let maxStops = 250
+    private static let maxStops = 400
 
     @State private var pins = BusStopMapView.Pins.stops([])
 
@@ -52,7 +52,7 @@ struct BusStopMapScreen: View {
     }
 
     private func loadStops(in visibleArea: LocationBounds) {
-        guard visibleArea.longerSide <= Self.maxVisibleAreaSide else {
+        guard visibleArea.shorterSide <= Self.maxVisibleAreaSide else {
             pins = .zoomedOut
             return
         }
