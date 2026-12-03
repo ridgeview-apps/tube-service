@@ -42,11 +42,6 @@ struct RootScreen: View {
                 appNavigator.selectedTab = .trains
             }
         }
-        .onChange(of: appNavigator.selectedTab) { _, selectedTab in
-            if selectedTab == .buses {
-                newFeatureBadges.recordUsed(.buses)
-            }
-        }
     }
 
     private var showsBusesBadge: Bool {

@@ -18,6 +18,12 @@ struct BusStopsScreen: View {
     )
     private var userPreferences: UserPreferences = .default
 
+    @AppStorage(
+        UserDefaults.Keys.newFeatureBadges.rawValue,
+        store: AppDependencies.current.userDefaults.value
+    )
+    private var newFeatureBadges: NewFeatureBadges = .default
+
     private static let maxNearbyPlaces = 30
     private static let maxPlaceDistance: Double = 500
 
@@ -41,6 +47,9 @@ struct BusStopsScreen: View {
                 location.refreshCurrentLocation()
             }
             .detectsLocationChanges()
+            .onAppear {
+                newFeatureBadges.recordUsed(.buses)
+            }
             .onChange(of: placeQuery, initial: true) { _, newPlaceQuery in
                 if let newPlaceQuery {
                     appData.busPlaceSearch.searchForPlaces(matching: newPlaceQuery)
