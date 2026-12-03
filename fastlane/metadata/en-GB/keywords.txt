@@ -1,1 +1,1 @@
-underground,tfl,journey planner,elizabeth line,overground,dlr,train,rail,metro,commute,departures
+underground,tfl,journey,planner,elizabeth,overground,dlr,train,rail,arrivals,stop,countdown,london
