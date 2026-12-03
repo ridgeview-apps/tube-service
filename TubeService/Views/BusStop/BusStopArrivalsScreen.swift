@@ -47,7 +47,6 @@ struct BusStopArrivalsScreen: View {
             onAction: handleAction
         )
         .navigationTitle(stop.name)
-        .navigationSubtitle(arrivals.lastUpdatedSubtitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem {

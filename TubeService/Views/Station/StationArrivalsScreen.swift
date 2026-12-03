@@ -52,7 +52,6 @@ struct StationArrivalsScreen: View {
             }
         }
         .navigationTitle(station.name)
-        .navigationSubtitle(arrivals.lastUpdatedSubtitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem {
