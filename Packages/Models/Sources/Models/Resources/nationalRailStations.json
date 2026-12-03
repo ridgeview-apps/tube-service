@@ -114,8 +114,8 @@
   {
     "commonName" : "Acle",
     "icsCode" : "90000062",
-    "lat" : 52.634682,
-    "lon" : 1.543915,
+    "lat" : 52.634622,
+    "lon" : 1.543807,
     "naptanId" : "910GACLE"
   },
   {
@@ -303,8 +303,8 @@
   {
     "commonName" : "Allens West",
     "icsCode" : "90000129",
-    "lat" : 54.524623,
-    "lon" : -1.361117,
+    "lat" : 54.524486,
+    "lon" : -1.362386,
     "naptanId" : "910GALLENSW"
   },
   {
@@ -597,8 +597,8 @@
   {
     "commonName" : "Arnside",
     "icsCode" : "90000241",
-    "lat" : 54.202461,
-    "lon" : -2.827929,
+    "lat" : 54.202897,
+    "lon" : -2.828582,
     "naptanId" : "910GARNSIDE"
   },
   {
@@ -687,7 +687,7 @@
   },
   {
     "commonName" : "Ashington",
-    "icsCode" : "90091510",
+    "icsCode" : "5123461",
     "lat" : 55.18224,
     "lon" : -1.57278,
     "naptanId" : "910GASHGTN"
@@ -821,8 +821,8 @@
   {
     "commonName" : "Aughton Park",
     "icsCode" : "90000087",
-    "lat" : 53.554247,
-    "lon" : -2.895221,
+    "lat" : 53.554192,
+    "lon" : -2.895356,
     "naptanId" : "910GAGHTNPH"
   },
   {
@@ -936,6 +936,13 @@
     "lat" : 51.992871,
     "lon" : -0.187564,
     "naptanId" : "910GBALDOCK"
+  },
+  {
+    "commonName" : "Balgray",
+    "icsCode" : "900225419",
+    "lat" : 55.787299,
+    "lon" : -4.381326,
+    "naptanId" : "910GBLGRY"
   },
   {
     "commonName" : "Balham",
@@ -1394,7 +1401,7 @@
   },
   {
     "commonName" : "Bedlington",
-    "icsCode" : "90091539",
+    "icsCode" : "5123457",
     "lat" : 55.14051,
     "lon" : -1.56867,
     "naptanId" : "910GBDLNTN"
@@ -1500,8 +1507,8 @@
   {
     "commonName" : "Ben Rhydding",
     "icsCode" : "90000737",
-    "lat" : 53.925714,
-    "lon" : -1.79743,
+    "lat" : 53.925759,
+    "lon" : -1.797567,
     "naptanId" : "910GBNRHYDN"
   },
   {
@@ -1633,8 +1640,8 @@
   {
     "commonName" : "Betws-y-Coed",
     "icsCode" : "90000568",
-    "lat" : 53.092366,
-    "lon" : -3.800665,
+    "lat" : 53.092066,
+    "lon" : -3.800861,
     "naptanId" : "910GBETSYCD"
   },
   {
@@ -1815,8 +1822,8 @@
   {
     "commonName" : "Birmingham Moor Street",
     "icsCode" : "90000588",
-    "lat" : 52.478962,
-    "lon" : -1.891884,
+    "lat" : 52.478656,
+    "lon" : -1.892002,
     "naptanId" : "910GBHAMMRS"
   },
   {
@@ -2031,7 +2038,7 @@
   },
   {
     "commonName" : "Blyth Bebside",
-    "icsCode" : "90091505",
+    "icsCode" : "5123458",
     "lat" : 55.12486,
     "lon" : -1.55711,
     "naptanId" : "910GBYBEB"
@@ -2088,8 +2095,8 @@
   {
     "commonName" : "Bond Street",
     "icsCode" : "1000025",
-    "lat" : 51.51369,
-    "lon" : -0.149517,
+    "lat" : 51.513282,
+    "lon" : -0.149317,
     "naptanId" : "910GBONDST"
   },
   {
@@ -2109,8 +2116,8 @@
   {
     "commonName" : "Bootle New Strand",
     "icsCode" : "90000798",
-    "lat" : 53.452436,
-    "lon" : -2.99477,
+    "lat" : 53.453175,
+    "lon" : -2.994516,
     "naptanId" : "910GBOOTLNS"
   },
   {
@@ -2457,6 +2464,13 @@
     "naptanId" : "910GBRNGTN"
   },
   {
+    "commonName" : "Bristol Brabazon",
+    "icsCode" : "90013042",
+    "lat" : 51.517582,
+    "lon" : -2.580371,
+    "naptanId" : "910GNRHFILT"
+  },
+  {
     "commonName" : "Bristol Parkway",
     "icsCode" : "90001040",
     "lat" : 51.513801,
@@ -2676,8 +2690,8 @@
   {
     "commonName" : "Brundall Gardens",
     "icsCode" : "90001052",
-    "lat" : 52.623422,
-    "lon" : 1.418518,
+    "lat" : 52.623377,
+    "lon" : 1.418529,
     "naptanId" : "910GBRUNDLG"
   },
   {
@@ -3039,7 +3053,7 @@
   },
   {
     "commonName" : "Cambridge South",
-    "icsCode" : "90097060",
+    "icsCode" : "5101041",
     "lat" : 52.174231,
     "lon" : 0.131544,
     "naptanId" : "910GCAMBSTH"
@@ -3067,7 +3081,7 @@
   },
   {
     "commonName" : "Cameron Bridge",
-    "icsCode" : "90092113",
+    "icsCode" : "5123462",
     "lat" : 56.190296,
     "lon" : -3.047291,
     "naptanId" : "910GCMRNBDG"
@@ -3194,8 +3208,8 @@
   {
     "commonName" : "Cark",
     "icsCode" : "90001260",
-    "lat" : 54.177956,
-    "lon" : -2.973895,
+    "lat" : 54.177911,
+    "lon" : -2.973909,
     "naptanId" : "910GCARK"
   },
   {
@@ -4531,8 +4545,8 @@
   {
     "commonName" : "Custom House",
     "icsCode" : "1001079",
-    "lat" : 51.509769,
-    "lon" : 0.02673,
+    "lat" : 51.509436,
+    "lon" : 0.027681,
     "naptanId" : "910GCUSTMHS"
   },
   {
@@ -4678,13 +4692,13 @@
   {
     "commonName" : "Danzey",
     "icsCode" : "90002026",
-    "lat" : 52.324705,
-    "lon" : -1.820922,
+    "lat" : 52.324696,
+    "lon" : -1.820834,
     "naptanId" : "910GDANZEY"
   },
   {
     "commonName" : "Darlaston",
-    "icsCode" : "90021599",
+    "icsCode" : "5101024",
     "lat" : 52.57591,
     "lon" : -2.020506,
     "naptanId" : "910GDRLSTN"
@@ -4692,8 +4706,8 @@
   {
     "commonName" : "Darlington",
     "icsCode" : "90002142",
-    "lat" : 54.520788,
-    "lon" : -1.547057,
+    "lat" : 54.520448,
+    "lon" : -1.547324,
     "naptanId" : "910GDLTN"
   },
   {
@@ -4761,7 +4775,7 @@
   },
   {
     "commonName" : "Deal",
-    "icsCode" : "1001241",
+    "icsCode" : "1001214",
     "lat" : 51.223045,
     "lon" : 1.398847,
     "naptanId" : "910GDEAL"
@@ -5161,8 +5175,8 @@
   {
     "commonName" : "Drumgelloch",
     "icsCode" : "90002336",
-    "lat" : 55.867353,
-    "lon" : -3.948882,
+    "lat" : 55.867902,
+    "lon" : -3.947743,
     "naptanId" : "910GDRMGLCH"
   },
   {
@@ -5399,8 +5413,8 @@
   {
     "commonName" : "Earlswood (West Midlands)",
     "icsCode" : "90002560",
-    "lat" : 52.3665,
-    "lon" : -1.861214,
+    "lat" : 52.366464,
+    "lon" : -1.861287,
     "naptanId" : "910GELWD"
   },
   {
@@ -5602,8 +5616,8 @@
   {
     "commonName" : "Edge Hill",
     "icsCode" : "90002447",
-    "lat" : 53.402454,
-    "lon" : -2.946524,
+    "lat" : 53.402283,
+    "lon" : -2.946596,
     "naptanId" : "910GEDGH"
   },
   {
@@ -5861,8 +5875,8 @@
   {
     "commonName" : "Euxton Balshaw Lane",
     "icsCode" : "90002633",
-    "lat" : 53.659959,
-    "lon" : -2.671758,
+    "lat" : 53.660479,
+    "lon" : -2.672023,
     "naptanId" : "910GEUXT"
   },
   {
@@ -6064,8 +6078,8 @@
   {
     "commonName" : "Farringdon",
     "icsCode" : "1000080",
-    "lat" : 51.520189,
-    "lon" : -0.104915,
+    "lat" : 51.519635,
+    "lon" : -0.102892,
     "naptanId" : "910GFRNDXR"
   },
   {
@@ -6092,8 +6106,8 @@
   {
     "commonName" : "Fazakerley",
     "icsCode" : "90002697",
-    "lat" : 53.46914,
-    "lon" : -2.936589,
+    "lat" : 53.469085,
+    "lon" : -2.936723,
     "naptanId" : "910GFAZKRLY"
   },
   {
@@ -6918,8 +6932,8 @@
   {
     "commonName" : "Grange-over-Sands",
     "icsCode" : "90003080",
-    "lat" : 54.195602,
-    "lon" : -2.903128,
+    "lat" : 54.195566,
+    "lon" : -2.903127,
     "naptanId" : "910GGOVS"
   },
   {
@@ -7065,8 +7079,8 @@
   {
     "commonName" : "Greenock Central",
     "icsCode" : "90003099",
-    "lat" : 55.94534,
-    "lon" : -4.752634,
+    "lat" : 55.945005,
+    "lon" : -4.751553,
     "naptanId" : "910GGRENCKC"
   },
   {
@@ -7191,8 +7205,8 @@
   {
     "commonName" : "Hackbridge",
     "icsCode" : "1001126",
-    "lat" : 51.37672,
-    "lon" : -0.15329,
+    "lat" : 51.377872,
+    "lon" : -0.153907,
     "naptanId" : "910GHKBG"
   },
   {
@@ -7912,8 +7926,8 @@
   {
     "commonName" : "Helmsdale",
     "icsCode" : "90003389",
-    "lat" : 58.117439,
-    "lon" : -3.658688,
+    "lat" : 58.117773,
+    "lon" : -3.659246,
     "naptanId" : "910GHELMSDL"
   },
   {
@@ -7947,8 +7961,8 @@
   {
     "commonName" : "Henley-in-Arden",
     "icsCode" : "90003398",
-    "lat" : 52.291487,
-    "lon" : -1.783991,
+    "lat" : 52.29155,
+    "lon" : -1.783947,
     "naptanId" : "910GHENLYIA"
   },
   {
@@ -8255,8 +8269,8 @@
   {
     "commonName" : "Honeybourne",
     "icsCode" : "90003588",
-    "lat" : 52.101781,
-    "lon" : -1.834311,
+    "lat" : 52.1016,
+    "lon" : -1.833743,
     "naptanId" : "910GHONYBRN"
   },
   {
@@ -8325,8 +8339,8 @@
   {
     "commonName" : "Hornbeam Park",
     "icsCode" : "90003665",
-    "lat" : 53.980666,
-    "lon" : -1.528262,
+    "lat" : 53.979869,
+    "lon" : -1.526822,
     "naptanId" : "910GHRNBPK"
   },
   {
@@ -9073,7 +9087,7 @@
   },
   {
     "commonName" : "Kings Heath",
-    "icsCode" : "90091511",
+    "icsCode" : "5101027",
     "lat" : 52.439003,
     "lon" : -1.89357,
     "naptanId" : "910GKIGSHTH"
@@ -9501,8 +9515,8 @@
   {
     "commonName" : "Laurencekirk",
     "icsCode" : "90004584",
-    "lat" : 56.836805,
-    "lon" : -2.465505,
+    "lat" : 56.836798,
+    "lon" : -2.465292,
     "naptanId" : "910GLRNCKRK"
   },
   {
@@ -9675,7 +9689,7 @@
   },
   {
     "commonName" : "Leven",
-    "icsCode" : "90092114",
+    "icsCode" : "5123463",
     "lat" : 56.192386,
     "lon" : -3.001894,
     "naptanId" : "910GLEVEN"
@@ -9886,8 +9900,8 @@
   {
     "commonName" : "Liverpool Street",
     "icsCode" : "1000138",
-    "lat" : 51.517721,
-    "lon" : -0.082043,
+    "lat" : 51.51776,
+    "lon" : -0.086524,
     "naptanId" : "910GLIVSTLL"
   },
   {
@@ -10348,8 +10362,8 @@
   {
     "commonName" : "Longport",
     "icsCode" : "90004502",
-    "lat" : 53.041882,
-    "lon" : -2.216448,
+    "lat" : 53.042285,
+    "lon" : -2.217002,
     "naptanId" : "910GLNGP"
   },
   {
@@ -10733,8 +10747,8 @@
   {
     "commonName" : "Markinch",
     "icsCode" : "90004869",
-    "lat" : 56.200341,
-    "lon" : -3.13088,
+    "lat" : 56.201015,
+    "lon" : -3.130787,
     "naptanId" : "910GMKIN"
   },
   {
@@ -10824,8 +10838,8 @@
   {
     "commonName" : "Matlock",
     "icsCode" : "90004743",
-    "lat" : 53.138344,
-    "lon" : -1.558792,
+    "lat" : 53.138408,
+    "lon" : -1.558911,
     "naptanId" : "910GMATLOCK"
   },
   {
@@ -11292,7 +11306,7 @@
   },
   {
     "commonName" : "Moseley Village",
-    "icsCode" : "90092115",
+    "icsCode" : "5101029",
     "lat" : 52.446069,
     "lon" : -1.885822,
     "naptanId" : "910GMOSLEY"
@@ -11405,8 +11419,8 @@
   {
     "commonName" : "Muir of Ord",
     "icsCode" : "90005132",
-    "lat" : 57.517687,
-    "lon" : -4.460172,
+    "lat" : 57.517685,
+    "lon" : -4.460272,
     "naptanId" : "910GMUROORD"
   },
   {
@@ -11447,15 +11461,15 @@
   {
     "commonName" : "Nairn",
     "icsCode" : "90005141",
-    "lat" : 57.580246,
-    "lon" : -3.872,
+    "lat" : 57.580456,
+    "lon" : -3.871158,
     "naptanId" : "910GNAIRN"
   },
   {
     "commonName" : "Nantwich",
     "icsCode" : "90005143",
-    "lat" : 53.063563,
-    "lon" : -2.51887,
+    "lat" : 53.063572,
+    "lon" : -2.518959,
     "naptanId" : "910GNANTWCH"
   },
   {
@@ -11683,13 +11697,6 @@
     "naptanId" : "910GNEWBURY"
   },
   {
-    "commonName" : "Newbury Park",
-    "icsCode" : "1000154",
-    "lat" : 51.57504,
-    "lon" : 0.089684,
-    "naptanId" : "910GILFENBP"
-  },
-  {
     "commonName" : "Newbury Racecourse",
     "icsCode" : "90005193",
     "lat" : 51.398461,
@@ -11775,7 +11782,7 @@
   },
   {
     "commonName" : "Newsham",
-    "icsCode" : "90091488",
+    "icsCode" : "5123459",
     "lat" : 55.10284,
     "lon" : -1.5239,
     "naptanId" : "910GNSHM"
@@ -12084,8 +12091,8 @@
   {
     "commonName" : "Oakengates",
     "icsCode" : "90005414",
-    "lat" : 52.692985,
-    "lon" : -2.450116,
+    "lat" : 52.693083,
+    "lon" : -2.450147,
     "naptanId" : "910GOAKNGTS"
   },
   {
@@ -12129,6 +12136,13 @@
     "lat" : 50.73238,
     "lon" : -3.996215,
     "naptanId" : "910GOKHMPTN"
+  },
+  {
+    "commonName" : "Okehampton Interchange",
+    "icsCode" : "900225418",
+    "lat" : 50.743464,
+    "lon" : -3.975926,
+    "naptanId" : "910GOKHMPIC"
   },
   {
     "commonName" : "Old Hill",
@@ -12393,7 +12407,7 @@
     "commonName" : "Patchway",
     "icsCode" : "90005541",
     "lat" : 51.525934,
-    "lon" : -2.562473,
+    "lon" : -2.562387,
     "naptanId" : "910GPATCHWY"
   },
   {
@@ -12692,7 +12706,7 @@
   },
   {
     "commonName" : "Pineapple Road",
-    "icsCode" : "90092133",
+    "icsCode" : "5101036",
     "lat" : 52.430029,
     "lon" : -1.908407,
     "naptanId" : "910GHAZEWLL"
@@ -12910,8 +12924,8 @@
   {
     "commonName" : "Poppleton",
     "icsCode" : "90005756",
-    "lat" : 53.975898,
-    "lon" : -1.148597,
+    "lat" : 53.976003,
+    "lon" : -1.148259,
     "naptanId" : "910GPOPLTON"
   },
   {
@@ -13287,7 +13301,7 @@
   },
   {
     "commonName" : "Ramsgate",
-    "icsCode" : "1001719",
+    "icsCode" : "1001718",
     "lat" : 51.34064,
     "lon" : 1.406556,
     "naptanId" : "910GRAMSGTE"
@@ -13302,8 +13316,8 @@
   {
     "commonName" : "Rannoch",
     "icsCode" : "90005948",
-    "lat" : 56.686046,
-    "lon" : -4.57687,
+    "lat" : 56.685874,
+    "lon" : -4.576939,
     "naptanId" : "910GRANNOCH"
   },
   {
@@ -13585,6 +13599,13 @@
     "lat" : 50.984933,
     "lon" : 0.468783,
     "naptanId" : "910GRBRTSBD"
+  },
+  {
+    "commonName" : "Robroyston Railway",
+    "icsCode" : "90000145",
+    "lat" : 55.887795,
+    "lon" : -4.171366,
+    "naptanId" : "910GRBRYSTN"
   },
   {
     "commonName" : "Roby",
@@ -14176,7 +14197,7 @@
   },
   {
     "commonName" : "Seaton Delaval",
-    "icsCode" : "90092112",
+    "icsCode" : "5123460",
     "lat" : 55.074809,
     "lon" : -1.538211,
     "naptanId" : "910GSTDL"
@@ -14219,8 +14240,8 @@
   {
     "commonName" : "Selly Oak",
     "icsCode" : "90006375",
-    "lat" : 52.442027,
-    "lon" : -1.935696,
+    "lat" : 52.441982,
+    "lon" : -1.935814,
     "naptanId" : "910GSELYOAK"
   },
   {
@@ -14338,8 +14359,8 @@
   {
     "commonName" : "Shenstone",
     "icsCode" : "90006474",
-    "lat" : 52.639,
-    "lon" : -1.844484,
+    "lat" : 52.639359,
+    "lon" : -1.844202,
     "naptanId" : "910GSHNS"
   },
   {
@@ -14408,8 +14429,8 @@
   {
     "commonName" : "Shieldmuir",
     "icsCode" : "90006461",
-    "lat" : 55.77744,
-    "lon" : -3.957928,
+    "lat" : 55.777491,
+    "lon" : -3.95699,
     "naptanId" : "910GSHILDMR"
   },
   {
@@ -14422,8 +14443,8 @@
   {
     "commonName" : "Shildon",
     "icsCode" : "90006437",
-    "lat" : 54.626165,
-    "lon" : -1.636605,
+    "lat" : 54.626183,
+    "lon" : -1.636745,
     "naptanId" : "910GSHDN"
   },
   {
@@ -14450,8 +14471,8 @@
   {
     "commonName" : "Shipton",
     "icsCode" : "1001764",
-    "lat" : 51.865933,
-    "lon" : -1.592604,
+    "lat" : 51.865977,
+    "lon" : -1.592574,
     "naptanId" : "910GSPTN"
   },
   {
@@ -14534,8 +14555,8 @@
   {
     "commonName" : "Shotts",
     "icsCode" : "90006529",
-    "lat" : 55.818647,
-    "lon" : -3.798319,
+    "lat" : 55.818612,
+    "lon" : -3.798924,
     "naptanId" : "910GSHTT"
   },
   {
@@ -14555,8 +14576,8 @@
   {
     "commonName" : "Sileby",
     "icsCode" : "90006539",
-    "lat" : 52.731034,
-    "lon" : -1.109571,
+    "lat" : 52.73106,
+    "lon" : -1.109511,
     "naptanId" : "910GSILEBY"
   },
   {
@@ -15038,8 +15059,8 @@
   {
     "commonName" : "St Annes-on-the-Sea",
     "icsCode" : "90006779",
-    "lat" : 53.753023,
-    "lon" : -3.029084,
+    "lat" : 53.753032,
+    "lon" : -3.029099,
     "naptanId" : "910GSTAS"
   },
   {
@@ -15374,8 +15395,8 @@
   {
     "commonName" : "Stocksfield",
     "icsCode" : "90006790",
-    "lat" : 54.947048,
-    "lon" : -1.916759,
+    "lat" : 54.946743,
+    "lon" : -1.917306,
     "naptanId" : "910GSTCKSFL"
   },
   {
@@ -15388,8 +15409,8 @@
   {
     "commonName" : "Stockton",
     "icsCode" : "90006928",
-    "lat" : 54.569809,
-    "lon" : -1.318246,
+    "lat" : 54.569837,
+    "lon" : -1.318308,
     "naptanId" : "910GSTOCTON"
   },
   {
@@ -15730,7 +15751,7 @@
   },
   {
     "commonName" : "Swanley",
-    "icsCode" : "1001801",
+    "icsCode" : "1001802",
     "lat" : 51.393387,
     "lon" : 0.169225,
     "naptanId" : "910GSWLY"
@@ -15745,8 +15766,8 @@
   {
     "commonName" : "Swansea",
     "icsCode" : "90007054",
-    "lat" : 51.625372,
-    "lon" : -3.94092,
+    "lat" : 51.625146,
+    "lon" : -3.941546,
     "naptanId" : "910GSWANSEA"
   },
   {
@@ -15794,8 +15815,8 @@
   {
     "commonName" : "Swinton (Manchester)",
     "icsCode" : "90007072",
-    "lat" : 53.514753,
-    "lon" : -2.337023,
+    "lat" : 53.514832,
+    "lon" : -2.337461,
     "naptanId" : "910GSWNT"
   },
   {
@@ -15829,8 +15850,8 @@
   {
     "commonName" : "Syston",
     "icsCode" : "90007088",
-    "lat" : 52.694123,
-    "lon" : -1.082682,
+    "lat" : 52.694131,
+    "lon" : -1.082593,
     "naptanId" : "910GSYSTON"
   },
   {
@@ -15962,8 +15983,8 @@
   {
     "commonName" : "Telford Central",
     "icsCode" : "90007152",
-    "lat" : 52.680803,
-    "lon" : -2.440805,
+    "lat" : 52.68083,
+    "lon" : -2.440761,
     "naptanId" : "910GTELFRDC"
   },
   {
@@ -16137,8 +16158,8 @@
   {
     "commonName" : "Three Oaks",
     "icsCode" : "1001822",
-    "lat" : 50.901115,
-    "lon" : 0.613051,
+    "lat" : 50.901168,
+    "lon" : 0.612698,
     "naptanId" : "910GTHOK"
   },
   {
@@ -16305,8 +16326,8 @@
   {
     "commonName" : "Tottenham Court Road",
     "icsCode" : "1000235",
-    "lat" : 51.515005,
-    "lon" : -0.130396,
+    "lat" : 51.515974,
+    "lon" : -0.130241,
     "naptanId" : "910GTOTCTRD"
   },
   {
@@ -16430,7 +16451,7 @@
   },
   {
     "commonName" : "Tunbridge Wells",
-    "icsCode" : "1001823",
+    "icsCode" : "1001824",
     "lat" : 51.130234,
     "lon" : 0.26281,
     "naptanId" : "910GTUNWELL"
@@ -16977,8 +16998,8 @@
   {
     "commonName" : "Wavertree Technology Park",
     "icsCode" : "90008139",
-    "lat" : 53.405273,
-    "lon" : -2.922851,
+    "lat" : 53.405192,
+    "lon" : -2.922909,
     "naptanId" : "910GWVRTTEC"
   },
   {
@@ -17355,8 +17376,8 @@
   {
     "commonName" : "Whalley",
     "icsCode" : "90007745",
-    "lat" : 53.824017,
-    "lon" : -2.412253,
+    "lat" : 53.82417,
+    "lon" : -2.412087,
     "naptanId" : "910GWHALLEY"
   },
   {
@@ -17390,8 +17411,8 @@
   {
     "commonName" : "Whiston",
     "icsCode" : "90007762",
-    "lat" : 53.41394,
-    "lon" : -2.796614,
+    "lat" : 53.413869,
+    "lon" : -2.796432,
     "naptanId" : "910GWHISTON"
   },
   {
@@ -17439,8 +17460,8 @@
   {
     "commonName" : "Whitechapel",
     "icsCode" : "1000268",
-    "lat" : 51.520392,
-    "lon" : -0.060121,
+    "lat" : 51.519555,
+    "lon" : -0.059537,
     "naptanId" : "910GWCHAPXR"
   },
   {
@@ -17599,7 +17620,7 @@
   },
   {
     "commonName" : "Willenhall",
-    "icsCode" : "90013403",
+    "icsCode" : "5101047",
     "lat" : 52.581899,
     "lon" : -2.055095,
     "naptanId" : "910GWILHAL"
@@ -17908,8 +17929,8 @@
   {
     "commonName" : "Woolwich",
     "icsCode" : "1002162",
-    "lat" : 51.492168,
-    "lon" : 0.070593,
+    "lat" : 51.492107,
+    "lon" : 0.070432,
     "naptanId" : "910GWOLWXR"
   },
   {
@@ -18055,8 +18076,8 @@
   {
     "commonName" : "Wylam",
     "icsCode" : "90008149",
-    "lat" : 54.974552,
-    "lon" : -1.815704,
+    "lat" : 54.974972,
+    "lon" : -1.814062,
     "naptanId" : "910GWYLAM"
   },
   {
@@ -18097,8 +18118,8 @@
   {
     "commonName" : "Yarm",
     "icsCode" : "90008156",
-    "lat" : 54.493746,
-    "lon" : -1.351486,
+    "lat" : 54.493737,
+    "lon" : -1.35144,
     "naptanId" : "910GYAAM"
   },
   {
