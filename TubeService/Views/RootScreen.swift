@@ -10,12 +10,6 @@ struct RootScreen: View {
     @Environment(\.clock) private var clock
 
     @AppStorage(
-        UserDefaults.Keys.featureFlags.rawValue,
-        store: AppDependencies.current.userDefaults.value
-    )
-    private var featureFlags: FeatureFlags = .default
-
-    @AppStorage(
         UserDefaults.Keys.newFeatureBadges.rawValue,
         store: AppDependencies.current.userDefaults.value
     )
@@ -27,30 +21,19 @@ struct RootScreen: View {
             lineStatusTab
             journeyPlannerTab
             trainsTab
-            if featureFlags.isBusesEnabled {
-                busesTab
-            }
+            busesTab
             mapsTab
         }
         .tabViewStyle(.sidebarAdaptable)
         .defaultAdaptableTabBarPlacement(adaptableTabBarPlacement)
         .systemStatusRefreshable()
-        .onAppear(perform: recordBusesTabSeen)
-        .onChange(of: featureFlags.isBusesEnabled) { _, isBusesEnabled in
-            recordBusesTabSeen()
-            if !isBusesEnabled && appNavigator.selectedTab == .buses {
-                appNavigator.selectedTab = .trains
-            }
+        .onAppear {
+            newFeatureBadges.recordSeen(.buses, at: clock.now)
         }
     }
 
     private var showsBusesBadge: Bool {
         newFeatureBadges.showsBadge(for: .buses, now: clock.now)
-    }
-
-    private func recordBusesTabSeen() {
-        guard featureFlags.isBusesEnabled else { return }
-        newFeatureBadges.recordSeen(.buses, at: clock.now)
     }
 
     private var lineStatusTab: some TabContent<AppTab> {
@@ -84,17 +67,9 @@ struct RootScreen: View {
                     .toolbar { SettingsToolbarItem() }
             }
         } label: {
-            Label(arrivalsTabTitle, systemImage: arrivalsTabImage)
+            Label(L10n.trainsTabTitle, systemImage: "tram.fill.tunnel")
         }
         .accessibilityIdentifier(AccessibilityID.Tab.trains)
-    }
-
-    private var arrivalsTabTitle: LocalizedStringResource {
-        featureFlags.isBusesEnabled ? L10n.trainsTabTitle : L10n.arrivalsTabTitle
-    }
-
-    private var arrivalsTabImage: String {
-        featureFlags.isBusesEnabled ? "tram.fill.tunnel" : "tram"
     }
 
     private var busesTab: some TabContent<AppTab> {
