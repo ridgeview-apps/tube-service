@@ -150,11 +150,16 @@ struct BusPlaceCell: View {
             BusStopTile(letter: stop.letter)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             VStack(alignment: .leading, spacing: 4) {
-                if let towards = stop.towards {
-                    Text(.busStopTowards(towards))
-                        .font(.subheadline)
-                        .fixedSize(horizontal: false, vertical: true)
+                Group {
+                    if stop.isHailAndRide {
+                        Text(.busStopHailAndRide)
+                    }
+                    if let towards = stop.towards {
+                        Text(.busStopTowards(towards))
+                    }
                 }
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
                 BusRouteTags(routes: stop.routes, leadingRoute: leadingRoute)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

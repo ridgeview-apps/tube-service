@@ -263,6 +263,28 @@
         }
       }
     },
+    "bus.stop.hail.and.ride" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hail & ride"
+          }
+        }
+      }
+    },
+    "bus.stop.hail.and.ride.explanation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buses stop anywhere along this stretch of road where it's safe. Raise your arm so the driver can see you."
+          }
+        }
+      }
+    },
     "bus.stop.info.title" : {
       "extractionState" : "manual",
       "localizations" : {
