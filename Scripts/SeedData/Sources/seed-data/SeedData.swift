@@ -70,7 +70,14 @@ struct SeedData {
                     case .nationalRail:
                         results.append(try await generateNationalRail(client: client, fileURL: fileURL, options: options))
                     case .londonBusStops:
-                        results.append(try await generateLondonBusStops(client: client, fileURL: fileURL, options: options))
+                        results.append(
+                            try await generateLondonBusStops(
+                                client: client,
+                                fileURL: fileURL,
+                                feedURL: repositoryURL.appending(path: busStopFeedPath),
+                                options: options
+                            )
+                        )
                     }
                 } catch {
                     print("error: \(error)")
@@ -184,7 +191,10 @@ struct SeedData {
         )
     }
 
-    static func generateLondonBusStops(client: TfLClient, fileURL: URL, options: Options) async throws -> DatasetResult {
+    /// tfl.gov.uk's Cloudflare returns 403 to GitHub's runners whatever the request, so the feed is a copy in the repo.
+    static let busStopFeedPath = "Scripts/SeedData/Data/tfl-bus-stops.csv"
+
+    static func generateLondonBusStops(client: TfLClient, fileURL: URL, feedURL: URL, options: Options) async throws -> DatasetResult {
         var stopPoints: [TfLStopPoint] = []
         var page = 1
         while true {
@@ -202,8 +212,12 @@ struct SeedData {
 
         print("Fetching NaPTAN's London stops…")
         let naptanStops = try await NaptanClient().fetchLondonStops()
+        guard let feed = FileManager.default.contents(atPath: feedURL.path) else {
+            throw UsageError("couldn't read \(busStopFeedPath); run Scripts/refresh-bus-stop-feed.sh")
+        }
+        let feedPositions = try TfLBusStopFeed.positions(csv: String(decoding: feed, as: UTF8.self))
 
-        let result = LondonBusStopBuilder.build(stopPoints: stopPoints, naptanStops: naptanStops)
+        let result = LondonBusStopBuilder.build(stopPoints: stopPoints, naptanStops: naptanStops, feedPositions: feedPositions)
         let currentStops = try BusStopSQL.read(from: fileURL)
         let issues = Validation.validate(result.stops, currentCount: currentStops?.count, allowShrink: options.allowShrink)
 
