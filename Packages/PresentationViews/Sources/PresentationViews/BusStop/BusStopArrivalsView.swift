@@ -82,7 +82,7 @@ public struct BusStopArrivalsView: View {
         .accessibilityIdentifier(AccessibilityID.BusStopArrivals.content)
         // Before the bar, so neither reaches the chips' scroll view, whose refresh inset hides the chips on reopening
         .refreshable(action: onRefresh)
-        .safeAreaBar(edge: .top) {
+        .safeAreaBarOrInset(edge: .top) {
             if hasChips {
                 BusRouteChipsView(routes: routes, selectedRoute: selectedRoute) { route in
                     onAction(.selectedRoute(route))

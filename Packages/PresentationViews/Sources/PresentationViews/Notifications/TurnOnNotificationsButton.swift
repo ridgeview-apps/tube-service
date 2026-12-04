@@ -39,7 +39,7 @@ private struct TurnOnNotificationsBarModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         // Extends the scroll edge effect behind the button, matching the navigation bar.
-        content.safeAreaBar(edge: .bottom) { bar }
+        content.safeAreaBarOrInset(edge: .bottom) { bar }
     }
 
     @ViewBuilder

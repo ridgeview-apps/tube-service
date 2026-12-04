@@ -30,8 +30,10 @@ struct ManageSingleLineNotificationsScreen: View {
             // an existing line's edits are already saved, so closing confirms them.
             // Both sit on the trailing side, clear of the back button when the screen is pushed.
             ToolbarItem(placement: .topBarTrailing) {
-                Button(role: isAddingLine ? .close : .confirm) {
-                    dismissModal?()
+                if isAddingLine {
+                    CloseButton { dismissModal?() }
+                } else {
+                    ConfirmButton { dismissModal?() }
                 }
             }
         }

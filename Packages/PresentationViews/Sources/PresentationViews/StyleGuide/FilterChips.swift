@@ -6,12 +6,6 @@ struct FilterChipButtonStyle: ButtonStyle {
 
     @Environment(\.isEnabled) private var isEnabled
 
-    // Swapping between `.glass` and `.glassProminent` would change the button's type on selection, losing its
-    // identity and animation, so both states share one `glassEffect` and differ only in tint
-    private var glass: Glass {
-        .regular.tint(isSelected ? .accentColor : nil).interactive()
-    }
-
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .lineLimit(1)
@@ -19,7 +13,9 @@ struct FilterChipButtonStyle: ButtonStyle {
             .padding(.horizontal, 10)
             .padding(.vertical, 7)
             .foregroundStyle(isSelected ? Color.white : Color.primary)
-            .glassEffect(glass, in: .capsule)
+            // Swapping between `.glass` and `.glassProminent` would change the button's type on selection, losing its
+            // identity and animation, so both states share one `glassEffect` and differ only in tint
+            .glassEffectOrMaterial(tint: isSelected ? .accentColor : nil, isInteractive: true, in: .capsule)
             .contentShape(Capsule())
             .opacity(isEnabled ? 1 : 0.5)
     }

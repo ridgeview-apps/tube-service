@@ -80,10 +80,16 @@ public final class LocalSearchResultsStore {
         let search = MKLocalSearch(request: request)
 
         let response = try await search.start()
-        guard let coordinate = response.mapItems.first?.location.coordinate else {
+        guard let mapItem = response.mapItems.first else {
             throw LocalSearchError.coordinateNotFound
         }
 
+        let coordinate =
+            if #available(iOS 26, *) {
+                mapItem.location.coordinate
+            } else {
+                mapItem.placemark.coordinate
+            }
         return LocationCoordinate(lat: coordinate.latitude, lon: coordinate.longitude)
     }
 

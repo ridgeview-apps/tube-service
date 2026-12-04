@@ -714,6 +714,17 @@
         }
       }
     },
+    "global.close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
     "global.continue" : {
       "extractionState" : "manual",
       "localizations" : {

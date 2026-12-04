@@ -36,7 +36,7 @@ struct JourneyModePickerScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) {
+                    CancelButton {
                         if hasUnsavedChanges {
                             showingDiscardConfirmation = true
                         } else {
@@ -45,7 +45,7 @@ struct JourneyModePickerScreen: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) {
+                    ConfirmButton {
                         userPreferences.journeyModePreset = .custom(pendingModeIDs)
                         dismiss()
                     }

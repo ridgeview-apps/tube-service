@@ -57,7 +57,7 @@ struct NearbyMap<Stop: MapStop, Pin: MapContent>: View {
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(.tint)
                             .padding(10)
-                            .glassEffect(.regular, in: .circle)
+                            .glassEffectOrMaterial(in: .circle)
                             .padding(8)
                     }
             }

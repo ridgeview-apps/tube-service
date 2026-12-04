@@ -45,12 +45,12 @@ struct NotificationScheduleEditorView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) {
+                    CancelButton {
                         dismiss()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) {
+                    ConfirmButton {
                         onSave(schedule)
                         dismiss()
                     }

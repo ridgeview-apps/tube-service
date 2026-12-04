@@ -21,7 +21,7 @@ struct BusStopsNearPlaceScreen: View {
     var body: some View {
         BusStopsNearPlaceView(status: status, onAction: handleAction)
             .navigationTitle(place.title)
-            .navigationSubtitle(place.subtitle)
+            .navigationSubtitleIfAvailable(place.subtitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { CloseToolbarItem() }
             .task {
