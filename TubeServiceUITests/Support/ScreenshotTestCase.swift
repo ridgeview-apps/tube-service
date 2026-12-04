@@ -16,11 +16,16 @@ class ScreenshotTestCase: UITestCase {
     func capture(
         _ page: some Page,
         as name: String,
+        showsMap: Bool = false,
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
         page.rootElement.waitToExist(file: file, line: line)
         page.app.waitForLoadingToFinish(file: file, line: line)
+        if showsMap {
+            // MapKit doesn't tell UI tests when its tiles have loaded, and on a cold cache they can take seconds.
+            Thread.sleep(forTimeInterval: 5)
+        }
         captureCount += 1
         snapshot(String(format: "%02d-%@", captureCount, name))
     }
