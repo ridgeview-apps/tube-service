@@ -57,6 +57,8 @@ public final class LocationDataStore: NSObject {
     private static let maxLocationAge: TimeInterval = 60
     private static let minLocationNameRefreshInterval: TimeInterval = 60
     private static let minLocationNameRefreshDistance: Double = 500
+    // Wide enough for outer London, where stations can be a few km apart
+    public static let maxNearbyStationDistance: Double = 10_000
 
     public init(
         locationManager: LocationManagerType,
@@ -169,7 +171,7 @@ public final class LocationDataStore: NSObject {
             refreshLocationName(for: newCoordinate)
         }
         needsFreshLocationName = false
-        nearestStations = stations.allLondon.nearestStations(to: newCoordinate)
+        nearestStations = stations.allLondon.nearestStations(to: newCoordinate, within: Self.maxNearbyStationDistance)
     }
 
     private func shouldRefreshLocationName(
@@ -225,9 +227,11 @@ private struct Timestamped<Value> {
 }
 
 extension Sequence where Element == Station {
-    public func nearestStations(to location: LocationCoordinate) -> [NearbyStation] {
+    public func nearestStations(to location: LocationCoordinate, within radius: Double) -> [NearbyStation] {
         map { station in
             NearbyStation(station, distance: location.distance(to: station.location))
+        }.filter {
+            $0.distance <= radius
         }.sorted {
             $0.distance < $1.distance
         }

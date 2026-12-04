@@ -73,7 +73,10 @@ struct StationsScreen: View {
 
     private var mapStations: [Station] {
         guard location.currentLocationCoordinate == nil else { return nearbyStations.map(\.station) }
-        return stations.allLondon.nearestStations(to: mapCenter).prefix(Self.maxNearby).map(\.station)
+        return stations.allLondon
+            .nearestStations(to: mapCenter, within: LocationDataStore.maxNearbyStationDistance)
+            .prefix(Self.maxNearby)
+            .map(\.station)
     }
 
     private var favouriteStations: [Station] {

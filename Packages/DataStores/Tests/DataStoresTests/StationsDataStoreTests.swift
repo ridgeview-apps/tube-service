@@ -35,6 +35,35 @@ struct StationsDataStoreTests {
         lineGroups: [.init(atcoCode: "940GZZLUAGL", lineIds: [.northern])]
     )
 
+    // MARK: - Nearest National Rail stations
+
+    @Test
+    func nearestNationalRailStationsLeavesOutLondonStations() throws {
+        // Given
+        let nationalRailJSON = """
+            [
+                { "commonName": "Essex Road", "icsCode": "1001103", "lat": 51.540705, "lon": -0.096276 },
+                { "commonName": "London King's Cross", "icsCode": "1001171", "lat": 51.530883, "lon": -0.122926 },
+                { "commonName": "Angel", "icsCode": "1000007", "lat": 51.5345, "lon": -0.1060 },
+                { "commonName": "Caledonian Road & Barnsbury", "icsCode": "1001043", "lat": 51.543041, "lon": -0.116729 },
+                { "commonName": "Manchester Piccadilly", "icsCode": "90004938", "lat": 53.477361, "lon": -2.23091 }
+            ]
+            """
+        let nationalRailStations = try JSONDecoder().decode([StopPoint].self, from: Data(nationalRailJSON.utf8))
+        let stations = StationsDataStore(
+            tflAPI: StubTflAPIClient(),
+            stations: [kingsCross, paddington, angel],
+            nationalRailStations: nationalRailStations
+        )
+        let pentonville = LocationCoordinate(lat: 51.531504, lon: -0.113384)
+
+        // When
+        let nearest = stations.nearestNationalRailStations(to: pentonville, within: 10_000)
+
+        // Then
+        #expect(nearest.map(\.stopPoint.commonName) == ["Caledonian Road & Barnsbury", "Essex Road"])
+    }
+
     // MARK: - Stations
 
     @Test
