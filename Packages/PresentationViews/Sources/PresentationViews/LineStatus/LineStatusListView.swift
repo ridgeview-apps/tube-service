@@ -132,7 +132,7 @@ public struct LineStatusListView: View {
     @ViewBuilder
     private var disruptionLineCells: some View {
         if !disruptions.isEmpty {
-            sectionLabel(.lineStatusSectionDisruptions)
+            sectionLabel(.lineStatusSectionDisruptions, systemImage: "exclamationmark.triangle.fill")
             tappableStatusCells(with: disruptions)
         }
     }
@@ -141,7 +141,7 @@ public struct LineStatusListView: View {
     private var otherLineCells: some View {
         if !otherLines.isEmpty {
             if otherLines.count == 1 {
-                sectionLabel(.lineStatusSectionOtherLines)
+                sectionLabel(.lineStatusSectionOtherLines, systemImage: "checkmark.circle.fill")
                 tappableStatusCells(with: otherLines)
             } else {
                 collapsibleOtherLinesSectionLabel
@@ -165,7 +165,7 @@ public struct LineStatusListView: View {
     private var collapsibleOtherLinesSectionLabel: some View {
         Button(action: toggleOtherLinesSection) {
             HStack(spacing: 8) {
-                Text(.lineStatusSectionOtherLines)
+                LineGroupSectionHeader(title: .lineStatusSectionOtherLines, imageName: "checkmark.circle.fill")
                     .secondarySectionHeaderStyle()
                 Spacer()
                 Image(systemName: "chevron.right")
