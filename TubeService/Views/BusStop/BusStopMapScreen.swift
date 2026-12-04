@@ -23,12 +23,18 @@ struct BusStopMapScreen: View {
     // MARK: - Layout
 
     var body: some View {
-        BusStopMapView(
-            center: place?.coordinate ?? location.currentLocationCoordinate ?? .centralLondon,
-            place: place,
-            pins: pins,
-            onAction: handleAction
-        )
+        Group {
+            if place == nil && location.isCurrentLocationPending {
+                ProgressView(L10n.locationDetectionFinding)
+            } else {
+                BusStopMapView(
+                    center: place?.coordinate ?? location.currentLocationCoordinate ?? .centralLondon,
+                    place: place,
+                    pins: pins,
+                    onAction: handleAction
+                )
+            }
+        }
         .navigationTitle(Text(L10n.busStopMapTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

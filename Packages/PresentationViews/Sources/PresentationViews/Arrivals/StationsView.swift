@@ -109,6 +109,7 @@ public struct StationsView: View {
                 NearbySection(
                     title: .searchNearbySectionTitle,
                     locationAccess: locationAccess,
+                    hasLocation: userLocation != nil,
                     isEmpty: nearby.isEmpty,
                     stopKind: .stations,
                     onRefresh: { onAction(.tappedRefreshNearby) }
@@ -269,6 +270,7 @@ private struct Previewer: View {
     var recents: [StopRow] = previewRecents
     var nearby: [StopRow] = previewNearby
     var searchResults: (searchTerm: String, stations: [StopRow])?
+    var userLocation: LocationCoordinate? = LocationCoordinate(lat: 51.6302, lon: -0.1791)
     var locationAccessState: LocationAccess.State = .allowed(.loaded)
     var isSearchPresented = false
 
@@ -284,7 +286,7 @@ private struct Previewer: View {
         NavigationStack {
             StationsView(
                 content: content,
-                userLocation: LocationCoordinate(lat: 51.6302, lon: -0.1791),
+                userLocation: userLocation,
                 mapStations: previewNearbyStations.map(\.station),
                 locationAccess: .init(state: locationAccessState) {
                     print("Permissions requested")
@@ -336,6 +338,10 @@ private let previewNearby = previewNearbyStations.map(StopRow.init)
 
 #Preview("New user - location off") {
     Previewer(favourites: [], recents: [], nearby: [], locationAccessState: .denied)
+}
+
+#Preview("Locating - first location") {
+    Previewer(nearby: [], userLocation: nil, locationAccessState: .allowed(.loading))
 }
 
 #Preview("Location update failure") {

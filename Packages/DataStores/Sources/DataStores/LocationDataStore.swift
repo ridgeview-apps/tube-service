@@ -90,6 +90,16 @@ public final class LocationDataStore: NSObject {
         locationManager.isAuthorized
     }
 
+    public var isCurrentLocationPending: Bool {
+        guard currentLocation == nil else { return false }
+        switch detectionState {
+        // Detecting while undetermined means the permission prompt is showing
+        case .detecting: return isAuthorizedOrUndetermined
+        case .detected: return isAuthorized
+        case .failed: return false
+        }
+    }
+
     public var isAuthorizedOrUndetermined: Bool {
         locationManager.isAuthorized || authorizationStatus == .notDetermined
     }
@@ -99,6 +109,11 @@ public final class LocationDataStore: NSObject {
     public func promptForPermissions() {
         detectionState = .detecting
         locationManager.requestWhenInUseAuthorization()
+    }
+
+    public func promptForPermissionsIfNotAsked() {
+        guard authorizationStatus == .notDetermined else { return }
+        promptForPermissions()
     }
 
     public func refreshCurrentLocationIfStale() {
