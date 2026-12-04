@@ -12,6 +12,7 @@ struct NearbySection<Map: View, Rows: View>: View {
 
     var title: LocalizedStringResource?
     let locationAccess: LocationAccess
+    let hasLocation: Bool
     let isEmpty: Bool
     let stopKind: StopKind
     let onRefresh: () -> Void
@@ -56,13 +57,29 @@ struct NearbySection<Map: View, Rows: View>: View {
                 locationOffRow
                 map
             case .allowed(let loadingState):
-                map
+                if isCurrentLocationPending(loadingState) {
+                    mapPlaceholder
+                } else {
+                    map
+                }
                 allowedRows(loadingState)
             }
         } header: {
             headerView
         }
         .lineGroupListRowStyle()
+    }
+
+    // The map falls back to central London without a location, which would flash up while one is still on its way
+    private func isCurrentLocationPending(_ loadingState: LoadingState) -> Bool {
+        guard !hasLocation else { return false }
+        if case .failure = loadingState { return false }
+        return true
+    }
+
+    private var mapPlaceholder: some View {
+        ProgressView(.locationDetectionFinding)
+            .frame(maxWidth: .infinity, minHeight: nearbyMapHeight)
     }
 
     @ViewBuilder private func allowedRows(_ loadingState: LoadingState) -> some View {
@@ -92,7 +109,8 @@ struct NearbySection<Map: View, Rows: View>: View {
 
     @ViewBuilder private var statusView: some View {
         switch locationAccess.state {
-        case .allowed(.loading):
+        // While the location is pending, the map placeholder shows the spinner instead
+        case .allowed(.loading) where hasLocation:
             LoadingStatusView(loadingState: .loading)
                 .defaultLoadingStatusStyle()
         // Without stops, the failure row explains the error instead

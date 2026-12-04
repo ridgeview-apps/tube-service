@@ -2540,6 +2540,17 @@
         }
       }
     },
+    "location.detection.finding" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finding your location…"
+          }
+        }
+      }
+    },
     "mail.not.supported" : {
       "extractionState" : "manual",
       "localizations" : {

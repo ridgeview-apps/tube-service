@@ -39,20 +39,36 @@ struct LocationDataStoreTests {
     }
 
     @Test
-    func promptForPermissionsRequestsAuthorizationAndSetsDetectingState() {
+    func requestLocationAccessRequestsAuthorizationAndAwaitsPermission() {
         // Given
         let (locationManager, model) = makeModel()
 
         // When
-        model.promptForPermissions()
+        model.requestLocationAccess()
 
         // Then
+        let isAwaitingPermission = if case .awaitingPermission = model.currentLocationState { true } else { false }
         #expect(locationManager.requestWhenInUseAuthorizationCallCount == 1)
-        if case .detecting = model.detectionState {
-            #expect(Bool(true))
-        } else {
-            Issue.record("Expected detecting state")
-        }
+        #expect(isAwaitingPermission)
+    }
+
+    @Test
+    func requestLocationAccessIfNotAskedOnlyRequestsWhenUndetermined() {
+        // Given
+        let undeterminedManager = StubLocationManager()
+        undeterminedManager.authorizationStatus = .notDetermined
+        let (_, undeterminedModel) = makeModel(locationManager: undeterminedManager)
+        let deniedManager = StubLocationManager()
+        deniedManager.authorizationStatus = .denied
+        let (_, deniedModel) = makeModel(locationManager: deniedManager)
+
+        // When
+        undeterminedModel.requestLocationAccessIfNotAsked()
+        deniedModel.requestLocationAccessIfNotAsked()
+
+        // Then
+        #expect(undeterminedManager.requestWhenInUseAuthorizationCallCount == 1)
+        #expect(deniedManager.requestWhenInUseAuthorizationCallCount == 0)
     }
 
     @Test
@@ -116,6 +132,80 @@ struct LocationDataStoreTests {
 
         // Then
         #expect(locationManager.requestLocationCallCount == 2)
+    }
+
+    @Test
+    func currentLocationIsPendingUntilItArrives() {
+        // Given
+        let locationManager = StubLocationManager()
+        let (_, model) = makeModel(locationManager: locationManager)
+        model.refreshCurrentLocation()
+        let isPendingBeforeUpdate = model.isCurrentLocationPending
+
+        // When
+        locationManager.simulateLocationUpdate([CLLocation(latitude: 51.531504, longitude: -0.113384)])
+
+        // Then
+        #expect(isPendingBeforeUpdate)
+        #expect(!model.isCurrentLocationPending)
+    }
+
+    @Test
+    func currentLocationIsNoLongerPendingWhenItFails() {
+        // Given
+        let locationManager = StubLocationManager()
+        let (_, model) = makeModel(locationManager: locationManager)
+        model.refreshCurrentLocation()
+
+        // When
+        locationManager.simulateLocationFailure(TestError.expected)
+
+        // Then
+        #expect(!model.isCurrentLocationPending)
+    }
+
+    @Test
+    func currentLocationIsPendingWhileThePermissionPromptShows() {
+        // Given
+        let locationManager = StubLocationManager()
+        locationManager.authorizationStatus = .notDetermined
+        let (_, model) = makeModel(locationManager: locationManager)
+        let isPendingBeforePrompt = model.isCurrentLocationPending
+
+        // When
+        model.requestLocationAccess()
+
+        // Then
+        #expect(!isPendingBeforePrompt)
+        #expect(model.isCurrentLocationPending)
+    }
+
+    @Test
+    func currentLocationIsNoLongerPendingWhenPermissionIsDenied() {
+        // Given
+        let locationManager = StubLocationManager()
+        locationManager.authorizationStatus = .notDetermined
+        let (_, model) = makeModel(locationManager: locationManager)
+        model.requestLocationAccess()
+
+        // When
+        locationManager.simulateAuthorizationChange(.denied)
+
+        // Then
+        #expect(!model.isCurrentLocationPending)
+    }
+
+    @Test
+    func currentLocationIsNotPendingWhenUnauthorized() {
+        // Given
+        let locationManager = StubLocationManager()
+        locationManager.authorizationStatus = .denied
+
+        // When
+        let (_, model) = makeModel(locationManager: locationManager)
+
+        // Then
+        #expect(!model.isCurrentLocationPending)
     }
 
     @Test

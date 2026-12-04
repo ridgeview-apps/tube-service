@@ -2,6 +2,8 @@ import MapKit
 import Models
 import SwiftUI
 
+let nearbyMapHeight: CGFloat = 160
+
 /// A small map of the nearby stops that opens the full map.
 struct NearbyMap<Stop: MapStop, Pin: MapContent>: View {
     let stops: [Stop]
@@ -47,7 +49,7 @@ struct NearbyMap<Stop: MapStop, Pin: MapContent>: View {
         .onChange(of: preferredPosition, initial: true) {
             position = preferredPosition
         }
-        .frame(height: 160)
+        .frame(height: nearbyMapHeight)
         .overlay {
             Button(action: onTap) {
                 Color.clear

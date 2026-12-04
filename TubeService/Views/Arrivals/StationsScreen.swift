@@ -93,6 +93,7 @@ struct StationsScreen: View {
         case .tappedStation(let station):
             navigator.push(.station(.arrivals(station)))
         case .tappedMap:
+            location.requestLocationAccessIfNotAsked()
             navigator.push(.station(.map))
         case .tappedFindStation:
             isSearchPresented = true

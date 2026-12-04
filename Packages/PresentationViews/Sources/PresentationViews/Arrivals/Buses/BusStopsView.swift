@@ -92,6 +92,7 @@ public struct BusStopsView: View {
                 NearbySection(
                     title: .searchNearbySectionTitle,
                     locationAccess: locationAccess,
+                    hasLocation: userLocation != nil,
                     isEmpty: nearby.isEmpty,
                     stopKind: .busStops,
                     onRefresh: { onAction(.tappedRefreshNearby) }

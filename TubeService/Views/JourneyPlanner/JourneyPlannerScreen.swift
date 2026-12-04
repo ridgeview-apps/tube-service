@@ -24,7 +24,7 @@ struct JourneyPlannerScreen: View {
         JourneyPlannerFormView(
             form: Bindable(journeyPlanner).form,
             recentJourneys: $recentJourneys,
-            locationAccessoryStatus: .loadingState(location.detectionState.toLoadingState()),
+            locationAccessoryStatus: .loadingState(location.currentLocationState.toLoadingState()),
             onAction: handleFormAction
         )
         .onSceneDidBecomeActive { restoreUIState() }

@@ -19,11 +19,17 @@ struct StationMapScreen: View {
     // MARK: - Layout
 
     var body: some View {
-        StationMapView(
-            center: location.currentLocationCoordinate ?? .centralLondon,
-            pins: pins,
-            onAction: handleAction
-        )
+        Group {
+            if location.isCurrentLocationPending {
+                ProgressView(L10n.locationDetectionFinding)
+            } else {
+                StationMapView(
+                    center: location.currentLocationCoordinate ?? .centralLondon,
+                    pins: pins,
+                    onAction: handleAction
+                )
+            }
+        }
         .navigationTitle(Text(L10n.stationMapTitle))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
