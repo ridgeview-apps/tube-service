@@ -21,7 +21,8 @@ public final class StationsDataStore {
     private let tflAPI: TflAPIClientType
     private let now: () -> Date
 
-    private var nationRailStations: [StopPoint] { Station.allNationalRail }
+    private let nationRailStations: [StopPoint]
+    private var londonICSCodes: Set<String> = []
     private var stationsByID: [Station.ID: Station] = [:]
     private var stationsByAtcoCode: [String: Station] = [:]
     private var nationRailStationsByICSCode: [String: StopPoint] = [:]
@@ -39,10 +40,12 @@ public final class StationsDataStore {
     init(
         tflAPI: TflAPIClientType,
         stations: [Station],
+        nationalRailStations: [StopPoint] = Station.allNationalRail,
         now: @escaping () -> Date = { .now }
     ) {
         self.tflAPI = tflAPI
         self.allLondon = stations
+        self.nationRailStations = nationalRailStations
         self.now = now
         loadStations()
     }
@@ -77,6 +80,28 @@ public final class StationsDataStore {
                 .filter { ($0.commonName ?? "").alphaNumerics.localizedStandardContains(name.trimmed().alphaNumerics) }
                 .prefix(limit)
         )
+    }
+
+    /// The nearest National Rail stations, leaving out any that are also London stations.
+    public func nearestNationalRailStations(to location: LocationCoordinate, within radius: Double) -> [NearbyNationalRailStation] {
+        // Some National Rail stations have a different ICS code from the London station on the same site, e.g. Balham
+        let sameSiteDistance: Double = 150
+        let nearbyLondonStations = allLondon.nearestStations(to: location, within: radius + sameSiteDistance).map(\.station)
+        return
+            nationRailStations
+            .compactMap { stopPoint -> NearbyNationalRailStation? in
+                guard let lat = stopPoint.lat, let lon = stopPoint.lon else { return nil }
+                let stopPointLocation = LocationCoordinate(lat: lat, lon: lon)
+                let distance = location.distance(to: stopPointLocation)
+                let hasLondonICSCode = stopPoint.icsCode.map(londonICSCodes.contains) ?? false
+                guard distance <= radius && !hasLondonICSCode else { return nil }
+                let isOnLondonStationSite = nearbyLondonStations.contains {
+                    $0.location.distance(to: stopPointLocation) <= sameSiteDistance
+                }
+                guard !isOnLondonStationSite else { return nil }
+                return NearbyNationalRailStation(stopPoint, distance: distance)
+            }
+            .sorted { $0.distance < $1.distance }
     }
 
     /// The station's notices that haven't ended, closures first, or nil until they first arrive.
@@ -131,6 +156,7 @@ public final class StationsDataStore {
     private func saveStationsByID() {
         stationsByID = [:]
         stationsByAtcoCode = [:]
+        londonICSCodes = Set(allLondon.map(\.icsCode))
 
         allLondon.forEach { station in
             stationsByID[station.id] = station

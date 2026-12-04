@@ -37,6 +37,8 @@ struct JourneyLocationPickerScreen: View {
     )
     private var userPreferences: UserPreferences = .default
 
+    private static let maxNearbyStations = 5
+
     @State private var suggestionsSection: JourneyLocationPicker.SectionState = .suggestions([])
     @State private var nearbyStationsSection: JourneyLocationPicker.SectionState = .nearbyStations([])
     @State private var searchTerm = ""
@@ -102,9 +104,24 @@ struct JourneyLocationPickerScreen: View {
     }
 
     private func refreshNearbyStationSection() {
-        nearbyStationsSection = .nearbyStations(
-            location.nearestStations.prefix(3).map { .station($0.station) }
-        )
+        nearbyStationsSection = .nearbyStations(nearbyStationValues)
+    }
+
+    private var nearbyStationValues: [JourneyLocationPicker.Value] {
+        guard let coordinate = location.currentLocationCoordinate else { return [] }
+        let londonStations = location.nearestStations.map {
+            (value: JourneyLocationPicker.Value.station($0.station), distance: $0.distance)
+        }
+        let nationalRailStations = stations.nearestNationalRailStations(
+            to: coordinate,
+            within: LocationDataStore.maxNearbyStationDistance
+        ).map {
+            (value: JourneyLocationPicker.Value.nationalRail($0.stopPoint), distance: $0.distance)
+        }
+        return (londonStations + nationalRailStations)
+            .sorted { $0.distance < $1.distance }
+            .prefix(Self.maxNearbyStations)
+            .map(\.value)
     }
 
     private func refreshSuggestionsSection() {
