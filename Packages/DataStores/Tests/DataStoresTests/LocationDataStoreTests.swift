@@ -8,15 +8,15 @@ import CoreLocation
 struct LocationDataStoreTests {
 
     @Test
-    func nearestStationsToPentonville() throws {
+    func nearestStationsToPentonvilleLeavesOutFinchley() throws {
         // Given
         let pentonville = LocationCoordinate(lat: 51.531504, lon: -0.113384)
 
         // When
-        let nearestStations = Self.stations.nearestStations(to: pentonville)
+        let nearestStations = Self.stations.nearestStations(to: pentonville, within: 5000)
 
         // Then
-        #expect(nearestStations.prefix(3).map(\.station.id) == ["940GZZLUAGL", "HUBKGX", "940GZZLURSQ"])
+        #expect(nearestStations.map(\.station.id) == ["940GZZLUAGL", "HUBKGX", "940GZZLURSQ"])
         #expect(nearestStations[0].distance.isApproximatelyEqual(to: 489.53, plusOrMinus: 0.1))
         #expect(nearestStations[1].distance.isApproximatelyEqual(to: 687.13, plusOrMinus: 0.1))
         #expect(nearestStations[2].distance.isApproximatelyEqual(to: 1205.0274, plusOrMinus: 0.1))
@@ -28,7 +28,7 @@ struct LocationDataStoreTests {
         let northFinchleyHighRoad = LocationCoordinate(lat: 51.618227, lon: -0.176675)
 
         // When
-        let nearestStations = Self.stations.nearestStations(to: northFinchleyHighRoad)
+        let nearestStations = Self.stations.nearestStations(to: northFinchleyHighRoad, within: 5000)
 
         // Then
         #expect(nearestStations.prefix(4).map(\.station.id) == ["940GZZLUWOP", "940GZZLUWFN", "940GZZLUTAW", "940GZZLUFYC"])
@@ -36,6 +36,18 @@ struct LocationDataStoreTests {
         #expect(nearestStations[1].distance.isApproximatelyEqual(to: 1270.45, plusOrMinus: 0.1))
         #expect(nearestStations[2].distance.isApproximatelyEqual(to: 1387.44, plusOrMinus: 0.1))
         #expect(nearestStations[3].distance.isApproximatelyEqual(to: 2216.50, plusOrMinus: 0.1))
+    }
+
+    @Test
+    func nearestStationsToParisIsEmpty() throws {
+        // Given
+        let paris = LocationCoordinate(lat: 48.856613, lon: 2.352222)
+
+        // When
+        let nearestStations = Self.stations.nearestStations(to: paris, within: 5000)
+
+        // Then
+        #expect(nearestStations.isEmpty)
     }
 
     @Test
