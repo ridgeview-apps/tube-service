@@ -50,10 +50,23 @@ struct BusStopSQLTests {
     }
 
     @Test
-    func readsBackWhatItWrites() throws {
-        let sql = String(decoding: BusStopSQL.encode([longlandDrive, kingsCross]), as: UTF8.self)
+    func writesMissingSinceOnlyForAMissingStop() throws {
+        let missingSince = try Date("2026-12-04", strategy: LondonBusStop.missingSinceFormat)
+        let sql = String(decoding: BusStopSQL.encode([kingsCross.missing(since: missingSince)]), as: UTF8.self)
 
-        #expect(try BusStopSQL.decode(sql) == [kingsCross, longlandDrive])
+        #expect(
+            sql.contains(
+                "INSERT INTO stops (\(BusStopSQL.columns), missing_since) VALUES ('490000129D', 'King''s Cross Station', 'King''s Cross', 'D', 'Farringdon or Holborn Circus', '54174', NULL, 51.53045, -0.12328, 'S', 0, '[\"46\",\"63\",\"N63\"]', '2026-12-04');"
+            )
+        )
+    }
+
+    @Test
+    func readsBackWhatItWrites() throws {
+        let missingLonglandDrive = longlandDrive.missing(since: try Date("2026-12-04", strategy: LondonBusStop.missingSinceFormat))
+        let sql = String(decoding: BusStopSQL.encode([missingLonglandDrive, kingsCross]), as: UTF8.self)
+
+        #expect(try BusStopSQL.decode(sql) == [kingsCross, missingLonglandDrive])
     }
 
     @Test

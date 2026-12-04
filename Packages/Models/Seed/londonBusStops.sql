@@ -10,7 +10,8 @@ CREATE TABLE stops (
     lon REAL NOT NULL,
     bearing TEXT,
     is_hail_and_ride INTEGER NOT NULL,
-    routes TEXT NOT NULL
+    routes TEXT NOT NULL,
+    missing_since TEXT
 );
 CREATE INDEX stops_location ON stops (lat, lon);
 CREATE INDEX stops_stop_code ON stops (stop_code);

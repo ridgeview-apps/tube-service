@@ -175,6 +175,11 @@ extension LondonBusStop: SeedEntry {
         if lat != old.lat || lon != old.lon {
             fields.append("location")
         }
+        if missingSince != old.missingSince {
+            fields.append(
+                missingSince.map { "missing from TfL's data since \($0.formatted(Self.missingSinceFormat))" } ?? "listed by TfL again"
+            )
+        }
         return fields
     }
 }

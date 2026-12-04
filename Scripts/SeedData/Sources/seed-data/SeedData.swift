@@ -219,15 +219,16 @@ struct SeedData {
 
         let result = LondonBusStopBuilder.build(stopPoints: stopPoints, naptanStops: naptanStops, feedPositions: feedPositions)
         let currentStops = try BusStopSQL.read(from: fileURL)
-        let issues = Validation.validate(result.stops, currentCount: currentStops?.count, allowShrink: options.allowShrink)
+        let merged = MissingBusStops.merge(listed: result.stops, current: currentStops ?? [], today: .now)
+        let issues = Validation.validate(merged.stops, currentCount: currentStops?.count, allowShrink: options.allowShrink)
 
         return try write(
-            result.stops,
+            merged.stops,
             to: fileURL,
             current: currentStops,
             leftOut: "Left out \(result.stopsWithoutRoutesCount) stops without bus routes and \(result.incompleteStopPointNames.count) missing an ID, name or location",
             issues: issues,
-            breakdown: result.breakdown,
+            breakdown: result.breakdown + merged.breakdown,
             options: options,
             encode: BusStopSQL.encode
         )
