@@ -4,7 +4,7 @@ import Shared
 import SwiftUI
 
 /// Arrivals' Buses mode: favourite stops, then a map of the nearby stops above the nearest of them, grouped into
-/// places. Recent stops replace them while search is active.
+/// places, then recent stops. Only the recent stops show while search is active.
 public struct BusStopsView: View {
 
     public enum Action: Sendable {
@@ -78,13 +78,7 @@ public struct BusStopsView: View {
                 emptyDescription: .searchEmptyBusesDescription,
                 onAction: handleRecentsAction
             ) { stop in
-                Button {
-                    onAction(.tappedStop(stop))
-                } label: {
-                    BusStopCell(stop: stop)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier(AccessibilityID.BusStops.recentStop(stop.id))
+                recentStopButton(for: stop)
             }
         } else {
             landingList
@@ -115,6 +109,11 @@ public struct BusStopsView: View {
                     mapID: ScrollTarget.map,
                     scrollProxy: proxy
                 ) { onAction(.tappedMap) }
+                if !recents.isEmpty {
+                    RecentStopsSection(stops: recents, onAction: handleRecentsAction) { stop in
+                        recentStopButton(for: stop)
+                    }
+                }
             }
         }
         .accessibilityIdentifier(AccessibilityID.BusStops.list)
@@ -160,7 +159,17 @@ public struct BusStopsView: View {
         .lineGroupListRowStyle()
     }
 
-    private func handleRecentsAction<Row>(_ action: RecentStopsList<BusStop, Row>.Action) {
+    private func recentStopButton(for stop: BusStop) -> some View {
+        Button {
+            onAction(.tappedStop(stop))
+        } label: {
+            BusStopCell(stop: stop)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(AccessibilityID.BusStops.recentStop(stop.id))
+    }
+
+    private func handleRecentsAction<Row>(_ action: RecentStopsSection<BusStop, Row>.Action) {
         switch action {
         case .remove(let stop):
             onAction(.removeRecent(stop.id))

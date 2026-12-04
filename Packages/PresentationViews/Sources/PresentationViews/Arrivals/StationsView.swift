@@ -85,8 +85,8 @@ public struct StationsView: View {
             ) { row in
                 stationButton(for: row)
             }
-        case .browse(let favourites, _, _):
-            browseList(favourites: favourites)
+        case .browse(let favourites, let recents, _):
+            browseList(favourites: favourites, recents: recents)
         case .searchResults(let searchTerm, let stations) where stations.isEmpty:
             ContentUnavailableView.search(text: searchTerm)
         case .searchResults(_, let stations):
@@ -102,7 +102,7 @@ public struct StationsView: View {
         }
     }
 
-    private func browseList(favourites: [StopRow]) -> some View {
+    private func browseList(favourites: [StopRow], recents: [StopRow]) -> some View {
         ScrollViewReader { proxy in
             List {
                 favouritesSection(favourites)
@@ -130,6 +130,11 @@ public struct StationsView: View {
                     mapID: ScrollTarget.map,
                     scrollProxy: proxy
                 ) { onAction(.tappedMap) }
+                if !recents.isEmpty {
+                    RecentStopsSection(stops: recents, onAction: handleRecentsAction) { row in
+                        stationButton(for: row)
+                    }
+                }
             }
         }
         .accessibilityIdentifier(AccessibilityID.Stations.list)
@@ -191,7 +196,7 @@ public struct StationsView: View {
         .accessibilityIdentifier(AccessibilityID.Stations.station(row.stationID))
     }
 
-    private func handleRecentsAction<Row>(_ action: RecentStopsList<StopRow, Row>.Action) {
+    private func handleRecentsAction<Row>(_ action: RecentStopsSection<StopRow, Row>.Action) {
         switch action {
         case .remove(let row):
             onAction(.removeRecent(row.stationID))
