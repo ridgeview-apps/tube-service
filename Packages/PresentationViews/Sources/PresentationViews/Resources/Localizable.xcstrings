@@ -2639,6 +2639,17 @@
         }
       }
     },
+    "nearby.bus.stops.find.more.button.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find more stops nearby"
+          }
+        }
+      }
+    },
     "nearby.bus.stops.more %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2683,13 +2694,13 @@
         }
       }
     },
-    "nearby.show.on.map.button.title" : {
+    "nearby.stations.find.more.button.title" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See more on the map"
+            "value" : "Find more stations nearby"
           }
         }
       }
