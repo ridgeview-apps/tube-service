@@ -1,5 +1,5 @@
 // Default build/archive settings
-APP_VERSION_NUMBER=2.2.0
+APP_VERSION_NUMBER=2.3.0
 MAIN_TARGET_APP_ICON_NAME = AppIcon
 
 // Default app config / Info.plist values
