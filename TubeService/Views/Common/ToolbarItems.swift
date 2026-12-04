@@ -25,7 +25,7 @@ struct CloseToolbarItem: ToolbarContent {
     var body: some ToolbarContent {
         if isModalRoot {
             ToolbarItem(placement: .cancellationAction) {
-                Button(role: .close) {
+                CloseButton {
                     dismiss()
                 }
                 .accessibilityIdentifier(AccessibilityID.NavigationButton.close)

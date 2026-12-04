@@ -183,7 +183,7 @@ struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
             .contentShape(.capsule)
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.interactive())
+        .glassEffectOrMaterial(isInteractive: true)
         .padding(.top, 8)
     }
 
@@ -213,7 +213,7 @@ struct StopMapView<Stop: MapStop, Pin: MapContent, Card: View>: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 24))
+        .glassEffectOrMaterial(isInteractive: true, in: .rect(cornerRadius: 24))
         .background(.background.opacity(0.6), in: .rect(cornerRadius: 24))
         .padding()
         .transition(.move(edge: .bottom).combined(with: .opacity))

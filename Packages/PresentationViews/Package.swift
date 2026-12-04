@@ -7,7 +7,7 @@ let package = Package(
     name: "PresentationViews",
     defaultLocalization: "en",
     platforms: [
-        .iOS(.v26)
+        .iOS(.v18)
     ],
     products: [
         .library(name: "PresentationViews", targets: ["PresentationViews"])

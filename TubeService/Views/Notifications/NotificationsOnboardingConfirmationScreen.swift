@@ -14,7 +14,7 @@ struct NotificationsOnboardingConfirmationScreen: View {
             .navigationBarBackButtonHidden()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) {
+                    ConfirmButton {
                         dismissModal?()
                     }
                 }

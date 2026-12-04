@@ -92,12 +92,12 @@ struct NotificationDayScheduleEditorView: View {
         .navigationBarBackButtonHidden()
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button(role: .cancel) {
+                CancelButton {
                     dismiss()
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm) {
+                ConfirmButton {
                     onDone(schedule, otherDays)
                     dismiss()
                 }

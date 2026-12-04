@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "DataStores",
     platforms: [
-        .iOS(.v26)
+        .iOS(.v18)
     ],
     products: [
         .library(name: "DataStores", targets: ["DataStores"])

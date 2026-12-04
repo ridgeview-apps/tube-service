@@ -79,7 +79,7 @@ public struct StationArrivalsView: View {
         .refreshable(action: onRefresh)
         .accessibilityIdentifier(AccessibilityID.StationArrivals.content)
         // Pinned, so they still show other lines have arrivals once the boards scroll
-        .safeAreaBar(edge: .top) {
+        .safeAreaBarOrInset(edge: .top) {
             if hasChips {
                 StationLineChipsView(
                     lineGroups: station.lineGroups.sortedByName(),

@@ -13,10 +13,16 @@ public struct MapKitReverseGeocoder: ReverseGeocoderType {
     public init() {}
 
     public func locationName(for location: CLLocation) async throws -> LocationName? {
+        guard #available(iOS 26, *) else {
+            let placemark = try await CLGeocoder().reverseGeocodeLocation(location).first
+            return placemark.map { LocationName(name: $0.name, cityName: $0.locality) }
+        }
         guard let request = MKReverseGeocodingRequest(location: location) else {
             return nil
         }
-        return try await request.mapItems.first?.toLocationName()
+        return try await request.mapItems.first.map {
+            LocationName(name: $0.name, cityName: $0.addressRepresentations?.cityName)
+        }
     }
 }
 
@@ -212,14 +218,14 @@ extension Sequence where Element == Station {
     }
 }
 
-private extension MKMapItem {
-    func toLocationName() -> LocationName {
-        let titleItems = [name, addressRepresentations?.cityName].compactMap { $0 }.filter { !$0.isEmpty }
+private extension LocationName {
+    init(name: String?, cityName: String?) {
+        let titleItems = [name, cityName].compactMap { $0 }.filter { !$0.isEmpty }
 
         let titleItem: String = titleItems.indices.contains(0) ? titleItems[0] : ""
         let subtitleItem: String = titleItems.indices.contains(1) ? titleItems[1] : ""
 
-        return .init(
+        self.init(
             title: titleItem,
             subtitle: subtitleItem
         )
