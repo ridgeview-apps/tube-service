@@ -30,10 +30,11 @@ public struct MapKitReverseGeocoder: ReverseGeocoderType {
 @MainActor
 public final class LocationDataStore: NSObject {
 
-    public enum DetectionState {
-        case detecting
+    public enum CurrentLocationState {
+        case idle
+        case awaitingPermission
+        case locating
         case failed(Error)
-        case detected
     }
 
     // MARK: - State
@@ -45,7 +46,7 @@ public final class LocationDataStore: NSObject {
     private let now: () -> Date
 
     public private(set) var authorizationStatus: CLAuthorizationStatus
-    public private(set) var detectionState: DetectionState = .detected
+    public private(set) var currentLocationState: CurrentLocationState = .idle
     public private(set) var nearestStations: [NearbyStation] = []
 
     private var currentLocation: Timestamped<LocationCoordinate>?
@@ -92,10 +93,10 @@ public final class LocationDataStore: NSObject {
 
     public var isCurrentLocationPending: Bool {
         guard currentLocation == nil else { return false }
-        switch detectionState {
-        // Detecting while undetermined means the permission prompt is showing
-        case .detecting: return isAuthorizedOrUndetermined
-        case .detected: return isAuthorized
+        switch currentLocationState {
+        case .awaitingPermission, .locating: return true
+        // Allowed access requests the location straight away, so this is only the moment before it does
+        case .idle: return isAuthorized
         case .failed: return false
         }
     }
@@ -106,14 +107,14 @@ public final class LocationDataStore: NSObject {
 
     // MARK: - Actions
 
-    public func promptForPermissions() {
-        detectionState = .detecting
+    public func requestLocationAccess() {
+        currentLocationState = .awaitingPermission
         locationManager.requestWhenInUseAuthorization()
     }
 
-    public func promptForPermissionsIfNotAsked() {
+    public func requestLocationAccessIfNotAsked() {
         guard authorizationStatus == .notDetermined else { return }
-        promptForPermissions()
+        requestLocationAccess()
     }
 
     public func refreshCurrentLocationIfStale() {
@@ -127,7 +128,7 @@ public final class LocationDataStore: NSObject {
         guard isAuthorized else {
             return
         }
-        detectionState = .detecting
+        currentLocationState = .locating
         locationManager.requestLocation()
     }
 
@@ -151,12 +152,12 @@ public final class LocationDataStore: NSObject {
                 resetLocationState()
             }
         case .didFailWithError(_, let error):
-            detectionState = .failed(error)
+            currentLocationState = .failed(error)
         case .didUpdateLocations(_, let locations):
             guard let location = locations.last?.toLocation() else {
                 return
             }
-            detectionState = .detected
+            currentLocationState = .idle
             processLocationUpdate(location)
         }
     }
@@ -209,7 +210,7 @@ public final class LocationDataStore: NSObject {
         currentLocation = nil
         locationName = nil
         needsFreshLocationName = false
-        detectionState = .detected
+        currentLocationState = .idle
         nearestStations = []
     }
 }

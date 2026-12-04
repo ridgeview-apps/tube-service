@@ -39,24 +39,21 @@ struct LocationDataStoreTests {
     }
 
     @Test
-    func promptForPermissionsRequestsAuthorizationAndSetsDetectingState() {
+    func requestLocationAccessRequestsAuthorizationAndAwaitsPermission() {
         // Given
         let (locationManager, model) = makeModel()
 
         // When
-        model.promptForPermissions()
+        model.requestLocationAccess()
 
         // Then
+        let isAwaitingPermission = if case .awaitingPermission = model.currentLocationState { true } else { false }
         #expect(locationManager.requestWhenInUseAuthorizationCallCount == 1)
-        if case .detecting = model.detectionState {
-            #expect(Bool(true))
-        } else {
-            Issue.record("Expected detecting state")
-        }
+        #expect(isAwaitingPermission)
     }
 
     @Test
-    func promptForPermissionsIfNotAskedOnlyPromptsWhenUndetermined() {
+    func requestLocationAccessIfNotAskedOnlyRequestsWhenUndetermined() {
         // Given
         let undeterminedManager = StubLocationManager()
         undeterminedManager.authorizationStatus = .notDetermined
@@ -66,8 +63,8 @@ struct LocationDataStoreTests {
         let (_, deniedModel) = makeModel(locationManager: deniedManager)
 
         // When
-        undeterminedModel.promptForPermissionsIfNotAsked()
-        deniedModel.promptForPermissionsIfNotAsked()
+        undeterminedModel.requestLocationAccessIfNotAsked()
+        deniedModel.requestLocationAccessIfNotAsked()
 
         // Then
         #expect(undeterminedManager.requestWhenInUseAuthorizationCallCount == 1)
@@ -176,7 +173,7 @@ struct LocationDataStoreTests {
         let isPendingBeforePrompt = model.isCurrentLocationPending
 
         // When
-        model.promptForPermissions()
+        model.requestLocationAccess()
 
         // Then
         #expect(!isPendingBeforePrompt)
@@ -189,7 +186,7 @@ struct LocationDataStoreTests {
         let locationManager = StubLocationManager()
         locationManager.authorizationStatus = .notDetermined
         let (_, model) = makeModel(locationManager: locationManager)
-        model.promptForPermissions()
+        model.requestLocationAccess()
 
         // When
         locationManager.simulateAuthorizationChange(.denied)

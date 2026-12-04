@@ -144,9 +144,9 @@ struct JourneyLocationPickerScreen: View {
 
     private var locationAccess: LocationAccess {
         .init(
-            state: location.locationAccessState(loadingState: location.detectionState.toLoadingState()),
+            state: location.locationAccessState(loadingState: location.currentLocationState.toLoadingState()),
             onRequestPermissions: {
-                location.promptForPermissions()
+                location.requestLocationAccess()
                 handleLocationPickerAction(.valueSelected(.unknownCurrentLocation))
             }
         )

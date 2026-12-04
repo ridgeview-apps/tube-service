@@ -18,24 +18,24 @@ extension LocationDataStore {
 
     var locationAccess: LocationAccess {
         .init(
-            state: locationAccessState(loadingState: detectionState.toLoadingState()),
+            state: locationAccessState(loadingState: currentLocationState.toLoadingState()),
             onRequestPermissions: {
-                self.promptForPermissions()
+                self.requestLocationAccess()
             }
         )
     }
 }
 
-extension LocationDataStore.DetectionState {
+extension LocationDataStore.CurrentLocationState {
 
     func toLoadingState() -> LoadingState {
         switch self {
-        case .detecting:
+        case .idle:
+            return .loaded
+        case .awaitingPermission, .locating:
             return .loading
         case .failed(let error):
             return .failure(errorMessage: error.toUIErrorMessage())
-        case .detected:
-            return .loaded
         }
     }
 }

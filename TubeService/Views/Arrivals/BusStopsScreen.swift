@@ -132,7 +132,7 @@ struct BusStopsScreen: View {
         case .tappedStop(let stop):
             navigator.push(.busStop(.arrivals(stop)))
         case .tappedMap:
-            location.promptForPermissionsIfNotAsked()
+            location.requestLocationAccessIfNotAsked()
             navigator.push(.busStop(.map(around: nil)))
         case .tappedFindStop:
             isSearchPresented = true
