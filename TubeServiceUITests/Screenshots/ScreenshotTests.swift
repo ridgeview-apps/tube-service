@@ -36,7 +36,7 @@ final class ScreenshotTests: ScreenshotTestCase {
         capture(journeyResults, as: "JourneyPlannerResults")
 
         let arrivals = journeyResults.tabBar.tapTrainsTab()
-        capture(arrivals, as: "Arrivals")
+        capture(arrivals, as: "Arrivals", showsMap: true)
 
         let abbeyWood = arrivals.tapFavouriteStation("HUBABW")
         capture(abbeyWood, as: "Station-AbbeyWood")
@@ -52,7 +52,7 @@ final class ScreenshotTests: ScreenshotTestCase {
         capture(busStop, as: "BusStop-KingsCross")
 
         let buses = busStop.tapBackButton()
-        capture(buses, as: "Buses")
+        capture(buses, as: "Buses", showsMap: true)
 
         let maps = buses.tabBar.tapMapsTab()
         capture(maps, as: "Maps")
