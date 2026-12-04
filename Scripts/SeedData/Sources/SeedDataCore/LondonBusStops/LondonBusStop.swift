@@ -1,3 +1,5 @@
+import Foundation
+
 /// One row of `londonBusStops.sql`.
 public struct LondonBusStop: Equatable, Sendable {
     /// The NaPTAN ID, which saved favourites and recents refer to.
@@ -16,6 +18,8 @@ public struct LondonBusStop: Equatable, Sendable {
     public let bearing: String?
     public let isHailAndRide: Bool
     public let routes: [String]
+    /// The day the stop dropped out of TfL's data, or `nil` while TfL lists it.
+    public let missingSince: Date?
 
     public init(
         id: String,
@@ -29,7 +33,8 @@ public struct LondonBusStop: Equatable, Sendable {
         lon: Double,
         bearing: String?,
         isHailAndRide: Bool,
-        routes: [String]
+        routes: [String],
+        missingSince: Date? = nil
     ) {
         self.id = id
         self.name = name
@@ -43,5 +48,9 @@ public struct LondonBusStop: Equatable, Sendable {
         self.bearing = bearing
         self.isHailAndRide = isHailAndRide
         self.routes = routes
+        self.missingSince = missingSince
     }
+
+    /// How `missingSince` is written, e.g. "2026-12-04".
+    public static let missingSinceFormat = Date.ISO8601FormatStyle().year().month().day()
 }

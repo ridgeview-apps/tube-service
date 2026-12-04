@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 
 @testable import SeedDataCore
@@ -178,6 +179,14 @@ struct BusStopDiffTests {
                 "routes: −46, +N63"
             ]
         )
+    }
+
+    @Test
+    func describesAStopGoingMissingAndComingBack() throws {
+        let missingStop = stop().missing(since: try Date("2026-12-04", strategy: LondonBusStop.missingSinceFormat))
+
+        #expect(missingStop.changedFields(from: stop()) == ["missing from TfL's data since 2026-12-04"])
+        #expect(stop().changedFields(from: missingStop) == ["listed by TfL again"])
     }
 
     @Test

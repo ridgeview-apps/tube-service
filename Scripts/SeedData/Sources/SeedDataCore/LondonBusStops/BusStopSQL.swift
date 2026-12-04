@@ -17,13 +17,16 @@ public enum BusStopSQL {
             lon REAL NOT NULL,
             bearing TEXT,
             is_hail_and_ride INTEGER NOT NULL,
-            routes TEXT NOT NULL
+            routes TEXT NOT NULL,
+            missing_since TEXT
         );
         CREATE INDEX stops_location ON stops (lat, lon);
         CREATE INDEX stops_stop_code ON stops (stop_code);
         """
 
     static let columns = "id, name, locality, letter, towards, stop_code, stop_area_id, lat, lon, bearing, is_hail_and_ride, routes"
+    // Only missing stops' inserts list it, so a stop's row changes only when it goes missing or comes back.
+    static let missingSinceColumn = "missing_since"
 
     public struct ReadFailed: Error, CustomStringConvertible {
         public let description: String
@@ -53,7 +56,7 @@ public enum BusStopSQL {
         }
 
         var statement: OpaquePointer?
-        guard sqlite3_prepare_v2(database, "SELECT \(columns) FROM stops ORDER BY id", -1, &statement, nil) == SQLITE_OK else {
+        guard sqlite3_prepare_v2(database, "SELECT \(columns), \(missingSinceColumn) FROM stops ORDER BY id", -1, &statement, nil) == SQLITE_OK else {
             throw ReadFailed(description: "londonBusStops.sql has an unexpected schema: \(String(cString: sqlite3_errmsg(database)))")
         }
         defer { sqlite3_finalize(statement) }
@@ -64,6 +67,7 @@ public enum BusStopSQL {
                 sqlite3_column_text(statement, column).map { String(cString: $0) }
             }
             let routesJSON = Data((text(11) ?? "[]").utf8)
+            let missingSince = try text(12).map { try Date($0, strategy: LondonBusStop.missingSinceFormat) }
             stops.append(
                 LondonBusStop(
                     id: text(0) ?? "",
@@ -77,7 +81,8 @@ public enum BusStopSQL {
                     lon: sqlite3_column_double(statement, 8),
                     bearing: text(9),
                     isHailAndRide: sqlite3_column_int(statement, 10) != 0,
-                    routes: try JSONDecoder().decode([String].self, from: routesJSON)
+                    routes: try JSONDecoder().decode([String].self, from: routesJSON),
+                    missingSince: missingSince
                 )
             )
         }
@@ -85,7 +90,8 @@ public enum BusStopSQL {
     }
 
     private static func insert(_ stop: LondonBusStop) -> String {
-        let values = [
+        var columns = Self.columns
+        var values = [
             literal(stop.id),
             literal(stop.name),
             literal(stop.locality),
@@ -99,6 +105,10 @@ public enum BusStopSQL {
             stop.isHailAndRide ? "1" : "0",
             literal(routesJSON(stop.routes))
         ]
+        if let missingSince = stop.missingSince {
+            columns += ", \(missingSinceColumn)"
+            values.append(literal(missingSince.formatted(LondonBusStop.missingSinceFormat)))
+        }
         return "INSERT INTO stops (\(columns)) VALUES (\(values.joined(separator: ", ")));"
     }
 
