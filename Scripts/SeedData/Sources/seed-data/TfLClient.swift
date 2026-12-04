@@ -10,8 +10,9 @@ struct TfLClient {
 
     /// Every rail station, whatever its mode. `/StopPoint/Mode/national-rail` leaves out stations TfL has since
     /// retagged (Acton Central is only "overground", Alsager has no modes at all), and times out without `page`.
-    func fetchRailStations() async throws -> [TfLStopPoint] {
-        try await get("/StopPoint/Type/NaptanRailStation")
+    /// The unpaged `/StopPoint/Type/NaptanRailStation` often outlasts TfL's gateway too, so it's fetched a page at a time.
+    func fetchRailStations(page: Int) async throws -> [TfLStopPoint] {
+        try await get("/StopPoint/Type/NaptanRailStation/page/\(page)")
     }
 
     func fetchLines(modes: [String]) async throws -> [TfLLine] {
