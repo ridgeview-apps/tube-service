@@ -174,9 +174,22 @@ struct SeedData {
     }
 
     static func generateNationalRail(client: TfLClient, fileURL: URL, options: Options) async throws -> DatasetResult {
-        print("Fetching national rail stations…")
+        var stations: [TfLStopPoint] = []
+        var page = 1
+        while true {
+            print("Fetching national rail stations, page \(page)…")
+            let pageStations = try await client.fetchRailStations(page: page)
+            stations += pageStations
+            if pageStations.count < railStationsPageSize {
+                break
+            }
+            guard page < maximumRailStationPages else {
+                throw UsageError("TfL still had rail stations after \(maximumRailStationPages) pages; check its paging")
+            }
+            page += 1
+        }
 
-        let result = NationalRailBuilder.build(from: try await client.fetchRailStations())
+        let result = NationalRailBuilder.build(from: stations)
         let currentStopPoints = try SeedOutput.read([NationalRailStopPoint].self, from: fileURL)
         let issues = Validation.validate(result.stopPoints, currentCount: currentStopPoints?.count, allowShrink: options.allowShrink)
 
@@ -190,6 +203,12 @@ struct SeedData {
             encode: SeedOutput.encode
         )
     }
+
+    // Unlike the bus stop pages, these are a bare list with no page size, so a short page marks the end. If TfL
+    // shrinks its pages, the run stops after the first and fails validation for losing too many stations.
+    static let railStationsPageSize = 1000
+    /// TfL had 3 pages in 2026; the cap stops a runaway loop if its paging changes.
+    static let maximumRailStationPages = 20
 
     /// tfl.gov.uk's Cloudflare returns 403 to GitHub's runners whatever the request, so the feed is a copy in the repo.
     static let busStopFeedPath = "Scripts/SeedData/Data/tfl-bus-stops.csv"
