@@ -110,7 +110,11 @@ public struct BusStopsView: View {
                         }
                     }
                 }
-                NearbyMapButton(mapID: ScrollTarget.map, scrollProxy: proxy) { onAction(.tappedMap) }
+                NearbyMapButton(
+                    title: .nearbyBusStopsFindMoreButtonTitle,
+                    mapID: ScrollTarget.map,
+                    scrollProxy: proxy
+                ) { onAction(.tappedMap) }
             }
         }
         .accessibilityIdentifier(AccessibilityID.BusStops.list)

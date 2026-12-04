@@ -4,6 +4,7 @@ import SwiftUI
 /// map zooms in from it.
 struct NearbyMapButton<MapID: Hashable>: View {
 
+    let title: LocalizedStringResource
     let mapID: MapID
     let scrollProxy: ScrollViewProxy
     let onOpenMap: () -> Void
@@ -13,7 +14,7 @@ struct NearbyMapButton<MapID: Hashable>: View {
     var body: some View {
         NearbyFooterSection {
             Button(action: openMap) {
-                Label(.nearbyShowOnMapButtonTitle, systemImage: "mappin.and.ellipse")
+                Label(title, systemImage: "mappin.and.ellipse")
             }
         }
     }

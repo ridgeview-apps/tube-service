@@ -125,7 +125,11 @@ public struct StationsView: View {
                         .accessibilityIdentifier(AccessibilityID.Nearby.station(row.stationID))
                     }
                 }
-                NearbyMapButton(mapID: ScrollTarget.map, scrollProxy: proxy) { onAction(.tappedMap) }
+                NearbyMapButton(
+                    title: .nearbyStationsFindMoreButtonTitle,
+                    mapID: ScrollTarget.map,
+                    scrollProxy: proxy
+                ) { onAction(.tappedMap) }
             }
         }
         .accessibilityIdentifier(AccessibilityID.Stations.list)
