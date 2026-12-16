@@ -22,5 +22,7 @@
     "socialMediaAgeRestricted" : false,
     "advertising" : false,
     "parentalControls" : false,
-    "ageAssurance" : false
+    "ageAssurance" : false,
+    "sharedLocation" : false,
+    "datingAndRelationships" : false
 }
