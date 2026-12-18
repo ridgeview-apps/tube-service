@@ -22,6 +22,7 @@ public struct FavouritesButton: View {
 
     @State private var showsConfirmDeleteAlert = false
     @State private var showingConfirmation = false
+    @State private var userToggleCount = 0
 
     public init(
         _ kind: Kind,
@@ -59,13 +60,9 @@ public struct FavouritesButton: View {
                 toggleFavourite()
             }
         }
-        .sensoryFeedback(.success, trigger: isSelected) { oldValue, newValue in
-            let wasAdded = !oldValue && newValue
-            return wasAdded
-        }
-        .sensoryFeedback(.warning, trigger: isSelected) { oldValue, newValue in
-            let wasRemoved = oldValue && !newValue
-            return wasRemoved
+        // Trigger on taps (not isSelected): the parent can change isSelected without a tap
+        .sensoryFeedback(trigger: userToggleCount) {
+            isSelected ? .success : .warning
         }
         .accessibilityIdentifier(AccessibilityID.FavouritesButton.button(style.rawValue))
         .applyingStyle(style, tint: largeStyleTint)
@@ -113,6 +110,7 @@ public struct FavouritesButton: View {
         withAnimation(.snappy(duration: 0.35)) {
             isSelected.toggle()
         }
+        userToggleCount += 1
 
         if !wasSelected {
             withAnimation(.snappy(duration: 0.35)) {
