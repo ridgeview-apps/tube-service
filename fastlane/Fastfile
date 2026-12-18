@@ -188,20 +188,22 @@ lane :upload_screenshots do |options|
 
   app_store_connect_api_key(duration: 1200)
 
-  # Unlike upload_metadata, fail rather than skip: screenshots are uploaded on
-  # purpose, so a silent skip would look like they'd gone up
-  version = app_version_number
+  # The version App Store Connect is editing, not the branch's, so screenshots
+  # can be made on main after it's been bumped past that version. Unlike
+  # upload_metadata, fail rather than skip: screenshots are uploaded on purpose,
+  # so a silent skip would look like they'd gone up
   app = Spaceship::ConnectAPI::App.find(app_store_app_identifier)
-  existing_version = app.get_app_store_versions(filter: { versionString: version }).first
   editable_version = app.get_edit_app_store_version
-  if existing_version && existing_version.id != editable_version&.id
-    UI.user_error!("#{version} is #{existing_version.app_version_state} on App Store Connect, so its screenshots can't be changed")
+  UI.user_error!("No version is being prepared on App Store Connect, so there are no screenshots to change") unless editable_version
+  version = editable_version.version_string
+  if app.get_in_progress_review_submission(platform: Spaceship::ConnectAPI::Platform::IOS)
+    UI.user_error!("#{version} is in review, so its screenshots can't be changed")
   end
-  UI.user_error!("#{version} is in review, so its screenshots can't be changed") if build_number_in_review
 
-  # Without overwrite, deliver keeps the shots the version inherited and only logs
-  # an error for each new one past the limit of 10
-  upload_to_app_store_connect(screenshots_path: screenshots_path, overwrite_screenshots: true)
+  # app_version stops deliver renaming the version. Without overwrite, deliver
+  # keeps the shots the version inherited and only logs an error for each new
+  # one past the limit of 10
+  upload_to_app_store_connect(app_version: version, screenshots_path: screenshots_path, overwrite_screenshots: true)
 end
 
 # If another build of the version is in review, this is a resubmission, so

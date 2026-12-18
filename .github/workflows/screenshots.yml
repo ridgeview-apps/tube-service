@@ -4,8 +4,8 @@ name: Screenshots
 # App Store version's screenshots with them once approved. Download the
 # screenshots artifact from the run to check them before approving.
 #
-# Run it on the branch of the version whose screenshots should change (the
-# version in Base.xcconfig), e.g. release/<version>.
+# Uploads to the version App Store Connect is preparing, whichever branch it
+# runs on, so it can run on main. It fails if that version is in review.
 #
 # Generating needs no secrets: the UI tests build Debug against stubbed data.
 # Only the upload job gets the App Store Connect key.
