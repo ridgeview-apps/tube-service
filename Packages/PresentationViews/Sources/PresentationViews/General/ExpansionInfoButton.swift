@@ -75,7 +75,6 @@ public extension ExpansionInfoButton {
     }
 }
 
-// MARK: - Previews
 #Preview {
     @Previewable @State var isExpanded = false
     VStack {

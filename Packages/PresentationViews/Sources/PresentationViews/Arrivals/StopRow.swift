@@ -1,7 +1,6 @@
 import Models
 import SwiftUI
 
-/// A row in a list of places to see arrivals for, so that other kinds of stop can be listed alongside stations.
 public struct StopRow: Identifiable, Hashable, Sendable {
 
     public enum Kind: Hashable, Sendable {

@@ -1,12 +1,8 @@
 import SwiftUI
 
-// MARK: - Train lines
 public extension Color {
 
-    //
-    // See: https://content.tfl.gov.uk/tfl-colour-standard.pdf
-    // Issue 10 - May 2025
-    //
+    // TfL colour standard, issue 10 (May 2025): https://content.tfl.gov.uk/tfl-colour-standard.pdf
     static let bakerlooLine = Color.rgb(178, 99, 0)
     static let centralLine = Color.rgb(220, 36, 31)
     static let circleLine = Color.rgb(255, 200, 10)
@@ -45,7 +41,6 @@ public extension Color {
     static let riverBus = Color.rgb(3, 159, 229)
 }
 
-// MARK: - Color
 public extension Color {
     static let darkRed1 = Color.rgb(255, 69, 58)
     static let midRed1 = Color.rgb(255, 105, 97)

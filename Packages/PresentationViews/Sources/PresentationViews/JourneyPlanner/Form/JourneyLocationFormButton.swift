@@ -79,8 +79,6 @@ public struct JourneyLocationFormButton: View {
 }
 
 
-// MARK: - Previews
-
 private struct Previewer: View {
 
     var style: JourneyLocationFormButton.Style = .normal

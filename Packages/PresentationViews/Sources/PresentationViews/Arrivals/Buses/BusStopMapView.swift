@@ -70,8 +70,6 @@ public struct BusStopMapView: View {
 
 extension BusStop: MapStop {}
 
-// MARK: - Previews
-
 private struct Previewer: View {
     var center = LocationCoordinate(lat: 51.530823, lon: -0.123821)
     var isZoomedOut = false

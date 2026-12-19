@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The "Turn on notifications" call to action, shared by onboarding and adding a single line.
 /// Use `turnOnNotificationsBar(isShown:isDisabled:action:)` so it's always pinned to the bottom of the screen.
 struct TurnOnNotificationsButton: View {
 
@@ -38,7 +37,6 @@ private struct TurnOnNotificationsBarModifier: ViewModifier {
     let action: () -> Void
 
     func body(content: Content) -> some View {
-        // Extends the scroll edge effect behind the button, matching the navigation bar.
         content.safeAreaBarOrInset(edge: .bottom) { bar }
     }
 
@@ -66,8 +64,6 @@ extension View {
     }
 }
 
-
-// MARK: - Previews
 
 #Preview {
     List(0..<30) { index in

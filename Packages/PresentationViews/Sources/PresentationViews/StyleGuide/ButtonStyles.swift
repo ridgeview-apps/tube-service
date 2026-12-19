@@ -29,14 +29,10 @@ public struct PrimaryActionButtonStyle: ButtonStyle {
     }
 }
 
-// MARK: PrimaryActionButtonStyle (syntactic sugar)
-
 public extension ButtonStyle where Self == PrimaryActionButtonStyle {
     static var primary: PrimaryActionButtonStyle { PrimaryActionButtonStyle() }
     static func primary(tint: Color) -> PrimaryActionButtonStyle { PrimaryActionButtonStyle(tint: tint) }
 }
-
-// MARK: - LineActionButtonStyle
 
 public struct LineActionButtonStyle: ButtonStyle {
 
@@ -68,10 +64,7 @@ public extension ButtonStyle where Self == LineActionButtonStyle {
     }
 }
 
-// MARK: - Call-to-action label
-
 extension View {
-    /// Sizes a full-width button label, such as the red Remove and Delete all buttons, to match the other screens' CTAs.
     func ctaLabelStyle() -> some View {
         self
             .font(.subheadline)

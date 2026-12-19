@@ -1,7 +1,6 @@
 import Shared
 import SwiftUI
 
-/// Live boards, with a placeholder while they first load and a message when there are none.
 struct StopBoardsView: View {
 
     let arrivals: LiveArrivals
@@ -58,9 +57,7 @@ struct StopBoardsView: View {
         }
     }
 
-    // Stands in for the boards while they first load, so the layout doesn't jump when they arrive
     private var placeholderBoard: some View {
-        // Only the contents pulse, so a slow load still looks alive while the board keeps its frame
         PhaseAnimator(pausesRepeatingAnimations ? [false] : [false, true]) { isDimmed in
             ArrivalsBoardView(
                 platformName: placeholderBoardState.platformName,
@@ -127,7 +124,6 @@ struct StopBoardsView: View {
         style: .bus
     )
 
-    // Laid over an invisible placeholder board, so the screen doesn't jump when loading ends
     private func messageBoard(_ message: Text, hint: Text) -> some View {
         ArrivalsBoardView(
             platformName: placeholderBoardState.platformName,

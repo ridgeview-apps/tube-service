@@ -2,7 +2,6 @@ import Models
 import Shared
 import SwiftUI
 
-/// A bus stop's live board, below its direction, the stop opposite and any current notice, and above the favourite button.
 public struct BusStopArrivalsView: View {
 
     public enum Action {

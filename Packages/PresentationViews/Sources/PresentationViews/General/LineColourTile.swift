@@ -1,11 +1,8 @@
 import Models
 import SwiftUI
 
-/// One small rounded square with each line's colour stacked top to bottom, so every line group gets a marker of the
-/// same size. Square rather than round, so it doesn't look like the status icons and disruption badges beside it.
 struct LineColourTile: View {
     let lineIDs: [TrainLineID]
-    /// A white outline keeps dark blue lines (e.g. Piccadilly) distinct from an accent-coloured background.
     var isOnAccent = false
 
     @ScaledMetric private var size: CGFloat

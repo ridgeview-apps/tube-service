@@ -53,8 +53,6 @@ public struct SystemStatusDetailView: View {
 }
 
 
-// MARK: - Previews
-
 import ModelStubs
 
 #Preview("OK") {

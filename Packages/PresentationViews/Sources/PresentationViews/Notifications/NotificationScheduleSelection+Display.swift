@@ -103,8 +103,6 @@ extension NotificationScheduleSelection {
     }
 }
 
-// MARK: - Formatting helpers
-
 extension NotificationScheduleWindow {
 
     fileprivate var formatted: String {

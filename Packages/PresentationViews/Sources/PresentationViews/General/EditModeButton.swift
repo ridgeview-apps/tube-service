@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// An Edit / Done button for section headers.
 struct EditModeButton: View {
 
     @Binding var editMode: EditMode
@@ -12,8 +11,6 @@ struct EditModeButton: View {
     }
 }
 
-/// A text button for section headers, which are often barely taller than their text. The font comes from the
-/// surrounding header.
 struct SectionHeaderButton: View {
 
     let title: LocalizedStringResource
@@ -23,7 +20,6 @@ struct SectionHeaderButton: View {
 
     var body: some View {
         Button(action: action) {
-            // Pad out the tap target, and cancel the padding outside the button to leave the layout unchanged
             Text(title)
                 .padding(.vertical, 12)
                 .padding(.horizontal, 16)

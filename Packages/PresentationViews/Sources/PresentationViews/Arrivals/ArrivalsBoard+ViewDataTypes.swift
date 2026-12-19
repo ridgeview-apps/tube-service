@@ -2,8 +2,6 @@ import Models
 import Shared
 import SwiftUI
 
-// MARK: - Data types
-
 public struct ArrivalsBoardState: Identifiable, Sendable {
 
     enum Style: Sendable {
@@ -78,8 +76,6 @@ struct ArrivalsBoardCellItem: Identifiable, Sendable {
 }
 
 
-// MARK: - Countdown text formatter
-
 enum CountdownTextFormatter {
 
     static func formattedText(forSeconds seconds: Int?) -> ArrivalsBoardCellItem.TextType {
@@ -111,8 +107,6 @@ enum CountdownTextFormatter {
         }
     }
 }
-
-// MARK: - Departure time formatter
 
 private let ukDateFormatter: DateFormatter = {
     let dateFormatter = DateFormatter()

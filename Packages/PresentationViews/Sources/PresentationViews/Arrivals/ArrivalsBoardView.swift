@@ -73,7 +73,6 @@ struct ArrivalsBoardView: View {
                     .animation(nil, value: rotatingCellIndex)
             }
             if let rotatingCellItem {
-                // Clipped, so the outgoing arrival slides out of its own slot rather than over the row above
                 ZStack {
                     makeCell(with: rotatingCellItem)
                         .transition(.slideUp)

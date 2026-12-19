@@ -3,8 +3,6 @@ import Models
 import Shared
 import SwiftUI
 
-/// Arrivals' Buses mode: favourite stops, then a map of the nearby stops above the nearest of them, grouped into
-/// places, then recent stops. Only the recent stops show while search is active.
 public struct BusStopsView: View {
 
     public enum Action: Sendable {

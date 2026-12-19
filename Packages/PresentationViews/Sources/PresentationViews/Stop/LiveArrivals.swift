@@ -2,7 +2,6 @@ import Foundation
 import Shared
 import SwiftUI
 
-/// Live boards for a Station or Stop screen.
 public struct LiveArrivals {
     public let boardStates: [ArrivalsBoardState]
     public let refreshDate: Date?

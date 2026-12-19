@@ -218,7 +218,6 @@ private extension JourneyLeg {
     ) -> [LineDiagramItem] {
         var legDetailItems = [LineDiagramItem]()
 
-        // Leg detail item
         let mainItem = LineDiagramItem(
             id: .init(
                 type: .legDetail(
@@ -235,7 +234,6 @@ private extension JourneyLeg {
         )
         legDetailItems.append(mainItem)
 
-        // Leg stop point ticks
         if isShowingAllStops {
             let stopPointTickItems = stopPointTickItems(forJourneyID: journeyID, legID: legID)
             legDetailItems.append(contentsOf: stopPointTickItems)

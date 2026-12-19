@@ -61,7 +61,6 @@ public struct LineStatusHistoryButton: View {
         }
     }
 
-    // Colour is reserved for attention: any disruption is highlighted in orange.
     private var iconForegroundColor: Color {
         switch historyState {
         case .noDisruption: .secondary
@@ -124,8 +123,6 @@ public struct LineStatusHistoryButton: View {
     }
 }
 
-
-// MARK: - Previews
 
 #Preview("Locked") {
     LineStatusHistoryButton(buttonState: .locked, onTap: {})

@@ -148,7 +148,6 @@ public struct LineStatusListView: View {
                 if isOtherLinesSectionExpanded {
                     tappableStatusCells(with: otherLines)
                 } else {
-                    // The summary card expands the lines too, as it's the larger tap target
                     Button(action: toggleOtherLinesSection) {
                         otherLinesSummaryCell
                     }
@@ -215,7 +214,6 @@ public struct LineStatusListView: View {
 
     private func tappableStatusCell(for line: Line, isEditable: Bool) -> some View {
         Button {
-            // Editable rows are drag targets while editing, so don't navigate away
             guard !(isEditable && editMode.isEditing) else { return }
             onAction(.selectLine(line))
         } label: {

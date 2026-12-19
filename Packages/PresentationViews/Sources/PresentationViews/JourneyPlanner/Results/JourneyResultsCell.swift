@@ -130,8 +130,6 @@ private extension Journey {
 }
 
 
-// MARK: - Previews
-
 import ModelStubs
 
 private struct Previewer: View {

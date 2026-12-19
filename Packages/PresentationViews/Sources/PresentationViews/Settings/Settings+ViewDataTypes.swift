@@ -1,10 +1,8 @@
 import Models
 
-public enum Settings {}  // Namespace
+public enum Settings {}
 
 public extension Settings {
-
-    // MARK: - Contact us
 
     struct ContactUs: Equatable, Sendable {
         public let emailAddress: String
@@ -36,8 +34,6 @@ public extension Settings {
         )
     }
 
-    // MARK: - Notification row state
-
     struct NotificationRowState: Equatable, Sendable {
         public let isVisible: Bool
         public let showsPermissionWarning: Bool
@@ -56,8 +52,6 @@ public extension Settings {
         public static let hidden = NotificationRowState()
     }
 
-
-    // MARK: - Debug state
 
     enum DebugAction: Sendable {
         case resetUserDefaults

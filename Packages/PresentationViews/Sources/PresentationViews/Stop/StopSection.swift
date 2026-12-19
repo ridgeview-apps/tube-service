@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// A titled block on a Station or Stop screen.
 struct StopSection<Content: View, Header: View>: View {
     var cardBackground = true
     @ViewBuilder let content: () -> Content

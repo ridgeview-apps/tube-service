@@ -1,7 +1,6 @@
 import SwiftUI
 import UIKit
 
-/// A small capsule shown after a feature's title while it's new.
 struct NewBadge: View {
 
     var body: some View {
@@ -34,8 +33,6 @@ private struct NewBadgeModifier: ViewModifier {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             content
             if isShown {
-                // Centres the capsule on the title's capital letters rather than sharing its baseline,
-                // which would leave the capsule sitting low. Holds on the first line when the title wraps.
                 NewBadge()
                     .alignmentGuide(.firstTextBaseline) { dimensions in
                         dimensions[VerticalAlignment.center] + capHeight / 2
@@ -54,8 +51,6 @@ extension View {
     }
 }
 
-
-// MARK: - Previews
 
 #Preview {
     VStack(alignment: .leading, spacing: 20) {

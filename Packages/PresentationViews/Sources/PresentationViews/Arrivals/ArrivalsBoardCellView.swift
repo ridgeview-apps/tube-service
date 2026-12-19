@@ -71,11 +71,9 @@ struct ArrivalsBoardCellView: View {
             .background(label.backgroundColor)
             .clipShape(numberLabelShape)
             .overlay(numberLabelShape.strokeBorder(.white, lineWidth: 0.75))
-            // Only orders the rows on screen, so it would be noise read out before each arrival
             .accessibilityHidden(true)
     }
 
-    /// Matches `LineColourTile`, the line colour square in the chips above the boards.
     private var numberLabelShape: RoundedRectangle {
         RoundedRectangle(cornerRadius: numberLabelWidth * 0.25, style: .continuous)
     }

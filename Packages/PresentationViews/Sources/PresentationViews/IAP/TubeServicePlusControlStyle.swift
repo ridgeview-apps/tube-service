@@ -1,9 +1,8 @@
 import StoreKit
 import SwiftUI
 
-/// Subscription controls for the Tube Service Plus store: the offer terms, a subscribe button that says what it
-/// does, and a low-key restore link. Replaces the built-in controls, whose labels are either the product name or
-/// a generic "Accept Offer", and whose restore button is as prominent as the subscribe button.
+/// Replaces the built-in controls, whose labels are either the product name or a generic "Accept Offer", and whose
+/// restore button is as prominent as the subscribe button.
 public struct TubeServicePlusControlStyle: SubscriptionStoreControlStyle {
 
     let isRestoring: Bool
@@ -90,8 +89,6 @@ public struct TubeServicePlusControlStyle: SubscriptionStoreControlStyle {
     }
 }
 
-
-// MARK: - Alerts
 
 /// Problems on the Tube Service Plus store that the store view doesn't report itself.
 public enum TubeServicePlusAlert: Equatable {

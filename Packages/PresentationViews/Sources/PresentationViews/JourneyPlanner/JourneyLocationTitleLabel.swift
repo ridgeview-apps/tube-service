@@ -54,8 +54,6 @@ public struct JourneyLocationTitleLabel: View {
 }
 
 
-// MARK: - Previews
-
 import ModelStubs
 
 #Preview {

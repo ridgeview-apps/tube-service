@@ -132,9 +132,8 @@ public struct JourneyResultsView: View {
             } else if !pages.isEmpty && pages.allSatisfy({ $0.isLoaded }) {
                 zeroResultsView
             }
-            Spacer().frame(height: 30 + headerHeightCompensation)  // Bottom scroll padding (extra compensates for collapsed header to keep total scroll length stable)
+            Spacer().frame(height: 30 + headerHeightCompensation)  // Makes up for the collapsed header, keeping the scroll length stable
         }
-        // Starts the results below the filter strip, which floats over them
         .padding(.top, 8 + filterStripHeight)
         .animation(.default, value: pages)
     }

@@ -64,8 +64,6 @@ struct JourneyPlannerSwapButton<Value>: View {
     }
 }
 
-// MARK: - Animation view modifiers
-
 public enum SwapValuesViewPosition {
     case firstPairItem, secondPairItem
 }
@@ -138,7 +136,6 @@ extension View {
     }
 }
 
-// MARK: - Previews
 private struct Previewer: View {
     private struct PreviewCell: View {
         @State var value1 = "This is value1"

@@ -118,8 +118,6 @@ extension VerticalAlignment {
     fileprivate static let fromToCenter = VerticalAlignment(FromToCenter.self)
 }
 
-// MARK: - Previews
-
 private struct Previewer: View {
 
     @State var recentJourneyItems: [RecentJourneyItem]

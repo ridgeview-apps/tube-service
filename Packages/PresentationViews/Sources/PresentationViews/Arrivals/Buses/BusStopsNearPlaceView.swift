@@ -85,8 +85,6 @@ public struct BusStopsNearPlaceView: View {
     }
 }
 
-// MARK: - Previews
-
 private struct Previewer: View {
     let placeName: String
     var center: LocationCoordinate? = LocationCoordinate(lat: 51.5309, lon: -0.1233)

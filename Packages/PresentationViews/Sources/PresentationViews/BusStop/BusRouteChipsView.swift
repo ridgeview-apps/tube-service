@@ -1,7 +1,6 @@
 import Shared
 import SwiftUI
 
-/// An "All" chip then one per route, at the top of the Stop screen at stops with more than one route.
 struct BusRouteChipsView: View {
 
     private enum Chip: Hashable {

@@ -16,7 +16,6 @@ public extension View {
             background {
                 shape
                     .fill(tint.map(AnyShapeStyle.init) ?? AnyShapeStyle(.regularMaterial))
-                    // Material alone vanishes against a plain light background, where glass still shows its shadow
                     .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
             }
         }
@@ -27,7 +26,6 @@ public extension View {
         if #available(iOS 26, *) {
             safeAreaBar(edge: edge, content: content)
         } else {
-            // Without the bar's scroll edge effect, content scrolling behind would show through
             safeAreaInset(edge: edge) {
                 content().background(.bar)
             }

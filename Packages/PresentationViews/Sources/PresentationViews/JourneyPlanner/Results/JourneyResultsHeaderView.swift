@@ -98,8 +98,6 @@ struct JourneyResultsHeaderView: View {
     }
 }
 
-// MARK: - Previews
-
 import ModelStubs
 
 private struct Previewer: View {

@@ -61,8 +61,6 @@ public struct NotificationsOnboardingPermissionDeniedView: View {
 }
 
 
-// MARK: - Previews
-
 #if DEBUG
     #Preview {
         NavigationStack {

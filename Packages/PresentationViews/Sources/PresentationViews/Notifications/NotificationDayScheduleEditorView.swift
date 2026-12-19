@@ -1,9 +1,6 @@
 import Models
 import SwiftUI
 
-/// Edits one day's schedule, and optionally copies it to other days.
-///
-/// Changes apply on Done rather than on Back, so the merged times show in the day's row once it's confirmed.
 struct NotificationDayScheduleEditorView: View {
 
     private enum Option: CaseIterable {
@@ -88,7 +85,6 @@ struct NotificationDayScheduleEditorView: View {
         }
         .navigationTitle(day.fullSymbol)
         .navigationBarTitleDisplayMode(.inline)
-        // Back would leave it unclear whether the edits were kept, so the day is left by Cancel or Done.
         .navigationBarBackButtonHidden()
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -256,7 +252,6 @@ struct NotificationDayScheduleEditorView: View {
             }
             .contentShape(Rectangle())
         }
-        // Reads as a choice rather than an action.
         .tint(.primary)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }

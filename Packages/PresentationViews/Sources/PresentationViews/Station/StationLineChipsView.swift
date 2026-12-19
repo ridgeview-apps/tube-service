@@ -2,7 +2,6 @@ import Models
 import Shared
 import SwiftUI
 
-/// A chip per line group, at the top of the Station screen at stations with more than one line group.
 struct StationLineChipsView: View {
 
     let lineGroups: [Station.LineGroup]
@@ -24,7 +23,6 @@ struct StationLineChipsView: View {
                 }
             }
         }
-        // Stops growing where the Journey Planner's mode chips do
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 }
@@ -55,7 +53,6 @@ private struct LineChip: View {
     }
 }
 
-/// The app's disruption icon, ringed in the background colour so it stands clear of the chip it overlaps.
 private struct DisruptionBadge: View {
     @ScaledMetric(relativeTo: .subheadline) private var size: CGFloat = 14
 
@@ -63,13 +60,10 @@ private struct DisruptionBadge: View {
         LineStatusAccessoryImageType.disruption.image
             .font(.system(size: size))
             .background(Circle().fill(Color.defaultBackground).padding(-1.5))
-            // Scaled with the badge, so a larger badge doesn't cover more of the chip's name
             .offset(x: size * 0.35, y: -size * 0.35)
             .accessibilityHidden(true)
     }
 }
-
-// MARK: - Previews
 
 private struct ChipsPreview: View {
     @State var selected: Station.LineGroup

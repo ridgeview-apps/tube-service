@@ -33,8 +33,6 @@ public extension LineStatusAccessoryImageType {
 }
 
 
-// MARK: X Posts
-
 extension URL {
 
     static func latestXPosts(filteredBy filteredLine: TrainLineID? = nil) -> URL {
@@ -50,7 +48,6 @@ extension URL {
 
             urlComponents.queryItems = [
                 URLQueryItem(name: "q", value: query),
-                //                URLQueryItem(name: "src", value: "typed_query"),
                 URLQueryItem(name: "f", value: "live")
             ]
         } else {

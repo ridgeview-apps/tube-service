@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// Opens the full map, as a section of its own under the Nearby card. Scrolls the small map into view first, so the full
-/// map zooms in from it.
+/// Scrolls the small map into view first, so the full map zooms in from it.
 struct NearbyMapButton<MapID: Hashable>: View {
 
     let title: LocalizedStringResource

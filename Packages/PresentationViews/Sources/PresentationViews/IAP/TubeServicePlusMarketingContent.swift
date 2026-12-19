@@ -91,7 +91,6 @@ public struct TubeServicePlusMarketingContent: View {
                     title: .tubeServicePlusFeatureRecoveryTitle,
                     description: .tubeServicePlusFeatureRecoveryDescription
                 ),
-                // Plus unlocks both features, so each paywall mentions the other.
                 Feature(
                     id: "status-also-notifications",
                     systemImage: "bell.badge",
@@ -154,8 +153,6 @@ public struct TubeServicePlusMarketingContent: View {
     }
 }
 
-
-// MARK: - Previews
 
 #Preview("Status History") {
     TubeServicePlusMarketingContent(context: .statusHistory)

@@ -1,7 +1,6 @@
 import Models
 import SwiftUI
 
-/// A bus stop on its own, away from its place, e.g. in Favourites or Recent.
 struct BusStopCell: View {
 
     let stop: BusStop
@@ -39,7 +38,6 @@ extension BusStop {
         [name, accessibilityDescription(locale: locale)].joined(separator: ", ")
     }
 
-    /// The stop's letter, whether it's hail & ride, its direction and routes, starting with `leadingRoute`, without its name.
     func accessibilityDescription(locale: Locale, leadingRoute: String? = nil) -> String {
         let parts = [
             letter.map { String(localized: .busStopLetter($0)) },

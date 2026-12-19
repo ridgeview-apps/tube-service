@@ -88,8 +88,6 @@ extension View {
     }
 }
 
-// MARK: - Previews
-
 #Preview {
     VStack(spacing: 16) {
         Text("Angel")

@@ -34,8 +34,6 @@ struct JourneyModeFilterStrip: View {
     }
 }
 
-// MARK: - Previews
-
 private struct Previewer: View {
     @State var selectedPreset: JourneyModePreset = .trainAndBus
 

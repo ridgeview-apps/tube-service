@@ -6,7 +6,7 @@ public struct LineScheduleCard: View {
     /// What the header shows alongside the line name.
     public enum Accessory {
         case none
-        /// The line's on or paused status under its name. Pausing and resuming are left to the screen's own buttons.
+        /// The line's on or paused status under its name.
         case status
         case removeButton(onRemove: () -> Void)
     }
@@ -32,15 +32,11 @@ public struct LineScheduleCard: View {
 
             Divider()
 
-            // The row's own 44pt height provides the spacing below the divider.
             schedulePicker
-                // Faded while paused but still editable, so the schedule can be set before resuming.
                 .opacity(settings.isEnabled ? 1 : 0.5)
         }
         .padding(16)
-        // Content keeps its full 16pt inset from the bar's inner edge, not from the card's edge.
         .padding(.leading, barWidth)
-        // The side bar is the card's only use of the line colour; controls use the accent colour.
         .background(alignment: .leading) {
             lineID.backgroundColor.frame(width: barWidth)
         }
@@ -76,7 +72,6 @@ public struct LineScheduleCard: View {
                     Text(settings.isEnabled ? .notificationsLineConfigStatusOn : .globalPaused)
                 }
                 .font(.footnote)
-                // As on the line status button: the accent colour marks notifications as on, orange flags a pause.
                 .foregroundStyle(settings.isEnabled ? Color.accentColor : .orange)
                 .accessibilityElement(children: .combine)
             }
@@ -97,13 +92,11 @@ public struct LineScheduleCard: View {
                 Image(systemName: "trash")
             }
             .labelStyle(.iconOnly)
-            // Trailing-aligned so the icon lines up with the schedule chevrons; the tap area extends leftwards.
             .frame(minWidth: 44, minHeight: 44, alignment: .trailing)
             .contentShape(Rectangle())
         }
         .buttonStyle(.borderless)
         .tint(.adaptiveRed)
-        // Keeps the header row the same height as the other variants despite the 44pt tap target.
         .padding(.vertical, -10)
     }
 

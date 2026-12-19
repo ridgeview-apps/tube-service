@@ -69,7 +69,6 @@ struct LineNotificationSettingsSummary: View {
         .contentShape(Rectangle())
     }
 }
-// MARK: - Previews
 
 #if DEBUG
     import ModelStubs

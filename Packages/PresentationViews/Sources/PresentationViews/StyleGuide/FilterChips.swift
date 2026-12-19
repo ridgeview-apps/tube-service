@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// The app's chip: a Liquid Glass capsule, tinted with the accent colour when selected.
 struct FilterChipButtonStyle: ButtonStyle {
     let isSelected: Bool
 
@@ -27,9 +26,6 @@ extension ButtonStyle where Self == FilterChipButtonStyle {
     }
 }
 
-/// A horizontally scrolling row of chips, fading out at the trailing edge.
-///
-/// Content scrolls under the glass, fading out as it nears the chips.
 struct FilterChipRow<ChipID: Hashable, Content: View>: View {
     enum Backing {
         /// Fades out content that scrolls under the chips, for content on the screen's background, e.g. white cards.
@@ -71,7 +67,6 @@ struct FilterChipRow<ChipID: Hashable, Content: View>: View {
                 guard let selectedID else { return }
                 withAnimation(.snappy) { proxy.scrollTo(selectedID, anchor: .center) }
             }
-            // Each edge fades only while there are chips beyond it, so a row that fits shows no fade at all
             .onScrollGeometryChange(for: HorizontalEdge.Set.self) { geometry in
                 var edges: HorizontalEdge.Set = []
                 // A point of slack, so rounding at either end doesn't leave a fade showing
@@ -102,8 +97,7 @@ struct FilterChipRow<ChipID: Hashable, Content: View>: View {
     }
 
     // Our own version of the system's scroll edge effect, which only comes with `safeAreaBar`: a bar there broke the
-    // chips' horizontal scroll view after navigating back. Without it, content stays sharp behind the chips and
-    // reads as part of the row
+    // chips' horizontal scroll view after navigating back.
     private var scrollEdgeFade: some View {
         LinearGradient(
             stops: [
@@ -114,7 +108,6 @@ struct FilterChipRow<ChipID: Hashable, Content: View>: View {
             startPoint: .top,
             endPoint: .bottom
         )
-        // Finishes the fade below the chips rather than at their bottom edge
         .padding(.bottom, -16)
         .allowsHitTesting(false)
     }
@@ -127,7 +120,6 @@ extension FilterChipRow where ChipID == Never {
     }
 }
 
-/// A mask strip that fades the chips out towards one edge of the row.
 private struct EdgeFade: View {
     let edge: HorizontalEdge
     let isVisible: Bool
