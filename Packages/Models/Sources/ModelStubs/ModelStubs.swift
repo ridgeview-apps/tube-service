@@ -62,7 +62,7 @@ public extension ModelStubs {
 
 public extension ModelStubs {
     static let stations = Station.allLondonTrains
-    static let nationRailStopPoints = Station.allNationalRail
+    static let nationalRailStations = Station.allNationalRail
 
     static let angelStation = stations.first { $0.id == "940GZZLUAGL" }!
     static let eastFinchleyStation = stations.first { $0.id == "940GZZLUEFY" }!
@@ -75,8 +75,8 @@ public extension ModelStubs {
     static let westFinchleyStation = stations.first { $0.id == "940GZZLUWFN" }!
     static let woodsideParkStation = stations.first { $0.id == "940GZZLUWOP" }!
 
-    static let twickenhamRailStation = nationRailStopPoints.first { $0.icsCode == "1001300" }!
-    static let oakleighParkRailStation = nationRailStopPoints.first { $0.icsCode == "1001218" }!
+    static let twickenhamRailStation = nationalRailStations.first { $0.icsCode == "1001300" }!
+    static let oakleighParkRailStation = nationalRailStations.first { $0.icsCode == "1001218" }!
 }
 
 public extension ModelStubs {
