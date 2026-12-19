@@ -1,14 +1,10 @@
 import Foundation
 import Models
 
-// MARK: - Data types
-
 public protocol SystemStatusAPIClientType: Sendable {
     func fetchSystemStatus() async throws -> HTTPResponse<SystemStatus>
 }
 
-
-// MARK: - API Routes
 
 enum SystemStatusAPIRoute {
 
@@ -40,8 +36,6 @@ enum SystemStatusAPIRoute {
         }
     }
 }
-
-// MARK: - SystemStatusAPIClient
 
 public struct SystemStatusAPIClient: SystemStatusAPIClientType {
 
