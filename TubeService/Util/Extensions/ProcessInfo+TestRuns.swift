@@ -1,7 +1,6 @@
 import Foundation
 import Shared
 
-// MARK: - ProcessInfo
 extension ProcessInfo {
     static var isRunningUnitTests: Bool {
         ProcessInfo.processInfo.arguments.contains("-unit-tests")
