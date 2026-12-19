@@ -16,8 +16,6 @@ struct BusStopsNearPlaceScreen: View {
 
     @State private var status = BusStopsNearPlaceView.Status.loading
 
-    // MARK: - Layout
-
     var body: some View {
         BusStopsNearPlaceView(status: status, onAction: handleAction)
             .navigationTitle(place.title)

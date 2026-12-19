@@ -44,8 +44,6 @@ struct LineStatusHistoryScreen: View {
 }
 
 
-// MARK: - Previews
-
 #if DEBUG
     #Preview("Unlocked") {
         PreviewEnvironment {

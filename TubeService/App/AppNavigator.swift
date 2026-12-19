@@ -3,8 +3,6 @@ import Models
 import PresentationViews
 import SwiftUI
 
-// MARK: - AppTab
-
 enum AppTab: CaseIterable, Hashable {
     case lineStatus
     case journeyPlanner
@@ -12,8 +10,6 @@ enum AppTab: CaseIterable, Hashable {
     case buses
     case maps
 }
-
-// MARK: - AppNavigator
 
 @Observable
 @MainActor

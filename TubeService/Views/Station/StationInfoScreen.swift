@@ -36,8 +36,6 @@ struct StationInfoScreen: View {
     }
 }
 
-// MARK: - Previews
-
 import ModelStubs
 
 #if DEBUG

@@ -15,9 +15,11 @@ Why the app works the way it does, grouped by area. Code comments only cover tri
 ## Journey planner
 
 - The "current location unavailable" error shows straight away. Unlike a missing field, it isn't something the user has yet to fill in.
+- Recent journeys keep their order while the planner is on screen, so a journey the user selects doesn't jump to the top.
 
 ## Notifications
 
+- **One place to manage them:** once notifications are set up, they open on the same all-lines list as Settings, wherever they're opened from. A line's screen pushed from that list goes back to it after Turn on, so several lines can be added in a row.
 - **Confirmations:** Remove is confirmed, but pausing isn't: it's easily undone from the warning it brings up. Removing a line during onboarding isn't confirmed either, since nothing is saved yet and the line is one tap to re-add.
 - **Paused lines** stay editable, faded, so the schedule can be set before resuming.
 - **Menu copy** names the line in Pause and Resume, so they can't be mistaken for pausing every line.

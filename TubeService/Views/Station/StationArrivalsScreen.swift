@@ -23,8 +23,6 @@ struct StationArrivalsScreen: View {
 
     let station: Station
 
-    // MARK: - Layout
-
     var body: some View {
         Group {
             if let selectedLineGroup {
@@ -83,8 +81,6 @@ struct StationArrivalsScreen: View {
         userPreferences.selectedLineGroup(at: station)
     }
 
-    // MARK: - Data
-
     private func refreshDataIfStale() async {
         await lineStatus.refreshIfStale(for: .live)
     }
@@ -132,8 +128,6 @@ struct StationArrivalsScreen: View {
         }
     }
 
-    // MARK: - Actions
-
     private func handleAction(_ action: StationArrivalsView.Action) {
         switch action {
         case .selectedLineGroup(let lineGroup):
@@ -147,8 +141,6 @@ struct StationArrivalsScreen: View {
         navigator.present(.station(.info(station)))
     }
 }
-
-// MARK: - Previews
 
 import ModelStubs
 

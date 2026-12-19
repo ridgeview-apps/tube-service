@@ -23,8 +23,6 @@ struct StationsScreen: View {
     @State private var searchText = ""
     @State private var isSearchPresented = false
 
-    // MARK: - Layout
-
     var body: some View {
         StationsView(
             content: content,
@@ -114,8 +112,6 @@ struct StationsScreen: View {
     }
 }
 
-
-// MARK: - Previews
 
 #if DEBUG
     #Preview {

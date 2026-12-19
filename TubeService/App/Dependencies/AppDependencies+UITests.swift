@@ -8,7 +8,6 @@ import Shared
 
     extension AppDependencies {
 
-        /// Stubbed dependencies for a UI test launch, starting from the saved state the test asked for.
         static func uiTests(_ configuration: TubeUITestLaunchConfiguration) -> AppDependencies {
             let scenario = configuration.scenario
             let now = configuration.now

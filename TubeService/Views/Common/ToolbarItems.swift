@@ -2,7 +2,6 @@ import PresentationViews
 import Shared
 import SwiftUI
 
-/// Opens Settings, from a tab's root screen.
 struct SettingsToolbarItem: ToolbarContent {
     @Environment(Navigator.self) private var navigator
 
