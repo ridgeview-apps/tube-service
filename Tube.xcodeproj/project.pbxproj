@@ -44,7 +44,6 @@
 		319E9B40309CC98C009DEEC6 /* Appfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Appfile; sourceTree = "<group>"; };
 		319E9B41309CC98C009DEEC6 /* Deliverfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Deliverfile; sourceTree = "<group>"; };
 		319E9B42309CC98C009DEEC6 /* Fastfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Fastfile; sourceTree = "<group>"; };
-		319E9B43309CC98C009DEEC6 /* Pluginfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Pluginfile; sourceTree = "<group>"; };
 		319E9B46309CC98C009DEEC6 /* Snapfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Snapfile; sourceTree = "<group>"; };
 		319E9B64309CCA03009DEEC6 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		319E9B65309CCA03009DEEC6 /* .ruby-version */ = {isa = PBXFileReference; lastKnownFileType = text; path = ".ruby-version"; sourceTree = "<group>"; };
@@ -202,7 +201,6 @@
 				319E9B40309CC98C009DEEC6 /* Appfile */,
 				319E9B41309CC98C009DEEC6 /* Deliverfile */,
 				319E9B42309CC98C009DEEC6 /* Fastfile */,
-				319E9B43309CC98C009DEEC6 /* Pluginfile */,
 				319E9B46309CC98C009DEEC6 /* Snapfile */,
 			);
 			path = fastlane;
