@@ -8,7 +8,7 @@ final class BusArrivalsTests: UITestCase {
             now: UITestScenario.Fixtures.functional.now,
             timeZoneIdentifier: "Europe/London",
             disablesAnimations: true,
-            scenario: UITestScenario(fixtures: .functional, seed: .freshInstall)
+            scenario: UITestScenario(fixtures: .functional, savedState: .freshInstall)
         )
     }
 

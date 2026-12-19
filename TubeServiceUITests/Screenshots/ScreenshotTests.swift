@@ -10,7 +10,7 @@ final class ScreenshotTests: ScreenshotTestCase {
             now: UITestScenario.Fixtures.screenshots.now,
             timeZoneIdentifier: "Europe/London",
             disablesAnimations: true,
-            scenario: UITestScenario(fixtures: .screenshots, seed: .returningUser)
+            scenario: UITestScenario(fixtures: .screenshots, savedState: .returningUser)
         )
     }
 

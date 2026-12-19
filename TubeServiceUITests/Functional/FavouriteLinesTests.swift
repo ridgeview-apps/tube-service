@@ -9,7 +9,7 @@ final class FavouriteLinesTests: UITestCase {
             now: UITestScenario.Fixtures.functional.now,
             timeZoneIdentifier: "Europe/London",
             disablesAnimations: true,
-            scenario: UITestScenario(fixtures: .functional, seed: .returningUser)
+            scenario: UITestScenario(fixtures: .functional, savedState: .returningUser)
         )
     }
 

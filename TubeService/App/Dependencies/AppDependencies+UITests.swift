@@ -14,7 +14,7 @@ import Shared
             let now = configuration.now
 
             let userDefaults = UserDefaults.emptiedUITestSuite(named: "UITests")
-            scenario.seed.write(to: userDefaults, now: now)
+            scenario.savedState.write(to: userDefaults, now: now)
             userDefaults.featureFlags = FeatureFlags(
                 isStatusHistoryEnabled: scenario.enablesUnreleasedFeatures,
                 isNotificationsEnabled: scenario.enablesUnreleasedFeatures,
@@ -50,7 +50,7 @@ import Shared
         }
     }
 
-    extension UITestScenario.Seed {
+    extension UITestScenario.SavedState {
 
         func write(to userDefaults: UserDefaults, now: Date) {
             switch self {

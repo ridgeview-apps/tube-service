@@ -1,8 +1,5 @@
 import Foundation
 
-/// The accessibility identifiers UI tests find elements by. The app and PresentationViews set them and the UI tests
-/// query them, so both sides share one spelling.
-///
 /// Identifiers that vary per row take the model's raw ID as a `String`, so the UI test target never needs model types.
 public enum AccessibilityID {
 
@@ -17,11 +14,9 @@ public enum AccessibilityID {
     }
 
     public enum NavigationButton {
-        /// The close button of a presented screen.
         public static let close = "navigationButton.close"
     }
 
-    /// The Station or Stop screen's info button.
     public enum StopInfoButton {
         public static let button = "stopInfoButton"
     }
@@ -67,7 +62,7 @@ public enum AccessibilityID {
 
     public enum JourneyResults {
         public static let content = "journeyResults.content"
-        /// A journey's card, which expands when tapped. Every journey shares this; query with `firstMatch` or by index.
+        /// Every journey card shares this; query with `firstMatch` or by index.
         public static let journey = "journeyResults.journey"
         /// The button that shows a leg's stops. Every leg with stops shares this.
         public static let stopsToggle = "journeyResults.stopsToggle"
@@ -99,8 +94,7 @@ public enum AccessibilityID {
     }
 
     public enum BusPlace {
-        /// A stop's row inside a place, by `BusStop` ID. Places appear in Nearby, route search results and the stops
-        /// near a searched place.
+        /// A stop's row inside a place, by `BusStop` ID.
         public static func stop(_ stopID: String) -> String { "busPlace.stop.\(stopID)" }
     }
 

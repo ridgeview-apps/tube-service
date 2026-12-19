@@ -1,9 +1,5 @@
 import Foundation
 
-/// What a UI test asks the app to launch with, passed from the test to the app in the launch environment.
-///
-/// The generic settings (a fixed clock, a time zone, animations) are the same for any app; `Scenario` is the app's
-/// own description of the state and data it should start with.
 public struct UITestLaunchConfiguration<Scenario: Codable & Sendable>: Codable, Sendable {
 
     public static var environmentKey: String { "UI_TEST_LAUNCH_CONFIGURATION" }
