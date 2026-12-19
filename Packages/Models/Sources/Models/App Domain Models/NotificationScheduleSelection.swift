@@ -1,7 +1,5 @@
 import Foundation
 
-/// When a line's notifications are sent: a schedule for each day of the week.
-///
 /// Reads any server schedules without loss, and saves days with the same schedule as one API `NotificationSchedule`.
 public struct NotificationScheduleSelection: Hashable, Sendable {
     /// Days that are off have no entry, so equal schedules compare equal however they were built.
@@ -75,20 +73,18 @@ public struct NotificationScheduleSelection: Hashable, Sendable {
     }
 }
 
-/// When notifications are sent on one day.
 public enum NotificationDaySchedule: Hashable, Sendable {
     case off
     case allDay
     /// Sorted and merged once stored in a `NotificationScheduleSelection`, which treats no times as off.
     case times([NotificationScheduleWindow])
 
-    /// TfL peak hours: 06:30–09:30 and 16:00–19:00.
+    /// TfL's peak hours.
     public static let peakHours = Self.times([
         NotificationScheduleWindow(startTime: .init(hour: 6, minute: 30), endTime: .init(hour: 9, minute: 30)),
         NotificationScheduleWindow(startTime: .init(hour: 16, minute: 0), endTime: .init(hour: 19, minute: 0))
     ])
 
-    /// Ignores any windows sent alongside `all_day`.
     init(_ schedule: NotificationSchedule) {
         self = schedule.allDay ? .allDay : .times(schedule.windows)
     }
@@ -113,8 +109,7 @@ public enum NotificationDaySchedule: Hashable, Sendable {
     }
 }
 
-/// The common schedules, offered by name. Matched by equality, so a custom schedule that happens to equal
-/// one is shown as that preset.
+/// Matched by equality, so a custom schedule that happens to equal a preset is shown as that preset.
 public enum NotificationSchedulePreset: Hashable, Sendable, CaseIterable {
     case weekdaysPeakHours
     case weekdaysAllDay

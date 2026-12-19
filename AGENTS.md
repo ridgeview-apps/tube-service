@@ -5,6 +5,7 @@ Write self-documenting code. This applies to every file: Swift, Ruby, YAML, shel
 - **Explain in code first:** before writing a comment, try a clearer name, or extract the expression into an explaining variable, e.g. `let isStillProcessing = …`.
 - **Comment only what the code can't say:** a non-obvious *why*, a quirk of an external system, or an alternative that was rejected. Never restate what the code does.
 - **Keep it short:** a line or so, above the code it explains.
+- **Product and design reasons** go in [`Docs/decisions.md`](Docs/decisions.md), not in comments.
 
 ## Localization (PresentationViews)
 
@@ -83,7 +84,7 @@ ModelStubs is sample data, never a test's expected answer.
 - **Unit tests own their inputs:** if an assertion depends on a value, order or count, build the input in the test (inline JSON or a small model). ModelStubs is only for filler, e.g. a stub client's default response in a test that checks call counts or state.
 - **Previews:** use ModelStubs freely.
 - **Functional UI tests** run against the stub clients' ModelStubs defaults, so editing stub JSON can break them. Run them after changing it.
-- **Screenshots** use their own copy (`ModelStubs.Screenshots`, `Resources/UITests/Screenshots/`), so preview data changes don't alter App Store screenshots.
+- **Screenshots** use their own copy (`ModelStubs.Screenshots`, `Resources/UITests/Screenshots/`), so preview data changes don't alter App Store screenshots. They're real TfL responses dated around the UI tests' fixed clock (09:41 on Friday 12 June 2026 in London), made by moving every timestamp by the same amount so relative timings hold. Line statuses move by whole weeks so weekend closures stay on a weekend. Disruption periods follow TfL's day boundaries, not the clock, so they aren't moved, and TfL's "no date" placeholders (`0001-01-01T00:00:00`) are left alone. Journey planner times are London local time without a "Z"; the rest are UTC. Bus arrivals stay as captured, since the app only reads their relative `timeToStation`.
 
 ## UI Tests (TubeServiceUITests)
 

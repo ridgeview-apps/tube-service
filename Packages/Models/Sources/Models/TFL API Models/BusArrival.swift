@@ -1,7 +1,6 @@
 import Foundation
 
-/// A bus prediction from `/StopPoint/{id}/Arrivals`. Routes like "73" aren't `TrainLineID`s, so buses can't share
-/// `ArrivalPrediction`.
+/// Routes like "73" aren't `TrainLineID`s, so buses can't share `ArrivalPrediction`.
 public struct BusArrival: Identifiable, Equatable, Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {

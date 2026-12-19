@@ -26,8 +26,6 @@ public struct ArrivalPrediction: Identifiable, Equatable, Codable, Sendable {
     public let towards: String?
 
 
-    // MARK: - Init
-
     public init(
         id: String?,
         currentLocation: String?,

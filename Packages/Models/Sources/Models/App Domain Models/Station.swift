@@ -53,7 +53,6 @@ extension Station.LineGroup: Identifiable {
 
 public extension Station {
 
-    /// The line group a station shows until the user picks another: the first by name, matching the order they're listed in.
     var defaultLineGroup: LineGroup? {
         lineGroups.sortedByName().first
     }

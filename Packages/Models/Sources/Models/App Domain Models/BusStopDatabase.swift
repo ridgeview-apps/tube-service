@@ -16,7 +16,6 @@ public struct BusStopDatabase: Sendable {
         self.init(connection: Connection(inMemoryDatabaseWith: stops, schemaFromBundledDatabaseNamed: "londonBusStops"))
     }
 
-    /// Reads every stop, for tests that check the bundled database. The app queries only the stops it needs.
     func allStops() throws -> [BusStop] {
         try connection.readStops(where: "TRUE")
     }

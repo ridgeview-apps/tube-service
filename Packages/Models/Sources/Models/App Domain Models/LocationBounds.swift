@@ -1,6 +1,5 @@
 import Foundation
 
-/// A rectangle of latitude and longitude, such as the area a map shows.
 public struct LocationBounds: Hashable, Sendable {
     public let southWest: LocationCoordinate
     public let northEast: LocationCoordinate
