@@ -348,8 +348,6 @@ private_lane :upload_to_app_store_connect do |options|
       add_id_info_tracks_action: false,
       add_id_info_tracks_install: false,
       add_id_info_limits_tracking: true,
-      # content_rights_contains_third_party_content: true,
-      # content_rights_has_rights: true,
     }
   )
 end

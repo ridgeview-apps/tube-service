@@ -1,9 +1,7 @@
 name: Start release
 
-# Starts a release from main. In one atomic push it creates release/<version>
-# for the version in Base.xcconfig and bumps main to the next version, then it
-# starts the App Store workflow on the release branch and the Beta workflow on
-# main (pushes made with the workflow token don't start workflows by themselves).
+# Starts the App Store workflow on release/<version> and the Beta workflow on main
+# itself: pushes made with the workflow token don't start workflows.
 #
 # Refuses to run while another release is in progress (a release branch with no
 # tag yet), so running it twice can't start a second release.

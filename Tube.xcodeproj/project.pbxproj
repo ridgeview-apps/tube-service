@@ -41,8 +41,6 @@
 		318D72B22AE6787100DEBE06 /* Models.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = Models.xctestplan; sourceTree = "<group>"; };
 		318D72B52AE6918E00DEBE06 /* Shared.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = Shared.xctestplan; sourceTree = "<group>"; };
 		318D72B62AE6B9E900DEBE06 /* PresentationViews.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = PresentationViews.xctestplan; sourceTree = "<group>"; };
-		319E9B40309CC98C009DEEC6 /* Appfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Appfile; sourceTree = "<group>"; };
-		319E9B41309CC98C009DEEC6 /* Deliverfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Deliverfile; sourceTree = "<group>"; };
 		319E9B42309CC98C009DEEC6 /* Fastfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Fastfile; sourceTree = "<group>"; };
 		319E9B46309CC98C009DEEC6 /* Snapfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Snapfile; sourceTree = "<group>"; };
 		319E9B64309CCA03009DEEC6 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
@@ -198,8 +196,6 @@
 			isa = PBXGroup;
 			children = (
 				319E9B63309CC99F009DEEC6 /* metadata */,
-				319E9B40309CC98C009DEEC6 /* Appfile */,
-				319E9B41309CC98C009DEEC6 /* Deliverfile */,
 				319E9B42309CC98C009DEEC6 /* Fastfile */,
 				319E9B46309CC98C009DEEC6 /* Snapfile */,
 			);

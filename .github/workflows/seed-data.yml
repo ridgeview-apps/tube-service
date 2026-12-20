@@ -1,8 +1,6 @@
 name: Seed data
 
-# Regenerates the app's seed data files from live TfL and NaPTAN data and, if
-# they changed, opens a PR whose description summarises the changes. The PR
-# targets the branch the workflow ran on.
+# The PR it opens targets the branch the workflow ran on.
 #
 # No TfL key: the only one is the app's, and this would use up its users' rate
 # limit (see TfLClient).

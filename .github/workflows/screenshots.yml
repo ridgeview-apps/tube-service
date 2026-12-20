@@ -1,8 +1,7 @@
 name: Screenshots
 
-# Generates the App Store screenshots and, with "upload" ticked, replaces the
-# App Store version's screenshots with them once approved. Download the
-# screenshots artifact from the run to check them before approving.
+# With "upload" ticked, download the screenshots artifact from the run to check
+# them before approving the upload.
 #
 # Uploads to the version App Store Connect is preparing, whichever branch it
 # runs on, so it can run on main. It fails if that version is in review.
