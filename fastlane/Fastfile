@@ -14,7 +14,6 @@ private_lane :app_version_number do
   Xcodeproj::Config.new("../Config/Base.xcconfig").attributes["APP_VERSION_NUMBER"]
 end
 
-# The en-GB App Store release notes, also used as the TestFlight "What to test"
 private_lane :release_notes do
   File.read("metadata/en-GB/release_notes.txt").strip
 end
@@ -140,7 +139,6 @@ lane :distribute do
     skip_waiting_for_build_processing: !distribute_external,
     # With a changelog, pilot still waits for the build to appear in App Store
     # Connect even when skipping processing, so only set one for external builds
-    # External testers get the App Store release notes as "What to test"
     changelog: distribute_external ? release_notes : nil,
     reject_build_waiting_for_review: true
   )
@@ -180,8 +178,7 @@ end
 #######################
 
 # Replaces the App Store version's screenshots with the ones in an absolute
-# screenshots_path, e.g. from the screenshots lane. Never uploads metadata or a
-# binary, or submits for review
+# screenshots_path, e.g. from the screenshots lane
 lane :upload_screenshots do |options|
   screenshots_path = options[:screenshots_path].to_s
   UI.user_error!("screenshots_path must be an absolute path, not '#{screenshots_path}'") unless screenshots_path.start_with?("/")
@@ -189,9 +186,8 @@ lane :upload_screenshots do |options|
   app_store_connect_api_key(duration: 1200)
 
   # The version App Store Connect is editing, not the branch's, so screenshots
-  # can be made on main after it's been bumped past that version. Unlike
-  # upload_metadata, fail rather than skip: screenshots are uploaded on purpose,
-  # so a silent skip would look like they'd gone up
+  # can be made on main after it's been bumped past that version. Fail rather
+  # than skip, so a silent skip never looks like an upload
   app = Spaceship::ConnectAPI::App.find(app_store_app_identifier)
   editable_version = app.get_edit_app_store_version
   UI.user_error!("No version is being prepared on App Store Connect, so there are no screenshots to change") unless editable_version
@@ -206,9 +202,6 @@ lane :upload_screenshots do |options|
   upload_to_app_store_connect(app_version: version, screenshots_path: screenshots_path, overwrite_screenshots: true)
 end
 
-# If another build of the version is in review, this is a resubmission, so
-# deliver removes that build from review first. If this build is the one in
-# review (e.g. a re-run after a later step failed), there's nothing to submit
 lane :submit_for_review do |options|
   app_store_connect_api_key(duration: 1200)
 
@@ -228,8 +221,6 @@ lane :submit_for_review do |options|
   )
 end
 
-# Releases the approved version to the App Store. A version that's already live
-# is skipped, so re-running the job is harmless
 lane :publish do
   app_store_connect_api_key(duration: 1200)
 
@@ -252,8 +243,6 @@ lane :publish do
   UI.success("Released #{version} to the App Store")
 end
 
-# Syncs release notes and other metadata to the App Store version, creating it
-# if needed. Never uploads a binary or screenshots, or submits for review
 lane :upload_metadata do
   app_store_connect_api_key(duration: 1200)
 
@@ -315,8 +304,6 @@ private_lane :upload_to_app_store_connect do |options|
 
   submit_for_review = options[:submit_for_review] || false
   metadata_only = options[:metadata_only] || false
-  # Uploading screenshots replaces all of them, and nothing else. Otherwise
-  # they're left alone
   screenshots_path = options[:screenshots_path]
   screenshots_only = !screenshots_path.nil?
 
@@ -340,7 +327,6 @@ private_lane :upload_to_app_store_connect do |options|
     precheck_include_in_app_purchases: false,
     force: true, # Skips the interactive preview of html file before uploading
     build_number: options[:build_number],
-    # Cancels the review submission in progress before submitting this build
     reject_if_possible: options[:reject_if_possible] || false,
     submission_information: {
       add_id_info_uses_idfa: false,
