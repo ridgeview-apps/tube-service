@@ -1,8 +1,6 @@
 import Shared
 import XCTest
 
-/// The base for every UI test: it stops at the first failure and launches the app with a launch configuration, so
-/// each test chooses its clock, time zone and starting state.
 class UITestCase: XCTestCase {
 
     override func setUpWithError() throws {

@@ -1,8 +1,6 @@
 import Shared
 import XCTest
 
-/// The App Store screenshots, captured by `fastlane snapshot`. Only released features appear; features still behind
-/// debug flags are covered by the functional tests instead.
 final class ScreenshotTests: ScreenshotTestCase {
 
     private var configuration: TubeUITestLaunchConfiguration {

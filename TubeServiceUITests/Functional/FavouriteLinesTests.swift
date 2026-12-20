@@ -1,7 +1,7 @@
 import Shared
 import XCTest
 
-/// Editing the favourite lines on the Status screen. The returning user starts with Elizabeth then Victoria.
+/// The returning user starts with Elizabeth then Victoria.
 final class FavouriteLinesTests: UITestCase {
 
     private var configuration: TubeUITestLaunchConfiguration {
