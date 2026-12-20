@@ -1,17 +1,6 @@
 #!/bin/bash
-#
-# Prints a non-reversible fingerprint of a secret so a local value can be
-# compared with a GitHub Actions secret without either being revealed.
-#
-# Local usage (prompts without echoing, so the value stays out of shell history):
-#   Scripts/fingerprint-secret.sh
-#
-# Or pipe the value in (piped bytes are fingerprinted exactly, including any
-# trailing newline):
-#   pbpaste | Scripts/fingerprint-secret.sh
-#
-# The CI side is the "Check Secret" workflow, which runs this same script
-# against the stored secret. Matching output means the values are identical.
+#   Scripts/fingerprint-secret.sh             # prompts without echoing, so the value stays out of shell history
+#   pbpaste | Scripts/fingerprint-secret.sh   # fingerprints the piped bytes exactly, trailing newline included
 
 set -euo pipefail
 

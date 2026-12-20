@@ -7,6 +7,7 @@ Why the app works the way it does, grouped by area. Code comments only cover tri
 - **Station notices:** "Exit Only" counts as a closure, along with any kind containing "closure", because it changes how people use the station, as trains not stopping does.
 - **Line groups:** a station's default line group is the first by name, matching the order the groups are listed in.
 - **Line chips:** the selected chip keeps its disruption badge too, so the badges don't move around as the selection changes.
+- **Missing bus stops:** a stop TfL drops from its data is kept for 12 months. TfL drops stops during diversions, sometimes for a day, and the app ships its stops, so a stop removed by mistake stays missing until the next release, which can be months away. A withdrawn stop kept a while costs little.
 
 ## Nearby
 

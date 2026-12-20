@@ -1,6 +1,5 @@
 #!/bin/zsh
-# Generates the App Store screenshots locally, for checking before an upload.
-# Uploading runs on CI, so this needs no App Store Connect key.
+# Only generates the screenshots: uploading runs on CI, so this needs no App Store Connect key.
 #
 #   Scripts/screenshots.sh                       # into /tmp/tube-service-screenshots
 #   Scripts/screenshots.sh --output-dir ~/Desktop/shots
