@@ -6,8 +6,6 @@ import Shared
 @Observable
 public final class SystemStatusDataStore {
 
-    // MARK: - State
-
     private let systemStatusAPI: SystemStatusAPIClientType
     private let now: () -> Date
     private let calendar: Calendar
@@ -25,8 +23,6 @@ public final class SystemStatusDataStore {
         self.now = now
         self.calendar = calendar
     }
-
-    // MARK: - Refreshing
 
     /// Refreshes the status unless it was fetched in the last 10 minutes.
     public func refreshSystemStatusIfStale() async {

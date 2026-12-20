@@ -14,8 +14,6 @@ public final class PurchaseStore {
         }
     }
 
-    // MARK: - State
-
     public internal(set) var entitledProductIDs: Set<ProductID> = []
 
     /// Whether entitlements have been loaded at least once. Until then `hasTubeServicePlus` is false even for
@@ -41,8 +39,6 @@ public final class PurchaseStore {
     private let featureFlags: () -> FeatureFlags
     private let readInstallEnvironment: @Sendable () async -> AppStore.Environment?
 
-    // MARK: - Init
-
     /// - Parameter readInstallEnvironment: For tests: the environment that signed the app's install, or `nil` if it
     ///   can't be read. Defaults to reading the app's install record.
     public init(
@@ -54,8 +50,6 @@ public final class PurchaseStore {
         self.featureFlags = featureFlags
         self.readInstallEnvironment = readInstallEnvironment ?? Self.readAppTransactionEnvironment
     }
-
-    // MARK: - Lifecycle
 
     public func start() async {
         updatesTask?.cancel()
@@ -69,8 +63,6 @@ public final class PurchaseStore {
             }
         }
     }
-
-    // MARK: - Purchasing
 
     public func isEntitled(to productID: ProductID) -> Bool {
         entitledProductIDs.contains(productID)
@@ -94,8 +86,6 @@ public final class PurchaseStore {
         try await AppStore.sync()
         await refreshEntitlements()
     }
-
-    // MARK: - Private
 
     public func refreshEntitlements() async {
         let productIDs = Set(productIDs)

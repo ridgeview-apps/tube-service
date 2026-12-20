@@ -16,8 +16,6 @@ struct StopNoticeTests {
 
     private static let twoPM = date("2026-11-12T14:00:00Z")
 
-    // MARK: - Decoding
-
     @Test
     func decodesTflDates() throws {
         let json = """
@@ -90,8 +88,6 @@ struct StopNoticeTests {
 
         #expect(StopNotice(point) == nil)
     }
-
-    // MARK: - Timing
 
     @Test
     func noticeWithoutDatesIsCurrent() {

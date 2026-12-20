@@ -2,8 +2,6 @@ import Foundation
 import Models
 
 public struct TflAPIClient: TflAPIClientType {
-    // MARK: - State
-
     private let baseURL: URL
     private let appKey: String
     private let urlSession: URLSession
@@ -20,8 +18,6 @@ public struct TflAPIClient: TflAPIClientType {
         self.urlSession = urlSession
         self.jsonDecoder = jsonDecoder
     }
-
-    // MARK: - Requests
 
     public func fetchCurrentLineStatuses() async throws -> HTTPResponse<[Line]> {
         let response = try await perform(.currentLineStatuses(ModeID.trains), as: LossyDecodableArray<Line>.self)
@@ -71,8 +67,6 @@ public struct TflAPIClient: TflAPIClientType {
             as: JourneyResults.self
         )
     }
-
-    // MARK: - Implementation
 
     private func perform<T: Decodable>(_ route: TflAPIRoute, as type: T.Type) async throws -> HTTPResponse<T> {
         let request = try route.toURLRequest(relativeTo: baseURL, appKey: appKey)

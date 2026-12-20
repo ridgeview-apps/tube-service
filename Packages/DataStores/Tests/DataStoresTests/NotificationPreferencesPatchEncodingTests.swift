@@ -58,8 +58,6 @@ struct NotificationPreferencesPatchEncodingTests {
     }
 
 
-    // MARK: - Helpers
-
     private func encodeToJSONObject(_ patch: NotificationPreferencesPatch) throws -> [String: Any] {
         let data = try TubeServiceAPIClient.makeJSONEncoder().encode(patch)
         return try #require(try JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed]) as? [String: Any])

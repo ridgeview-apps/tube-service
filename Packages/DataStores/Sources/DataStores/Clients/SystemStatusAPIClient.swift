@@ -45,8 +45,6 @@ public struct SystemStatusAPIClient: SystemStatusAPIClientType {
     private let fileName: String
 
 
-    // MARK: - Init
-
     public init(
         baseURL: URL,
         urlSession: URLSession = .shared,
@@ -59,8 +57,6 @@ public struct SystemStatusAPIClient: SystemStatusAPIClientType {
         self.fileName = fileName
     }
 
-
-    // MARK: - Data fetching
 
     public func fetchSystemStatus() async throws -> HTTPResponse<SystemStatus> {
         try await perform(.systemStatus(fileName: fileName), as: SystemStatus.self)

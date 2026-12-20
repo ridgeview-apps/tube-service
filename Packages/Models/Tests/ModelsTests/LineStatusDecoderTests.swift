@@ -5,8 +5,6 @@ import Testing
 
 struct LineStatusDecoderTests {
 
-    // MARK: - Line
-
     @Test
     func decodedGoodServiceLine() throws {
         let json = """
@@ -81,8 +79,6 @@ struct LineStatusDecoderTests {
         #expect(statuses[1].disruption == nil)
     }
 
-    // MARK: - Lenient decoding
-
     @Test
     func unknownStatusSeverityDecodesAsNil() throws {
         let json = #"{ "statusSeverity": 99, "statusSeverityDescription": "Something New" }"#
@@ -113,8 +109,6 @@ struct LineStatusDecoderTests {
         #expect(status.statusSeverity == .severeDelays)
         #expect(status.reason == "Severe delays.")
     }
-
-    // MARK: - DisruptedPoint
 
     @Test
     func decodedDisruptedPoint() throws {
@@ -148,8 +142,6 @@ struct LineStatusDecoderTests {
         #expect(point.description == "Lifts are out of service.")
     }
 }
-
-// MARK: - Private helpers
 
 private extension LineStatusDecoderTests {
 

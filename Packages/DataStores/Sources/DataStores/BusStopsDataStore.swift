@@ -18,8 +18,6 @@ public final class BusStopsDataStore {
         self.now = now
     }
 
-    // MARK: - Outputs
-
     /// The stop's notices that haven't ended, closures first, or nil until they first arrive.
     public func notices(forStopID stopID: BusStop.ID) -> [StopNotice]? {
         guard let notices = noticesByStopID[stopID], notices.fetchedAt != nil else { return nil }
@@ -33,8 +31,6 @@ public final class BusStopsDataStore {
         if case .failure = notices.fetchState { return false }
         return notices.fetchedAt == nil
     }
-
-    // MARK: - Refreshing
 
     public func refreshNoticesIfStale(for stopID: BusStop.ID) async {
         let lastFetchedAt = noticesByStopID[stopID]?.fetchedAt ?? .distantPast

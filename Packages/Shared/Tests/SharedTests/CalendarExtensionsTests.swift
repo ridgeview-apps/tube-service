@@ -78,8 +78,6 @@ struct CalendarExtensionsTests {
 }
 
 
-// MARK: - Private helpers
-
 private extension CalendarExtensionsTests {
 
     private static func dayMonthYear(_ day: Int, _ month: Int, _ year: Int, in timeZone: TimeZone) -> Date {

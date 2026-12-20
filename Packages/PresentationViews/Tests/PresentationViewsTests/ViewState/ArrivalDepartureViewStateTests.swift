@@ -42,8 +42,6 @@ struct ArrivalDepartureViewStateTests {
     }
 }
 
-// MARK: - Private helpers
-
 private extension ArrivalDepartureViewStateTests {
 
     func makeDeparture(
