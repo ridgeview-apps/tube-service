@@ -1,8 +1,5 @@
 #!/bin/zsh
-# Downloads TfL's bus stop feed, whose positions the seed uses for bus stops. Run it from a Mac, then commit the file
-# and run the Seed data workflow: tfl.gov.uk blocks GitHub's runners.
-#
-#   Scripts/refresh-bus-stop-feed.sh
+# Run from a Mac, then commit the file and run the Seed data workflow: tfl.gov.uk blocks GitHub's runners.
 
 set -e
 

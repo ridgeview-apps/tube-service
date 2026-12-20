@@ -30,7 +30,7 @@ struct JourneyPlannerScreen: View {
         .onSceneDidBecomeActive { restoreUIState() }
         .onSceneDidBecomeInactive { saveUIState() }
         .onChange(of: userPreferences.recentlySavedJourneys) {
-            refreshRecentJourneys(sortByLastUsedDate: false)  // Preserve the current order (e.g. user selects a journey, we DON'T want it to jump to the top)
+            refreshRecentJourneys(sortByLastUsedDate: false)
         }
         .navigationTitle(Text(L10n.journeyPlannerNavigationTitle))
         .navigationBarTitleDisplayMode(.inline)
@@ -76,8 +76,6 @@ struct JourneyPlannerScreen: View {
         )
     }
 
-    // MARK: - Form actions
-
     private func handleFormAction(_ actionEvent: JourneyPlannerForm.Action) {
         switch actionEvent {
         case let .tappedLocationField(locationFieldID):
@@ -102,8 +100,6 @@ struct JourneyPlannerScreen: View {
     }
 }
 
-
-// MARK: - Previews
 
 #if DEBUG
     #Preview {

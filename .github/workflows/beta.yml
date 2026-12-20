@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch: # Allow this workflow to be triggered manually
+  workflow_dispatch:
 
 env:
   XCODE_CONFIG: Beta

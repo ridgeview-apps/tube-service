@@ -87,7 +87,6 @@ public struct SystemStatusBannerView: View {
 }
 
 
-// MARK: - Preview
 import ModelStubs
 
 #Preview("OK") {

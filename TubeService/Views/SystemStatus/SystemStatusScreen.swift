@@ -15,8 +15,6 @@ struct SystemStatusScreen: View {
 }
 
 
-// MARK: - Previews
-
 #if DEBUG
     #Preview {
         PreviewEnvironment {

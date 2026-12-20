@@ -6,9 +6,6 @@ public enum NewFeature: String, CaseIterable, Codable, CodingKeyRepresentable, S
     case buses
 }
 
-/// Tracks which features are still worth flagging as "New". A badge shows until the user taps the feature,
-/// or until it has been on screen for `badgeDuration`, counted from when the user first saw it rather than
-/// from release, so people who open the app less often still get to notice it.
 public struct NewFeatureBadges: Equatable, Sendable {
 
     public static let `default` = NewFeatureBadges(firstSeenAt: [:], usedFeatures: [])
@@ -29,7 +26,6 @@ public struct NewFeatureBadges: Equatable, Sendable {
         return now < firstSeen + Self.badgeDuration
     }
 
-    /// Only the first sighting is kept, so the badge's lifetime isn't extended each time the feature is shown.
     public mutating func recordSeen(_ feature: NewFeature, at date: Date) {
         if firstSeenAt[feature] == nil {
             firstSeenAt[feature] = date

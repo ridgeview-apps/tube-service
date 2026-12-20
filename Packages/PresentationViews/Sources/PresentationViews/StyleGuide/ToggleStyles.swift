@@ -23,8 +23,6 @@ public struct CheckmarkToggleStyle: ToggleStyle {
     }
 }
 
-// MARK: CheckmarkToggleStyle (syntactic sugar)
-
 public extension ToggleStyle where Self == CheckmarkToggleStyle {
     static func checkmark(tint: Color) -> CheckmarkToggleStyle {
         CheckmarkToggleStyle(tint: tint)

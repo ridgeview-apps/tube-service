@@ -111,8 +111,6 @@ struct BusStopsDataStoreTests {
     }
 }
 
-// MARK: - Private helpers
-
 private extension BusStopsDataStoreTests {
 
     func makeStore(disruptedPointsJSON: String, now: Date = .now) throws -> BusStopsDataStore {

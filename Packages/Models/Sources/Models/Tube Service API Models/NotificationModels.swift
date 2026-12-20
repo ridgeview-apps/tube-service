@@ -34,7 +34,7 @@ public struct LineStatusNotificationPayload: Sendable {
     }
 }
 
-// MARK: -
+// MARK: - Notification preferences
 
 public enum NotificationSeverityThreshold: String, Codable, CaseIterable, Hashable, Sendable {
     case minorDelays = "minor_delays"
@@ -102,7 +102,7 @@ public struct NotificationScheduleWindow: Codable, Hashable, Sendable {
 public struct NotificationSchedule: Codable, Hashable, Sendable {
     public let days: [NotificationWeekday]
     public let allDay: Bool
-    /// Always empty when `allDay` is `true`.
+    /// Ignored when `allDay` is `true`.
     public let windows: [NotificationScheduleWindow]
 
     public init(days: [NotificationWeekday], allDay: Bool, windows: [NotificationScheduleWindow]) {

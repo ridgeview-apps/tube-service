@@ -1,8 +1,6 @@
 import Foundation
 import Models
 
-// MARK: - Network API models
-
 public struct HTTPResponseErrorModel: Decodable, Equatable, Sendable {
     public let message: String?
 }

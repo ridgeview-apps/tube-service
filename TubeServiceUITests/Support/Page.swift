@@ -1,8 +1,5 @@
 import XCTest
 
-/// A page object: the queries and actions for one screen of the app. Actions return the page they lead to, so a test
-/// reads as a path through the app. Pages don't assert on content; tests do.
-///
 /// Get pages from `waitingToAppear(in:)` rather than `init(app:)`, so a test never acts on a screen that hasn't
 /// loaded.
 @MainActor

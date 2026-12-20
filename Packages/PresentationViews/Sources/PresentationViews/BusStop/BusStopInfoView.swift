@@ -2,7 +2,6 @@ import Models
 import Shared
 import SwiftUI
 
-/// A bus stop's routes, notices and location, opened from the Stop screen's toolbar or notice row.
 public struct BusStopInfoView: View {
     let stop: BusStop
     /// Closures first, and none that have ended; nil until they first arrive.
@@ -49,8 +48,6 @@ public struct BusStopInfoView: View {
         }
     }
 }
-
-// MARK: - Previews
 
 private let previewStop = BusStopDatabase.london.stops(ids: ["490000129R"])[0]
 

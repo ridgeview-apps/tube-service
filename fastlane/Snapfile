@@ -29,4 +29,3 @@ override_status_bar_arguments(
   "--time #{status_bar_time} --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active " \
   "--operatorName '' --cellularBars 4 --batteryState charged --batteryLevel 100"
 )
-# erase_simulator(true)

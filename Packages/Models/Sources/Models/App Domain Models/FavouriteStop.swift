@@ -1,6 +1,5 @@
 import Foundation
 
-/// A stop the user has favourited.
 public enum FavouriteStop: Hashable, Codable, Sendable {
     case station(id: Station.ID)
     case busStop(id: BusStop.ID)

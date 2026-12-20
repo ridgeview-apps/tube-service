@@ -1,7 +1,6 @@
 import XCTest
 
-/// The base for fastlane snapshot tests. Screenshots are numbered in the order they're captured, so they appear in
-/// that order in App Store Connect.
+/// Screenshots are numbered in the order they're captured, so App Store Connect shows them in that order.
 class ScreenshotTestCase: UITestCase {
 
     private var captureCount = 0

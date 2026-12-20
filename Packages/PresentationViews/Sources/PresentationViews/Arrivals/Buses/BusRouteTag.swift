@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// A route number on a bus-red badge, or plain on the accent colour.
 struct BusRouteTag: View {
     let route: String
     var isOnAccent = false
@@ -48,7 +47,6 @@ extension [String] {
     }
 }
 
-/// Lays its views out in rows, starting a new row when the next view doesn't fit.
 struct WrappingHStack: Layout {
     var spacing: CGFloat = 8
 

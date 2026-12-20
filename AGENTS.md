@@ -5,6 +5,8 @@ Write self-documenting code. This applies to every file: Swift, Ruby, YAML, shel
 - **Explain in code first:** before writing a comment, try a clearer name, or extract the expression into an explaining variable, e.g. `let isStillProcessing = …`.
 - **Comment only what the code can't say:** a non-obvious *why*, a quirk of an external system, or an alternative that was rejected. Never restate what the code does.
 - **Keep it short:** a line or so, above the code it explains.
+- **Product and design reasons** go in [`Docs/decisions.md`](Docs/decisions.md), not in comments.
+- **xcconfigs** keep their section labels (`// Build/archive settings`, `// App config / Info.plist values`), even in short files. Keep the placeholders for keys CI supplies (`// KEY = ** <Supplied by CI> **`): they aren't commented-out code.
 
 ## Localization (PresentationViews)
 
@@ -83,7 +85,7 @@ ModelStubs is sample data, never a test's expected answer.
 - **Unit tests own their inputs:** if an assertion depends on a value, order or count, build the input in the test (inline JSON or a small model). ModelStubs is only for filler, e.g. a stub client's default response in a test that checks call counts or state.
 - **Previews:** use ModelStubs freely.
 - **Functional UI tests** run against the stub clients' ModelStubs defaults, so editing stub JSON can break them. Run them after changing it.
-- **Screenshots** use their own copy (`ModelStubs.Screenshots`, `Resources/UITests/Screenshots/`), so preview data changes don't alter App Store screenshots.
+- **Screenshots** use their own copy (`ModelStubs.Screenshots`, `Resources/UITests/Screenshots/`), so preview data changes don't alter App Store screenshots. They're real TfL responses dated around the UI tests' fixed clock (09:41 on Friday 12 June 2026 in London), made by moving every timestamp by the same amount so relative timings hold. Line statuses move by whole weeks so weekend closures stay on a weekend. Disruption periods follow TfL's day boundaries, not the clock, so they aren't moved, and TfL's "no date" placeholders (`0001-01-01T00:00:00`) are left alone. Journey planner times are London local time without a "Z"; the rest are UTC. Bus arrivals stay as captured, since the app only reads their relative `timeToStation`.
 
 ## UI Tests (TubeServiceUITests)
 
@@ -95,3 +97,4 @@ UI tests drive the app through page objects in `TubeServiceUITests/Pages/`, one 
 - **Finding elements:** by `AccessibilityID` (`Shared/UITesting/AccessibilityID.swift`), never by display text, so tests survive copy changes and localization. The exception is a system control with no identifier, such as edit mode's reorder handle or Delete button: use its SF Symbol image name if it has one, otherwise its label, in the narrowest scope that contains it, and explain why in a comment. Add an identifier only when a page needs it. Put a screen's root identifier on its `List` or `ScrollView`, not on a wrapping container, where it spreads to every child element.
 - **Waiting:** use the `Support/` helpers (`waitToExist`, `tapWhenHittable`, …). They fail the test with a clear message rather than silently skipping a step.
 - Add pages and actions only when a test needs them.
+- **Screenshots** (`ScreenshotTests`) show released features only; features still behind debug flags are covered by the functional tests.

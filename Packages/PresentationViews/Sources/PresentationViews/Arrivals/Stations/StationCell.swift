@@ -1,7 +1,6 @@
 import Models
 import SwiftUI
 
-/// A station with its line names written out, e.g. on the map's card.
 struct StationCell: View {
 
     let station: Station
@@ -35,8 +34,6 @@ extension Station {
         [name, lineNames(locale: locale)].filter { !$0.isEmpty }.joined(separator: ", ")
     }
 }
-
-// MARK: - Previews
 
 import ModelStubs
 

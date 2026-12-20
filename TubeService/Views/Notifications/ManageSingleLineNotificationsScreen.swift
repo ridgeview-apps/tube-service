@@ -28,7 +28,6 @@ struct ManageSingleLineNotificationsScreen: View {
         .toolbar {
             // Nothing is saved for a new line until it's turned on, so closing cancels it;
             // an existing line's edits are already saved, so closing confirms them.
-            // Both sit on the trailing side, clear of the back button when the screen is pushed.
             ToolbarItem(placement: .topBarTrailing) {
                 if isAddingLine {
                     CloseButton { dismissModal?() }
@@ -52,7 +51,6 @@ struct ManageSingleLineNotificationsScreen: View {
                 savingState = .loading
                 do {
                     try await notifications.updateLinePreferences(with: .add(newSettings))
-                    // Pushed from the list, this goes back to it so several lines can be added in a row.
                     dismiss()
                 } catch {
                     savingState = .failure(errorMessage: error.toSaveErrorMessage())

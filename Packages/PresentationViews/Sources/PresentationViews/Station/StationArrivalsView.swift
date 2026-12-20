@@ -2,7 +2,6 @@ import Models
 import Shared
 import SwiftUI
 
-/// A station's live boards, below its line status and above the favourite button.
 public struct StationArrivalsView: View {
 
     public enum Action {
@@ -51,7 +50,6 @@ public struct StationArrivalsView: View {
         .init(lines: selectedLines, isLoading: isLoadingLines)
     }
 
-    /// The selected chip keeps its badge too, so the badges don't move around as the selection changes.
     private var disruptedLineGroupIDs: Set<Station.LineGroup.ID> {
         station.lineGroups.ids(disruptedBy: disruptedLines)
     }
@@ -78,7 +76,6 @@ public struct StationArrivalsView: View {
         // Before the bar, so neither reaches the chips' scroll view, whose refresh inset hides the chips on reopening
         .refreshable(action: onRefresh)
         .accessibilityIdentifier(AccessibilityID.StationArrivals.content)
-        // Pinned, so they still show other lines have arrivals once the boards scroll
         .safeAreaBarOrInset(edge: .top) {
             if hasChips {
                 StationLineChipsView(
@@ -89,13 +86,10 @@ public struct StationArrivalsView: View {
                 )
             }
         }
-        // Status rows that come and go slide rather than snap
         .animation(.default, value: disruptedLines.map(\.id))
         .defaultMaxWidthWithFullBackground()
     }
 }
-
-// MARK: - Previews
 
 import ModelStubs
 

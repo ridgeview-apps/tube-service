@@ -1,8 +1,5 @@
 import XCTest
 
-/// Waits that fail the test with a clear message when they time out, so a missing element never silently skips a
-/// step. With `continueAfterFailure = false` (see `UITestCase`) the failure also stops the test.
-///
 /// Each wait checks once straight away: XCTest's own waits only re-check about once a second, so they cost a second
 /// even when the element is already there.
 @MainActor
@@ -97,7 +94,6 @@ extension XCUIApplication {
         navigationBars.containing(.button, identifier: "BackButton").firstMatch.buttons["BackButton"].tapWhenHittable()
     }
 
-    /// The screen's search field.
     var searchField: XCUIElement {
         // SwiftUI's searchable modifier can't set an identifier, and each screen has one search field
         searchFields.firstMatch

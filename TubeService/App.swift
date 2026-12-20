@@ -32,8 +32,6 @@ struct RootScene: App {
     }
 }
 
-// MARK: - Environment objects
-
 extension View {
 
     func appEnvironment(

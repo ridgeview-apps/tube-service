@@ -58,7 +58,6 @@ extension BusStop {
     }
 }
 
-/// Stops that read as one place, e.g. a stop on each side of the road.
 public struct BusPlace: Identifiable, Hashable, Sendable {
 
     public struct Stop: Hashable, Sendable {

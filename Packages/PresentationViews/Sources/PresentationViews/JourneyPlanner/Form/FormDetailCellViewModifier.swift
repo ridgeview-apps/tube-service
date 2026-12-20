@@ -49,7 +49,6 @@ extension View {
 }
 
 
-// MARK: - Previews
 #Preview {
     VStack(alignment: .leading, spacing: 20) {
         Text("Text detail")

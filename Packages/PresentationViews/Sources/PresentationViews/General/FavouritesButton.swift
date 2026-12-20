@@ -7,7 +7,6 @@ public struct FavouritesButton: View {
         case large
     }
 
-    /// Named in the copy, as both screens use the same ★ and the Station screen pushes the line screen
     public enum Kind {
         case station
         case busStop
@@ -68,7 +67,6 @@ public struct FavouritesButton: View {
         .applyingStyle(style, tint: largeStyleTint)
     }
 
-    // Red while it would remove a favourite, matching the other destructive Remove buttons
     private var largeStyleTint: Color {
         if showingConfirmation { return .green }
         return isSelected ? .red : .accentColor

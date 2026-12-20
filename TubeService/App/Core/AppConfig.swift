@@ -32,11 +32,8 @@ struct AppConfig {
     }
 }
 
-// MARK: - Shared instance
-
 extension AppConfig {
 
-    // Load config from Main Info plist
 
     static let main: AppConfig = {
         let config = Bundle.main.infoPlistConfig(forKey: "appConfig")

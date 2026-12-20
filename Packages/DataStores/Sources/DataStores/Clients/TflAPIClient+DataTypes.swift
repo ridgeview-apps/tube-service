@@ -2,8 +2,6 @@ import Foundation
 import Models
 import Shared
 
-// MARK: - Journey API models
-
 public struct JourneyRequestParams: Sendable {
     public enum JourneyLocation: Sendable {
         case icsCode(String)
@@ -92,8 +90,6 @@ extension JourneyRequestParams.JourneyLocation {
     }
 }
 
-// MARK: - JourneyTimeAdjustment mapping
-
 extension JourneyTimeAdjustment {
     public func toTimeOptionParam() -> JourneyRequestParams.TimeOptionParam? {
         guard let date, let time, let timeIs else { return nil }
@@ -107,8 +103,6 @@ extension JourneyTimeAdjustment {
         }
     }
 }
-
-// MARK: - Private helpers
 
 extension Date {
 

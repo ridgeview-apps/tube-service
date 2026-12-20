@@ -16,7 +16,6 @@ struct SystemStatusTitleView: View {
 }
 
 
-// MARK: - Previews
 import ModelStubs
 
 #Preview("OK") {

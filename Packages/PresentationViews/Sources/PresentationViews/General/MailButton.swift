@@ -2,9 +2,7 @@ import SwiftUI
 import UIKit
 import MessageUI
 
-//
 // Adapted from: https://stackoverflow.com/questions/56784722/swiftui-send-email
-//
 public struct MailButton<Label: View>: View {
 
     @State private var result: Result<MFMailComposeResult, Error>?

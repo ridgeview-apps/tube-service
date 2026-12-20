@@ -1,7 +1,6 @@
 import Foundation
 import SwiftUI
 
-// Public Localization strings
 
 public enum L10n {
 

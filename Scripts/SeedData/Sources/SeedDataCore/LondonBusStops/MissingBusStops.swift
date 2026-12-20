@@ -1,7 +1,6 @@
 import Foundation
 
-/// TfL drops stops from its data during diversions, sometimes for a day. The app ships its stops, so a stop removed
-/// then stays missing until the next release, which can be months away; a withdrawn stop kept a while costs little.
+/// TfL drops stops from its data during diversions, sometimes for a day.
 public enum MissingBusStops {
 
     public struct Result: Equatable, Sendable {

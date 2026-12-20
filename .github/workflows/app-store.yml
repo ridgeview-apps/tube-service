@@ -39,8 +39,6 @@ jobs:
         run: bundle install
       - name: Sync signing
         run: bundle exec fastlane sync_signing
-      # - name: Unit tests
-      #   run: bundle exec fastlane unit_tests
       - name: Build
         run: bundle exec fastlane build
       - name: Distribute

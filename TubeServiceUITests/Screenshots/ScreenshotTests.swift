@@ -1,8 +1,6 @@
 import Shared
 import XCTest
 
-/// The App Store screenshots, captured by `fastlane snapshot`. Only released features appear; features still behind
-/// debug flags are covered by the functional tests instead.
 final class ScreenshotTests: ScreenshotTestCase {
 
     private var configuration: TubeUITestLaunchConfiguration {
@@ -10,7 +8,7 @@ final class ScreenshotTests: ScreenshotTestCase {
             now: UITestScenario.Fixtures.screenshots.now,
             timeZoneIdentifier: "Europe/London",
             disablesAnimations: true,
-            scenario: UITestScenario(fixtures: .screenshots, seed: .returningUser)
+            scenario: UITestScenario(fixtures: .screenshots, savedState: .returningUser)
         )
     }
 

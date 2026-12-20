@@ -28,8 +28,6 @@ struct BusStopArrivalsScreen: View {
         _stop = State(initialValue: stop)
     }
 
-    // MARK: - Layout
-
     var body: some View {
         BusStopArrivalsView(
             stop: stop,
@@ -79,8 +77,6 @@ struct BusStopArrivalsScreen: View {
         }
     }
 
-    // MARK: - Data
-
     private var busArrivals: [BusArrival] {
         guard case .busArrivals(let busArrivals) = arrivalsBoard.boardData.value else { return [] }
         return busArrivals
@@ -115,8 +111,6 @@ struct BusStopArrivalsScreen: View {
         arrivalsBoard.resetAutoRefreshTimer(for: .busStop(stop.id))
     }
 
-    // MARK: - Actions
-
     private func handleAction(_ action: BusStopArrivalsView.Action) {
         switch action {
         case .selectedRoute(let route):
@@ -133,8 +127,6 @@ struct BusStopArrivalsScreen: View {
         navigator.present(.busStop(.info(stop)))
     }
 }
-
-// MARK: - Previews
 
 #if DEBUG
     #Preview {

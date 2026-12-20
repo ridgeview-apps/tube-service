@@ -99,8 +99,6 @@ struct RootScreen: View {
 }
 
 
-// MARK: - Previews
-
 #if DEBUG
     #Preview {
         PreviewEnvironment {

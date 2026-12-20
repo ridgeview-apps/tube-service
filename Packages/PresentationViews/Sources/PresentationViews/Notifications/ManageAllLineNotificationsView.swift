@@ -30,16 +30,12 @@ public struct ManageAllLineNotificationsView: View {
         self.onAction = onAction
     }
 
-    // MARK: - Computed Properties
-
     private var unconfiguredLineIDs: [TrainLineID] {
         let configuredIDs = Set(allSettings.map(\.lineID))
         return TrainLineID.allCases
             .filter { !configuredIDs.contains($0) }
             .sorted { $0.name < $1.name }
     }
-
-    // MARK: - Body
 
     public var body: some View {
         List {
@@ -75,8 +71,6 @@ public struct ManageAllLineNotificationsView: View {
         .sensoryFeedback(.warning, trigger: removeFeedbackTrigger)
     }
 
-    // MARK: - Permission Warning
-
     private var permissionWarningRow: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top, spacing: 12) {
@@ -107,8 +101,6 @@ public struct ManageAllLineNotificationsView: View {
         .cardStyle()
     }
 
-    // MARK: - All Lines Card
-
     private var allLinesCard: some View {
         VStack(spacing: 0) {
             LineNotificationSettingsSummary(
@@ -125,8 +117,6 @@ public struct ManageAllLineNotificationsView: View {
         }
         .cardStyle()
     }
-
-    // MARK: - Delete All Button
 
     private var deleteAllSettingsButton: some View {
         Button {
@@ -154,8 +144,6 @@ public struct ManageAllLineNotificationsView: View {
         }
     }
 
-    // MARK: - Add Line Menu
-
     private var addLineMenu: some View {
         AddLineMenu(
             lineIDs: unconfiguredLineIDs,
@@ -164,8 +152,6 @@ public struct ManageAllLineNotificationsView: View {
         )
     }
 }
-
-// MARK: - Previews
 
 #if DEBUG
     import ModelStubs

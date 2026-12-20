@@ -47,7 +47,6 @@ struct NotificationsRootScreen: View {
         {
             return .addLine(openedFromLineID)
         }
-        // The same list as Settings, so notifications are managed in one place wherever they're opened from.
         return .manageAllLines
     }
 }

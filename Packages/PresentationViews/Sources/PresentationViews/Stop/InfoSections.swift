@@ -3,8 +3,6 @@ import Models
 import Shared
 import SwiftUI
 
-/// The notices part of a Station or Stop info sheet: closures, other notices and later ones, or a row saying why there
-/// are none.
 struct NoticesSections: View {
     let notices: [StopNotice]?
     let isLoading: Bool
@@ -55,7 +53,6 @@ struct NoticesSections: View {
     }
 }
 
-/// The location part of a Station or Stop info sheet: a map, then links to Maps.
 struct LocationSection: View {
     let name: String
     let location: LocationCoordinate

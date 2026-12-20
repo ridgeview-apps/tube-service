@@ -1,6 +1,5 @@
 import Foundation
 
-/// A TfL notice about a station or bus stop, such as a closure, an exit only entrance or step-free access information.
 public struct StopNotice: Hashable, Sendable {
 
     public enum Timing: Equatable, Sendable {
@@ -32,7 +31,6 @@ public struct StopNotice: Hashable, Sendable {
         self.endDate = endDate
     }
 
-    /// Closures change how people use the station, e.g. trains not stopping or an exit only entrance.
     public var isClosure: Bool {
         guard let kind else { return false }
         return kind.localizedCaseInsensitiveContains("closure") || kind.localizedCaseInsensitiveCompare("Exit Only") == .orderedSame
@@ -50,7 +48,7 @@ public struct StopNotice: Hashable, Sendable {
         return .current
     }
 
-    /// Closures come first, then by how current the notice is.
+    /// Lower sorts first.
     /// TfL marks long-running notices (e.g. weeks of escalator works) as real-time too, so the category alone isn't enough.
     public var priority: Int {
         if isClosure { return 0 }

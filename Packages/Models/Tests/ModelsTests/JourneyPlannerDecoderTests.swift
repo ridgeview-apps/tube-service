@@ -5,8 +5,6 @@ import Testing
 
 struct JourneyPlannerDecoderTests {
 
-    // MARK: - Journey
-
     @Test
     func decodedTubeJourney() throws {
         let json = """
@@ -94,8 +92,6 @@ struct JourneyPlannerDecoderTests {
         #expect(disruption.description == "Bakerloo Line: Minor delays due to train cancellations.")
     }
 
-    // MARK: - JourneyResults
-
     @Test
     func decodedJourneyResults() throws {
         let json = """
@@ -129,8 +125,6 @@ struct JourneyPlannerDecoderTests {
         #expect(criteria.timeAdjustments?.later == JourneyTimeAdjustment(date: "20260529", time: "1450", timeIs: "departing"))
     }
 
-    // MARK: - Lenient decoding
-
     @Test
     func malformedLegFieldsDecodeAsNil() throws {
         let json = """
@@ -160,8 +154,6 @@ struct JourneyPlannerDecoderTests {
         #expect(leg.modeID == nil)
     }
 }
-
-// MARK: - Private helpers
 
 private extension JourneyPlannerDecoderTests {
 

@@ -81,8 +81,6 @@ struct LineGroupCell: View {
     }
 }
 
-// MARK: - Previews
-
 import ModelStubs
 
 #Preview {
@@ -119,6 +117,4 @@ import ModelStubs
         }
     }
     .environment(\.locale, .init(languageRegion: .unitedStates))
-    //    .environment(\.locale, .init(languageRegion: .unitedKingdom))
-    //    .environment(\.locale, .init(languageRegion: .france))
 }

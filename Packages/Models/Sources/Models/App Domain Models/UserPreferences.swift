@@ -42,13 +42,10 @@ public struct UserPreferences: Equatable, Codable, Sendable {
         self.readSystemStatusMessage = readSystemStatusMessage
     }
 
-    // MARK: - Favourite Stops
-
     public func containsFavouriteStop(_ stop: FavouriteStop) -> Bool {
         favouriteStops.contains(stop)
     }
 
-    /// New favourites are added to the end of the user's ordering.
     public mutating func addFavouriteStop(_ stop: FavouriteStop) {
         guard !favouriteStops.contains(stop) else { return }
         favouriteStops.append(stop)
@@ -67,13 +64,10 @@ public struct UserPreferences: Equatable, Codable, Sendable {
         favouriteStops = reordered + missing
     }
 
-    // MARK: - Favourite Lines
-
     public func containsFavouriteLine(_ lineID: TrainLineID) -> Bool {
         favouriteLineIDs.contains(lineID)
     }
 
-    /// New favourites are added to the end of the user's ordering.
     public mutating func addFavouriteLine(_ favouriteLineID: TrainLineID) {
         guard !favouriteLineIDs.contains(favouriteLineID) else { return }
         favouriteLineIDs.append(favouriteLineID)
@@ -91,9 +85,7 @@ public struct UserPreferences: Equatable, Codable, Sendable {
         favouriteLineIDs = reordered + missing
     }
 
-    // MARK: - Selected Line Groups
-
-    /// The line group last chosen at a station, or its default (the first by name) if none was chosen or the chosen one
+    /// The line group last chosen at a station, or its default if none was chosen or the chosen one
     /// no longer exists, e.g. after the seed data regroups its lines.
     public func selectedLineGroup(at station: Station) -> Station.LineGroup? {
         let selectedID = selectedLineGroupIDs[station.id]
@@ -103,8 +95,6 @@ public struct UserPreferences: Equatable, Codable, Sendable {
     public mutating func saveSelectedLineGroup(_ lineGroup: Station.LineGroup, at station: Station) {
         selectedLineGroupIDs[station.id] = lineGroup.id
     }
-
-    // MARK: - Recent Selections
 
     public mutating func saveRecentlySelectedStation(_ stationID: Station.ID) {
         recentlySelectedStations = recentlySelectedStations.savingRecent(stationID)
@@ -167,8 +157,6 @@ public struct UserPreferences: Equatable, Codable, Sendable {
     public mutating func clearRecentJourneys() {
         recentlySavedJourneys = []
     }
-
-    // MARK: - System Status
 
     public func hasReadSystemStatusMessage(id: SystemStatus.ID) -> Bool {
         readSystemStatusMessage == id

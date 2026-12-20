@@ -62,8 +62,6 @@ public struct StationMapView: View {
 
 extension Station: MapStop {}
 
-// MARK: - Previews
-
 import ModelStubs
 
 private struct Previewer: View {

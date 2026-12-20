@@ -3,8 +3,6 @@ import Models
 import Observation
 import PresentationViews
 
-// MARK: - Destination
-
 /// A screen to push or present: the caller decides which.
 enum Destination: Hashable, Identifiable {
     case journeyPlanner(JourneyPlannerDestination)
@@ -30,8 +28,6 @@ enum Destination: Hashable, Identifiable {
         }
     }
 }
-
-// MARK: - Navigator
 
 /// The navigation stack and modal of one `NavigationHost`. Screens push and present through the nearest one in the
 /// environment, so they work the same whichever host shows them.

@@ -20,8 +20,6 @@ struct BusStopMapScreen: View {
 
     @State private var pins = BusStopMapView.Pins.stops([])
 
-    // MARK: - Layout
-
     var body: some View {
         Group {
             if place == nil && location.isCurrentLocationPending {
@@ -80,8 +78,6 @@ struct BusStopMapScreen: View {
     }
 }
 
-
-// MARK: - Previews
 
 #if DEBUG
     #Preview {

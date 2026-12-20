@@ -2,7 +2,6 @@ import Models
 import Shared
 import SwiftUI
 
-/// A banner above the boards giving the selected line group's status.
 struct StationLineStatusRow: View {
     enum Status: Equatable {
         case disruption(String)
@@ -107,7 +106,6 @@ private struct CompactLineLimit: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            // A second line at accessibility sizes keeps the text readable rather than cut off after a word
             .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
@@ -118,8 +116,6 @@ private extension View {
         modifier(CompactLineLimit())
     }
 }
-
-// MARK: - Previews
 
 #Preview("Rows") {
     ScrollView {

@@ -1,12 +1,8 @@
 import SwiftUI
 
-// MARK: - Train lines
 public extension Color {
 
-    //
-    // See: https://content.tfl.gov.uk/tfl-colour-standard.pdf
-    // Issue 10 - May 2025
-    //
+    // TfL colour standard, issue 10 (May 2025): https://content.tfl.gov.uk/tfl-colour-standard.pdf
     static let bakerlooLine = Color.rgb(178, 99, 0)
     static let centralLine = Color.rgb(220, 36, 31)
     static let circleLine = Color.rgb(255, 200, 10)
@@ -32,7 +28,7 @@ public extension Color {
 
     static let bus = Color.adaptive(
         lightMode: rgb(220, 36, 31),
-        darkMode: Color.midRed1
+        darkMode: Color.softRed
     )
     static let busBadge = Color.adaptive(
         lightMode: rgb(220, 36, 31),
@@ -45,14 +41,13 @@ public extension Color {
     static let riverBus = Color.rgb(3, 159, 229)
 }
 
-// MARK: - Color
 public extension Color {
-    static let darkRed1 = Color.rgb(255, 69, 58)
-    static let midRed1 = Color.rgb(255, 105, 97)
+    static let strongRed = Color.rgb(255, 69, 58)
+    static let softRed = Color.rgb(255, 105, 97)
 
     static let adaptiveRed = Color.adaptive(
-        lightMode: darkRed1,
-        darkMode: midRed1
+        lightMode: strongRed,
+        darkMode: softRed
     )
 
     static let defaultBackground = Color(uiColor: .secondarySystemBackground)
@@ -62,7 +57,7 @@ public extension Color {
     )
 
     static let systemBannerOK = Color.rgb(55, 122, 0)
-    static let systemBannerOutage = Color.darkRed1
+    static let systemBannerOutage = Color.strongRed
 
     static let arrivalsBoardPrimary = Color.rgb(198, 188, 61)
     static let arrivalsBoardBackground = Color.rgb(34, 30, 40)
@@ -108,8 +103,8 @@ public extension ShapeStyle where Self == Color {
     static var nationalRail: Color { .nationalRail }
     static var riverBus: Color { .riverBus }
 
-    static var darkRed1: Color { .darkRed1 }
-    static var midRed1: Color { .midRed1 }
+    static var strongRed: Color { .strongRed }
+    static var softRed: Color { .softRed }
 
     static var adaptiveRed: Color { .adaptiveRed }
 

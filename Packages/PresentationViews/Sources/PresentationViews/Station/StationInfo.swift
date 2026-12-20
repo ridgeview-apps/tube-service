@@ -1,6 +1,5 @@
 import Models
 
-/// A station's line statuses and notices, shown in its info sheet.
 public struct StationInfo {
     /// The status of every line at the station.
     public let lines: [Line]

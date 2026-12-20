@@ -44,16 +44,12 @@ public struct NotificationsOnboardingLineSetupView: View {
         .sensoryFeedback(.impact(weight: .light), trigger: removeFeedbackTrigger)
     }
 
-    // MARK: - Computed Properties
-
     private var unaddedLineIDs: [TrainLineID] {
         let addedIDs = Set(items.map(\.lineID))
         return TrainLineID.allCases
             .filter { !addedIDs.contains($0) }
             .sorted { $0.name < $1.name }
     }
-
-    // MARK: - Line Items Section
 
     @ViewBuilder
     private var lineItemsSection: some View {
@@ -65,7 +61,6 @@ public struct NotificationsOnboardingLineSetupView: View {
             .listRowInsets(EdgeInsets(top: 12, leading: 24, bottom: 6, trailing: 24))
 
         ForEach(items) { item in
-            // Nothing is saved yet and a removed line is one tap to re-add, so there's no confirmation.
             LineScheduleCard(
                 settings: binding(for: item.lineID),
                 accessory: .removeButton(onRemove: { remove(item.lineID) })
@@ -90,8 +85,7 @@ public struct NotificationsOnboardingLineSetupView: View {
         }
     }
 
-    // ForEach($items) crashes when deleting the sole initial item — it force-unwraps the binding
-    // during the view update after removal. This manual binding provides a safe fallback instead.
+    // ForEach($items) force-unwraps the binding in the update after its sole item is deleted, and crashes.
     private func binding(for lineID: TrainLineID) -> Binding<LineNotificationSettings> {
         Binding(
             get: { items.first(where: { $0.lineID == lineID }) ?? .defaultValue(lineID: lineID) },
@@ -102,8 +96,6 @@ public struct NotificationsOnboardingLineSetupView: View {
             }
         )
     }
-
-    // MARK: - Add Line
 
     private var addLineRow: some View {
         AddLineMenu(
@@ -160,8 +152,6 @@ public struct NotificationsOnboardingLineSetupView: View {
     #endif
 }
 
-
-// MARK: - Previews
 
 #if DEBUG
     #Preview("Onboarding") {

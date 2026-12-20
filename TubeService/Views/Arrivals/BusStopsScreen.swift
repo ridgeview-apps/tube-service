@@ -30,8 +30,6 @@ struct BusStopsScreen: View {
     @State private var searchText = ""
     @State private var isSearchPresented = false
 
-    // MARK: - Layout
-
     var body: some View {
         content
             .navigationTitle(Text(L10n.busesNavigationTitle))
@@ -159,8 +157,6 @@ struct BusStopsScreen: View {
     }
 }
 
-
-// MARK: - Previews
 
 #if DEBUG
     #Preview {

@@ -1,7 +1,7 @@
 import Foundation
 import Models
 
-public enum ModelStubs {}  // Namespace
+public enum ModelStubs {}
 
 extension ModelStubs {
 
@@ -16,11 +16,7 @@ extension ModelStubs {
     }
 }
 
-
-// MARK: - Arrival stubs
-
 public extension ModelStubs {
-    // Elizabeth line
     static let elizabethLineBothPlatforms: [ArrivalDeparture] =
         decodedValue(for: loadJSON(named: "elizabethLineArrivals"))
     static let elizabethLineArrivalsPlatformA =
@@ -30,7 +26,6 @@ public extension ModelStubs {
     static let elizabethLineArrivalsWithDuplicates: [ArrivalDeparture] =
         decodedValue(for: loadJSON(named: "elizabethLineArrivalsWithDuplicates"))
 
-    // Mildmay line
     static let mildmayLineBothPlatforms: [ArrivalDeparture] =
         decodedValue(for: loadJSON(named: "mildmayLineArrivals"))
     static let mildmayLineArrivalsPlatform1 =
@@ -38,7 +33,6 @@ public extension ModelStubs {
     static let mildmayLineArrivalsPlatform2 =
         mildmayLineBothPlatforms.filter { $0.platformName == "Platform 2" }
 
-    // Northern line (single tube-line platforms)
     static let northernLineBothPlatforms: [ArrivalPrediction] =
         decodedValue(for: loadJSON(named: "northernLineArrivals"))
     static let northernLineNorthboundArrivals =
@@ -46,7 +40,6 @@ public extension ModelStubs {
     static let northernLineSouthboundArrivals =
         northernLineBothPlatforms.filter { $0.platformName == "Southbound - Platform 8" }
 
-    // Hammersmith, District & Circle (multi tube-line platforms)
     static let hammerDistrictAndCircleBothPlatforms: [ArrivalPrediction] =
         decodedValue(for: loadJSON(named: "hammerDistrictAndCircleArrivals"))
     static let hammerDistrictAndCircleEastboundArrivals =
@@ -58,8 +51,6 @@ public extension ModelStubs {
         decodedValue(for: loadJSON(named: "busArrivalsKingsCrossStationR"))
 }
 
-// MARK: - Line status stubs
-
 public extension ModelStubs {
     static let lineStatusesToday: [Line] = decodedValue(for: loadJSON(named: "lineStatusesToday"))
     static let lineStatusesFuture: [Line] = decodedValue(for: loadJSON(named: "lineStatusesFuture"))
@@ -69,12 +60,9 @@ public extension ModelStubs {
         decodedValue(for: loadJSON(named: "lineStatusDisruptedDuplicates"))
 }
 
-
-// MARK: - Stations
-
 public extension ModelStubs {
     static let stations = Station.allLondonTrains
-    static let nationRailStopPoints = Station.allNationalRail
+    static let nationalRailStations = Station.allNationalRail
 
     static let angelStation = stations.first { $0.id == "940GZZLUAGL" }!
     static let eastFinchleyStation = stations.first { $0.id == "940GZZLUEFY" }!
@@ -87,11 +75,10 @@ public extension ModelStubs {
     static let westFinchleyStation = stations.first { $0.id == "940GZZLUWFN" }!
     static let woodsideParkStation = stations.first { $0.id == "940GZZLUWOP" }!
 
-    static let twickenhamRailStation = nationRailStopPoints.first { $0.icsCode == "1001300" }!
-    static let oakleighParkRailStation = nationRailStopPoints.first { $0.icsCode == "1001218" }!
+    static let twickenhamRailStation = nationalRailStations.first { $0.icsCode == "1001300" }!
+    static let oakleighParkRailStation = nationalRailStations.first { $0.icsCode == "1001218" }!
 }
 
-// MARK: - Nearby stations
 public extension ModelStubs {
     static let nearbyStationWoodsidePark = NearbyStation(
         woodsideParkStation,
@@ -111,18 +98,12 @@ public extension ModelStubs {
     )
 }
 
-
-// MARK: - Disrupted points
-
 public extension ModelStubs {
     static let disruptedStations: [DisruptedPoint] =
         decodedValue(for: loadJSON(named: "disruptedStations"))
     static let busStopDisruptions: [DisruptedPoint] =
         decodedValue(for: loadJSON(named: "busStopDisruptions"))
 }
-
-
-// MARK: - Journey planner
 
 public extension ModelStubs {
     static let journeyByBike: Journey = decodedValue(for: loadJSON(named: "journeyByBike"))
@@ -145,9 +126,6 @@ public extension ModelStubs {
     static let journeyResultsKingsXToWaterlooLater: JourneyResults =
         decodedValue(for: loadJSON(named: "journeyResultsKingsXToWaterlooLater"))
 }
-
-
-// MARK: - System status
 
 public extension ModelStubs {
     static let systemStatusOK: SystemStatus = decodedValue(for: loadJSON(named: "systemStatusOK"))

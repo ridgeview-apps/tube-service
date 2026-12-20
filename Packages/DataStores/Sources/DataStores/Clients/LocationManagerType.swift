@@ -1,7 +1,5 @@
 import CoreLocation
 
-// MARK: - Data types
-
 public protocol LocationManagerType: Sendable {
     var authorizationStatus: CLAuthorizationStatus { get }
     func setDelegate(_ delegate: CLLocationManagerDelegate)

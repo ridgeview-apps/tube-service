@@ -58,8 +58,6 @@ struct JourneyPlannerViaChip: View {
     }
 }
 
-// MARK: - Previews
-
 import ModelStubs
 
 #Preview("Empty") {

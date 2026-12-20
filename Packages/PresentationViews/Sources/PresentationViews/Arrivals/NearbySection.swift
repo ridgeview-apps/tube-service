@@ -2,7 +2,6 @@ import Models
 import Shared
 import SwiftUI
 
-/// The nearby stops, or the location access, loading, empty or failure row in their place, below an optional map.
 struct NearbySection<Map: View, Rows: View>: View {
 
     enum StopKind {
@@ -89,7 +88,6 @@ struct NearbySection<Map: View, Rows: View>: View {
         case .failure where isEmpty:
             failureRow
         default:
-            // A failed update keeps the last stops, which are usually still right
             rows
         }
     }
@@ -109,11 +107,9 @@ struct NearbySection<Map: View, Rows: View>: View {
 
     @ViewBuilder private var statusView: some View {
         switch locationAccess.state {
-        // While the location is pending, the map placeholder shows the spinner instead
         case .allowed(.loading) where hasLocation:
             LoadingStatusView(loadingState: .loading)
                 .defaultLoadingStatusStyle()
-        // Without stops, the failure row explains the error instead
         case .allowed(.failure) where !isEmpty:
             updateFailureView
         default:
@@ -134,7 +130,6 @@ struct NearbySection<Map: View, Rows: View>: View {
                     .labelStyle(.iconOnly)
             }
             .buttonStyle(.borderless)
-            // The header's secondary style would otherwise grey it out
             .foregroundStyle(.tint)
         }
     }
@@ -149,7 +144,6 @@ struct NearbySection<Map: View, Rows: View>: View {
                     Text(allowLocationTitle)
                     Text(allowLocationSubtitle)
                         .font(.footnote)
-                        // A hierarchical style would be tinted by the button
                         .foregroundStyle(Color.secondary)
                 }
             }

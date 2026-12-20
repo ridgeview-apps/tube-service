@@ -1,7 +1,7 @@
 import Shared
 import XCTest
 
-/// Editing the favourite lines on the Status screen. The returning user starts with Elizabeth then Victoria.
+/// The returning user starts with Elizabeth then Victoria.
 final class FavouriteLinesTests: UITestCase {
 
     private var configuration: TubeUITestLaunchConfiguration {
@@ -9,7 +9,7 @@ final class FavouriteLinesTests: UITestCase {
             now: UITestScenario.Fixtures.functional.now,
             timeZoneIdentifier: "Europe/London",
             disablesAnimations: true,
-            scenario: UITestScenario(fixtures: .functional, seed: .returningUser)
+            scenario: UITestScenario(fixtures: .functional, savedState: .returningUser)
         )
     }
 

@@ -16,8 +16,6 @@ struct StationLineGroupCell: View {
 }
 
 
-// MARK: - Previews
-
 import ModelStubs
 
 #Preview {

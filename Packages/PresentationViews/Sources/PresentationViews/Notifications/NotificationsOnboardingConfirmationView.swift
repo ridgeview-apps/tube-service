@@ -48,8 +48,6 @@ public struct NotificationsOnboardingConfirmationView: View {
 }
 
 
-// MARK: - Previews
-
 #if DEBUG
     #Preview {
         NavigationStack {

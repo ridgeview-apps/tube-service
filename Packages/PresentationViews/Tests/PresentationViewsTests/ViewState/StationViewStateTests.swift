@@ -133,8 +133,6 @@ struct StationViewStateTests {
     }
 }
 
-// MARK: - Private helpers
-
 private extension StationViewStateTests {
 
     func makeStation(_ id: String, name: String = "Station", lineGroups: [[TrainLineID]] = []) -> Station {

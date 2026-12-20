@@ -2,7 +2,6 @@ import Models
 import Shared
 import SwiftUI
 
-/// A station's line statuses, notices and location, opened from the Station screen's toolbar or line status row.
 public struct StationInfoView: View {
     let station: Station
     let info: StationInfo
@@ -28,8 +27,6 @@ public struct StationInfoView: View {
         .listStyle(.insetGrouped)
         .accessibilityIdentifier(AccessibilityID.StationInfo.list)
     }
-
-    // MARK: - Lines
 
     private var linesSection: some View {
         Section {
@@ -58,8 +55,6 @@ public struct StationInfoView: View {
         }
     }
 }
-
-// MARK: - Previews
 
 // Wembley Park, which the notices below are about
 private let previewStation = Station.allLondonTrains.first { $0.name == "Wembley Park" } ?? Station.allLondonTrains[0]

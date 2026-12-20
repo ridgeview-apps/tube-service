@@ -28,8 +28,6 @@ struct TflDateDecodingTests {
     }
 }
 
-// MARK: - Private helpers
-
 private extension TflDateDecodingTests {
 
     func decodeDate(_ string: String) throws -> Date {

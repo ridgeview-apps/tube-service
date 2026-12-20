@@ -121,8 +121,7 @@ private extension DatePicker {
 
     @ViewBuilder
     func withAutoDismissID(of date: Date) -> some View {
-        // On iOS, setting an ID makes a date picker auto-dismiss on selection ✅
-        // On macOS (Silicon), setting an ID causes a date picker to freeze 🙄
+        // An ID makes the date picker dismiss on selection on iOS, but freezes it on Apple silicon Macs.
         if !ProcessInfo.processInfo.isiOSAppOnMac {
             id(date)
         } else {

@@ -54,8 +54,6 @@ struct ServiceDetailTextView: View {
 }
 
 
-// MARK: - Previews
-
 import ModelStubs
 
 #Preview("Good service (live)") {

@@ -27,8 +27,6 @@ public final class LocalSearchResultsStore {
         span: .init(latitudeDelta: 0.45, longitudeDelta: 0.9)
     )
 
-    // MARK: - State
-
     private let completerClient: LocalSearchCompleterClientType
     private let searchCompleterDelegate = LocalSearchCompleterDelegate()
     private let searchRegion: MKCoordinateRegion
@@ -58,8 +56,6 @@ public final class LocalSearchResultsStore {
         }
         completerClient.setDelegate(searchCompleterDelegate)
     }
-
-    // MARK: - Actions
 
     public func searchForPlaces(matching searchTerm: String) {
         completedQuery = nil
@@ -92,8 +88,6 @@ public final class LocalSearchResultsStore {
             }
         return LocationCoordinate(lat: coordinate.latitude, lon: coordinate.longitude)
     }
-
-    // MARK: - Implementation
 
     private func handleLocalSearchCompleterDelegateAction(_ action: LocalSearchCompleterDelegate.Action) {
         switch action {

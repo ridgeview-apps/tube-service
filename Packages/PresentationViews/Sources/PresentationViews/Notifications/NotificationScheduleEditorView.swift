@@ -2,9 +2,6 @@ import Models
 import SwiftUI
 
 /// Edits a line's schedule day by day, on a copy that's only handed back on Save.
-///
-/// Presented by `LineScheduleCard` with the line screen's draft rather than through a `Destination`,
-/// so unlike other PresentationViews views it owns its navigation chrome.
 struct NotificationScheduleEditorView: View {
     private let initialSchedule: NotificationScheduleSelection
     private let onSave: (NotificationScheduleSelection) -> Void
@@ -61,12 +58,9 @@ struct NotificationScheduleEditorView: View {
         // The line screen's plain, backgroundless list style would otherwise carry into the sheet and its days.
         .listStyle(.insetGrouped)
         .scrollContentBackground(.visible)
-        // A swipe would silently throw away the edits, so only Cancel closes the editor once there are any.
         .interactiveDismissDisabled(schedule != initialSchedule)
     }
 }
-
-// MARK: - Previews
 
 #if DEBUG
     #Preview("Mixed days") {

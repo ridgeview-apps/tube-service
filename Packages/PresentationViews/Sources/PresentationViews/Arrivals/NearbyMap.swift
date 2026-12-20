@@ -4,7 +4,6 @@ import SwiftUI
 
 let nearbyMapHeight: CGFloat = 160
 
-/// A small map of the nearby stops that opens the full map.
 struct NearbyMap<Stop: MapStop, Pin: MapContent>: View {
     let stops: [Stop]
     let center: LocationCoordinate

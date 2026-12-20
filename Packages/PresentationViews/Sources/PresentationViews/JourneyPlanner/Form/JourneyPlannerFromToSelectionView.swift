@@ -83,7 +83,6 @@ struct JourneyPlannerFromToSelectionView: View {
         forFieldID fieldID: JourneyPlannerForm.FieldID.LocationID
     ) -> [String] {
         var errors: [String] = []
-        // Shown straight away: unlike a missing field, it isn't something the user has yet to fill in
         if form.fieldsMissingCurrentLocation(locationStatus: locationAccessoryStatus).contains(fieldID) {
             errors.append(String(localized: .locationDetectionFailure))
         }
@@ -108,8 +107,6 @@ struct JourneyPlannerFromToSelectionView: View {
             && form.from != form.to
     }
 }
-
-// MARK: - Previews
 
 private struct Previewer: View {
     @State var form: JourneyPlannerForm = .init()

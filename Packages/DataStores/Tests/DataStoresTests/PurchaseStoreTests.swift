@@ -7,8 +7,6 @@ import Testing
 @MainActor
 struct PurchaseStoreTests {
 
-    // MARK: - Paywall bypass
-
     @Test
     func bypassDoesNotApplyBeforeTheInstallEnvironmentIsRead() {
         // Given
@@ -83,8 +81,6 @@ struct PurchaseStoreTests {
         #expect(store.hasTubeServicePlus)
     }
 
-    // MARK: - Loading entitlements
-
     @Test
     func entitlementsAreOnlyLoadedOnceRefreshed() async {
         // Given
@@ -97,8 +93,6 @@ struct PurchaseStoreTests {
         // Then
         #expect(store.hasLoadedEntitlements)
     }
-
-    // MARK: - Helpers
 
     private func makeStore(isPaywallBypassed: Bool, installEnvironment: AppStore.Environment?) -> PurchaseStore {
         PurchaseStore(

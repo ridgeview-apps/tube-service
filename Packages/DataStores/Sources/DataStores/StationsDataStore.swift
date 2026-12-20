@@ -21,11 +21,11 @@ public final class StationsDataStore {
     private let tflAPI: TflAPIClientType
     private let now: () -> Date
 
-    private let nationRailStations: [StopPoint]
+    private let nationalRailStations: [StopPoint]
     private var londonICSCodes: Set<String> = []
     private var stationsByID: [Station.ID: Station] = [:]
     private var stationsByAtcoCode: [String: Station] = [:]
-    private var nationRailStationsByICSCode: [String: StopPoint] = [:]
+    private var nationalRailStationsByICSCode: [String: StopPoint] = [:]
     private(set) var fetchedDisruptionData: FetchedDisruptionData = .defaultValue
 
     public let allLondon: [Station]
@@ -45,7 +45,7 @@ public final class StationsDataStore {
     ) {
         self.tflAPI = tflAPI
         self.allLondon = stations
-        self.nationRailStations = nationalRailStations
+        self.nationalRailStations = nationalRailStations
         self.now = now
         loadStations()
     }
@@ -57,7 +57,7 @@ public final class StationsDataStore {
     }
 
     public func nationalRailStation(forICSCode icsCode: String) -> StopPoint? {
-        nationRailStationsByICSCode[icsCode]
+        nationalRailStationsByICSCode[icsCode]
     }
 
     public func filteredStations(matchingName name: String, limit: Int = 30) -> [Station] {
@@ -75,7 +75,7 @@ public final class StationsDataStore {
 
     public func filteredNationalRailStations(matching name: String, limit: Int = 30) -> [StopPoint] {
         Array(
-            nationRailStations
+            nationalRailStations
                 .lazy
                 .filter { ($0.commonName ?? "").alphaNumerics.localizedStandardContains(name.trimmed().alphaNumerics) }
                 .prefix(limit)
@@ -88,7 +88,7 @@ public final class StationsDataStore {
         let sameSiteDistance: Double = 150
         let nearbyLondonStations = allLondon.nearestStations(to: location, within: radius + sameSiteDistance).map(\.station)
         return
-            nationRailStations
+            nationalRailStations
             .compactMap { stopPoint -> NearbyNationalRailStation? in
                 guard let lat = stopPoint.lat, let lon = stopPoint.lon else { return nil }
                 let stopPointLocation = LocationCoordinate(lat: lat, lon: lon)
@@ -148,7 +148,7 @@ public final class StationsDataStore {
 
     private func loadStations() {
         assert(!allLondon.isEmpty)
-        assert(!nationRailStations.isEmpty)
+        assert(!nationalRailStations.isEmpty)
         saveStationsByID()
         saveNationalRailStationsByICSCode()
     }
@@ -167,11 +167,11 @@ public final class StationsDataStore {
     }
 
     private func saveNationalRailStationsByICSCode() {
-        nationRailStationsByICSCode = [:]
+        nationalRailStationsByICSCode = [:]
 
-        nationRailStations.forEach {
+        nationalRailStations.forEach {
             if let icsCode = $0.icsCode {
-                nationRailStationsByICSCode[icsCode] = $0
+                nationalRailStationsByICSCode[icsCode] = $0
             }
         }
     }

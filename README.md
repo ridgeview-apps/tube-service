@@ -39,6 +39,8 @@ The app uses the [MV architecture](https://azamsharp.com/2023/02/28/building-lar
 
 > The original app's source code (developed using The Composable Architecture) is available [here](https://github.com/ridgeview-apps/tube-service/tree/legacy/tca).
 
+[Docs/decisions.md](Docs/decisions.md) explains why the app works the way it does.
+
 Swift Package Manager is used to modularize the app as follows:
 
 * `Models` - the main objects / models used globally across the app (e.g. `Station`, `LineStatus` etc)

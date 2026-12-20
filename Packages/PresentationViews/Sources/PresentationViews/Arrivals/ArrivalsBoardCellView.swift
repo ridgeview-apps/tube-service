@@ -71,11 +71,9 @@ struct ArrivalsBoardCellView: View {
             .background(label.backgroundColor)
             .clipShape(numberLabelShape)
             .overlay(numberLabelShape.strokeBorder(.white, lineWidth: 0.75))
-            // Only orders the rows on screen, so it would be noise read out before each arrival
             .accessibilityHidden(true)
     }
 
-    /// Matches `LineColourTile`, the line colour square in the chips above the boards.
     private var numberLabelShape: RoundedRectangle {
         RoundedRectangle(cornerRadius: numberLabelWidth * 0.25, style: .continuous)
     }
@@ -132,7 +130,7 @@ struct ArrivalsBoardCellView: View {
                         .imageScale(.small)
                     text(for: estimatedDeparture)
                 }
-                .foregroundStyle(.midRed1)
+                .foregroundStyle(.softRed)
                 .fontWeight(.semibold)
             }
 
@@ -141,7 +139,7 @@ struct ArrivalsBoardCellView: View {
             if let statusText = departureStatus.statusText {
                 text(for: statusText)
                     .foregroundStyle(
-                        departureStatus.style == .warning ? .midRed1 : .white.opacity(0.75)
+                        departureStatus.style == .warning ? .softRed : .white.opacity(0.75)
                     )
                     .fontWeight(
                         departureStatus.style == .warning ? .semibold : .regular

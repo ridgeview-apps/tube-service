@@ -81,8 +81,6 @@ public struct ManageSingleLineNotificationsView: View {
                 .listRowSeparator(.hidden)
                 .listRowInsets(EdgeInsets(top: 4, leading: 24, bottom: 6, trailing: 24))
 
-            // Set apart below the content, so they read as the end of the screen rather than its main action.
-            // A paused line is resumed from the warning at the top, so only Remove is left here.
             if !isAddingSingleLine {
                 VStack(spacing: 12) {
                     if settings.isEnabled {
@@ -97,8 +95,6 @@ public struct ManageSingleLineNotificationsView: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        // New lines are saved from the pinned button; edits to existing lines are saved as they're made.
-        // The card above names the line, so the buttons don't, and fit on one line whatever its length.
         .turnOnNotificationsBar(
             isShown: isAddingSingleLine,
             isDisabled: savingState == .loading
@@ -205,7 +201,6 @@ public struct ManageSingleLineNotificationsView: View {
 
     // MARK: - Pause and Remove Buttons
 
-    /// Pausing is easily undone from the warning it brings up, so unlike Remove it isn't confirmed.
     private var pauseButton: some View {
         Button {
             pauseFeedbackTrigger.toggle()

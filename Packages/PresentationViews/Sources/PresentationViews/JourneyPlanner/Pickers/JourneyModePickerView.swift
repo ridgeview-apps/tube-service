@@ -59,8 +59,6 @@ public struct JourneyModePickerView: View {
     }
 }
 
-// MARK: - Private display helpers
-
 private extension ModeID {
 
     var pickerLineIDs: [TrainLineID]? {
@@ -81,8 +79,6 @@ private extension ModeID {
         }
     }
 }
-
-// MARK: - ModeID display utilities
 
 extension Sequence where Element == ModeID {
     func sortedBySortValue() -> [ModeID] {
@@ -148,8 +144,6 @@ extension ModeID {
         }
     }
 }
-
-// MARK: - Previews
 
 private struct Previewer: View {
     @State var selection = JourneyModePreset.trainAndBus.modeIDs

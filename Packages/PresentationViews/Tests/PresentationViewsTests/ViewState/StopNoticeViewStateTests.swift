@@ -32,8 +32,6 @@ struct StopNoticeViewStateTests {
         startDate: date("2026-11-19T00:00:00Z")
     )
 
-    // MARK: - Sheet sections
-
     private func sections(_ notices: [StopNotice]) -> StopNoticeSections {
         StopNoticeSections(notices: notices, stopName: "Wembley Park", now: Self.twoPM, calendar: Self.london)
     }

@@ -8,11 +8,7 @@ public extension Calendar {
         return calendar
     }
 
-    // ISO8601 calendar fixed with the London time zone (which adjusts for daylight savings).
-    // This is DELIBERATE, not a date hack just to suit a majority of UK-based users. The tube itself is in London
-    // hence date calculations are generally all relative to the London time zone (NOT the device's local time).
-    // For example, a date picker where the user can select line statuses for tomorrow - tomorrow's "Date"
-    // means the start of day in LONDON (not start of day in the user's local time zone).
+    // London's time zone, not the device's: TfL's days run on London time, so "tomorrow" starts at midnight in London.
     static let london: Calendar = iso8601(in: .london)
 
     func weekendInterval(onOrAfter date: Date) -> DateInterval? {

@@ -45,8 +45,6 @@ struct JourneyPlannerTimeChip: View {
     }
 }
 
-// MARK: - Previews
-
 #Preview("Leave now") {
     JourneyPlannerTimeChip(
         timeSelection: .constant(.leaveNow())

@@ -28,8 +28,7 @@ struct DebugSettingsScreen: View {
 
     var body: some View {
         Form {
-            // Hidden on App Store installs: the paywalled features aren't released, and the bypass is
-            // ignored there.
+            // Hidden on App Store installs, which ignore the bypass.
             if purchases.allowsPaywallBypass {
                 Section {
                     Toggle("Status History", isOn: $featureFlags.isStatusHistoryEnabled)

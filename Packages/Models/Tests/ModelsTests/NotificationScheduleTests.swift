@@ -5,8 +5,6 @@ import Testing
 
 struct NotificationScheduleTests {
 
-    // MARK: - Decoding
-
     @Test
     func decodedLinePreferenceSchedules() throws {
         let json = """
@@ -58,8 +56,6 @@ struct NotificationScheduleTests {
         }
     }
 
-    // MARK: - Encoding
-
     @Test
     func encodedScheduleUsesSnakeCaseAndHourMinuteTimes() throws {
         let encoder = JSONEncoder()
@@ -79,8 +75,6 @@ struct NotificationScheduleTests {
         )
     }
 }
-
-// MARK: - Private helpers
 
 private extension NotificationScheduleTests {
 

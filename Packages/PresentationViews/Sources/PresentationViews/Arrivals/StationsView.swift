@@ -238,7 +238,6 @@ private struct FavouriteStopRowCell: View {
     var body: some View {
         Group {
             if isEditing {
-                // A plain row while editing: it's dragged as a whole station, and a tap mustn't navigate away
                 StopRowCell(row: row)
             } else {
                 Button(action: onTap) {

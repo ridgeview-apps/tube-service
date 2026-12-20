@@ -48,8 +48,6 @@ extension UserPreferences {
     }
 }
 
-// MARK: - Legacy favourites migration
-
 extension UserPreferences {
     private enum LegacyCodingKeys: String, CodingKey {
         case favouriteLineGroupIDs = "favourites"

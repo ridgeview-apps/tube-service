@@ -1,8 +1,6 @@
 #!/bin/bash
 #
-# Checks that a release of <version> can start from the checked-out main, or
-# fails with a GitHub Actions error saying why. Run by the Start release
-# workflow. It only reads, so it's also safe to run locally on main.
+# Only reads, so it's also safe to run locally on main.
 #
 #   .github/scripts/check-release-allowed.sh 2.2.0
 

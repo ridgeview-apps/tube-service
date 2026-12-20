@@ -16,8 +16,6 @@ struct StationMapScreen: View {
 
     @State private var pins = StationMapView.Pins.stations([])
 
-    // MARK: - Layout
-
     var body: some View {
         Group {
             if location.isCurrentLocationPending {
@@ -63,8 +61,6 @@ struct StationMapScreen: View {
     }
 }
 
-
-// MARK: - Previews
 
 #if DEBUG
     #Preview {

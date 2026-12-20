@@ -38,8 +38,6 @@ public struct LineStatusHistoryView: View {
 }
 
 
-// MARK: - Previews
-
 import ModelStubs
 
 private struct LineStatusHistoryPreview: View {

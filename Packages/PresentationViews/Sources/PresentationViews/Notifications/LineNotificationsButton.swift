@@ -16,7 +16,6 @@ public struct LineNotificationsButton: View {
         case setPaused(Bool)
     }
 
-    /// Names the line in the menu's Pause and Resume items, so they can't be mistaken for pausing every line.
     let lineName: String
     let state: LineNotificationsButtonState
     let isSaving: Bool
@@ -135,7 +134,6 @@ public struct LineNotificationsButton: View {
                     .font(.title3)
                 }
             }
-            // Sits where the chevron does on other rows; the tap area extends leftwards and to the card edge.
             .padding(.trailing, 16)
             .frame(minWidth: 60, minHeight: 44, alignment: .trailing)
             .contentShape(.rect)
@@ -145,8 +143,6 @@ public struct LineNotificationsButton: View {
 
     // MARK: - Appearance
 
-    // Orange flags states needing attention and the accent colour marks
-    // notifications as on; the line colour is left to the status header.
     private var iconForegroundColor: Color {
         switch state {
         case .active, .permissionDenied, .paused: .white

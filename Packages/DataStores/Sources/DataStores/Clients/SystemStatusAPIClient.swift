@@ -1,14 +1,10 @@
 import Foundation
 import Models
 
-// MARK: - Data types
-
 public protocol SystemStatusAPIClientType: Sendable {
     func fetchSystemStatus() async throws -> HTTPResponse<SystemStatus>
 }
 
-
-// MARK: - API Routes
 
 enum SystemStatusAPIRoute {
 
@@ -41,8 +37,6 @@ enum SystemStatusAPIRoute {
     }
 }
 
-// MARK: - SystemStatusAPIClient
-
 public struct SystemStatusAPIClient: SystemStatusAPIClientType {
 
     private let baseURL: URL
@@ -50,8 +44,6 @@ public struct SystemStatusAPIClient: SystemStatusAPIClientType {
     private let jsonDecoder: JSONDecoder
     private let fileName: String
 
-
-    // MARK: - Init
 
     public init(
         baseURL: URL,
@@ -65,8 +57,6 @@ public struct SystemStatusAPIClient: SystemStatusAPIClientType {
         self.fileName = fileName
     }
 
-
-    // MARK: - Data fetching
 
     public func fetchSystemStatus() async throws -> HTTPResponse<SystemStatus> {
         try await perform(.systemStatus(fileName: fileName), as: SystemStatus.self)

@@ -1,16 +1,12 @@
 import Foundation
 import Security
 
-// MARK: - Protocol
-
 public protocol KeychainService: Sendable {
     func read(key: String) -> String?
     @discardableResult func write(key: String, value: String) -> Bool
     func delete(key: String)
 }
 
-
-// MARK: - Security framework implementation
 
 public struct SecurityKeychain: KeychainService {
 

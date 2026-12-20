@@ -8,7 +8,7 @@ public enum NationalRailBuilder {
 
     /// One stop point per ICS code, sorted by name.
     ///
-    /// Duplicates are picked before names are cleaned, as the old playground did, so the same stop point keeps winning:
+    /// Duplicates are picked before names are cleaned, so the same stop point keeps winning:
     /// "Farringdon" sorts ahead of "Farringdon Rail Station".
     public static func build(from tflStopPoints: [TfLStopPoint]) -> Result {
         var incompleteStopPointNames: [String] = []

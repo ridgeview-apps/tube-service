@@ -81,8 +81,6 @@ struct SettingsScreen: View {
 }
 
 
-// MARK: - Previews
-
 #if DEBUG
     #Preview {
         PreviewEnvironment(withNavigationHost: true) {
