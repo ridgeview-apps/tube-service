@@ -26,6 +26,8 @@ public final class LineStatusDataStore {
     private var lineStatusCache = FetchCache<LineStatusRequest, [Line]>()
     private var disruptionSummaryCache = FetchCache<DisruptionSummaryCacheKey, DailyDisruptionSummary>()
     private var timelineCache = FetchCache<TrainLineID, DailyLineTimeline>()
+    private var hasLineChangedSinceSummaryRequest = false
+    private var disruptionSummaryFreshness: TimeInterval = 30 * 60
 
     /// - Parameter hasTubeServicePlus: The disruption summary and timelines come from the Tube Service API, which is a
     ///   Tube Service Plus feature. They're only requested, and only exposed, while this returns `true`.
@@ -121,26 +123,30 @@ public final class LineStatusDataStore {
             let lines = try await fetchLineStatuses(for: request)
             lineStatusCache.setSuccess(for: request, value: lines, fetchedAt: now())
             if case .live = request {
-                evictStaleTimelines(previousLines: previousLines, newLines: lines)
+                await markHistoryStale(previousLines: previousLines, newLines: lines)
             }
         } catch {
             lineStatusCache.setFailure(for: request, error: error)
         }
     }
 
-    private func evictStaleTimelines(previousLines: [Line]?, newLines: [Line]) {
+    private func markHistoryStale(previousLines: [Line]?, newLines: [Line]) async {
         guard let previousLines else { return }
         let previousByID = Dictionary(uniqueKeysWithValues: previousLines.map { ($0.id, $0) })
-        for line in newLines {
-            if previousByID[line.id] != line {
-                timelineCache.markStale(for: line.id)
-            }
+        let changedLineIDs = newLines.filter { previousByID[$0.id] != $0 }.map(\.id)
+        guard !changedLineIDs.isEmpty else { return }
+
+        for lineID in changedLineIDs {
+            timelineCache.markStale(for: lineID)
         }
+        guard featureFlags().isStatusHistoryEnabled else { return }
+        disruptionSummaryCache.markStale(for: .current)
+        hasLineChangedSinceSummaryRequest = true
+        await refreshDisruptionSummary()
     }
 
     func refreshDisruptionSummaryIfStale() async {
-        let thirtyMinutes: TimeInterval = 30 * 60
-        if isStale(fetchedAt: disruptionSummaryCache[.current]?.fetchedAt, threshold: thirtyMinutes) {
+        if isStale(fetchedAt: disruptionSummaryCache[.current]?.fetchedAt, threshold: disruptionSummaryFreshness) {
             await refreshDisruptionSummary()
         }
     }
@@ -148,11 +154,20 @@ public final class LineStatusDataStore {
     func refreshDisruptionSummary() async {
         guard hasTubeServicePlus() else { return }
         guard disruptionSummaryCache.beginFetch(for: .current) else { return }
+        let followsLineChange = hasLineChangedSinceSummaryRequest
+        hasLineChangedSinceSummaryRequest = false
         do {
             let summary = try await tubeServiceAPI.fetchDailyLineDisruptionSummary(operationalDate: nil).decodedModel
             disruptionSummaryCache.setSuccess(for: .current, value: summary, fetchedAt: now())
+            // The backend polls TfL every minute, so it may not have seen a change the app has just seen.
+            disruptionSummaryFreshness = followsLineChange ? 2 * 60 : 30 * 60
         } catch {
             disruptionSummaryCache.setFailure(for: .current, error: error)
+        }
+        if hasLineChangedSinceSummaryRequest {
+            // Stays stale if the refetch fails, so the next refresh tries again.
+            disruptionSummaryCache.markStale(for: .current)
+            await refreshDisruptionSummary()
         }
     }
 
