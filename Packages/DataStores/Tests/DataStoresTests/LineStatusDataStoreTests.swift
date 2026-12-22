@@ -129,7 +129,8 @@ struct LineStatusDataStoreTests {
         )
         let model = makeStore(
             tubeServiceAPI: tubeServiceAPI,
-            now: { clock.currentTime }
+            now: { clock.currentTime },
+            featureFlags: { .statusHistoryEnabled }
         )
 
         // When
@@ -148,7 +149,8 @@ struct LineStatusDataStoreTests {
         let tubeServiceAPI = StubTubeServiceAPIClient()
         let model = makeStore(
             tubeServiceAPI: tubeServiceAPI,
-            now: { clock.currentTime }
+            now: { clock.currentTime },
+            featureFlags: { .statusHistoryEnabled }
         )
 
         // Initial fetch
@@ -181,7 +183,8 @@ struct LineStatusDataStoreTests {
         )
         let model = makeStore(
             tubeServiceAPI: tubeServiceAPI,
-            now: { .now }
+            now: { .now },
+            featureFlags: { .statusHistoryEnabled }
         )
 
         // Populate cache with a successful fetch
@@ -247,6 +250,120 @@ struct LineStatusDataStoreTests {
 
         // Then – timeline cache entry is untouched
         #expect(model.timelineData(for: .victoria)?.fetchedAt == originalFetchedAt)
+    }
+
+    // MARK: - Disruption summary after a line change
+
+    @Test
+    func disruptionSummaryRefreshedWhenLineStatusChanges() async {
+        // Given
+        let tflAPI = StubTflAPIClient()
+        tflAPI.stubbedLineStatuses = .success200([.victoriaGoodService])
+        let tubeServiceAPI = StubTubeServiceAPIClient()
+        tubeServiceAPI.stubbedDailyLineDisruptionSummary = .success200(.summary(disruptedLineIDs: []))
+        let model = makeStore(tflAPI: tflAPI, tubeServiceAPI: tubeServiceAPI, now: { .now }, featureFlags: { .statusHistoryEnabled })
+        await model.refreshLineStatuses(for: .live)
+        await model.refreshDisruptionSummary()
+
+        // When
+        tflAPI.stubbedLineStatuses = .success200([.victoriaSevereDelays])
+        tubeServiceAPI.stubbedDailyLineDisruptionSummary = .success200(.summary(disruptedLineIDs: [.victoria]))
+        await model.refreshLineStatuses(for: .live)
+
+        // Then
+        #expect(tubeServiceAPI.fetchDailyLineDisruptionSummaryCallCount == 2)
+        #expect(model.disruptionCountsByLineID == [.victoria: 1])
+    }
+
+    @Test
+    func disruptionSummaryFetchedAfterLineChangeGoesStaleSooner() async {
+        // Given – the summary was fetched straight after a line change
+        var clock = FakeClock(initialTime: .now)
+        let tflAPI = StubTflAPIClient()
+        tflAPI.stubbedLineStatuses = .success200([.victoriaGoodService])
+        let tubeServiceAPI = StubTubeServiceAPIClient()
+        let model = makeStore(
+            tflAPI: tflAPI,
+            tubeServiceAPI: tubeServiceAPI,
+            now: { clock.currentTime },
+            featureFlags: { .statusHistoryEnabled }
+        )
+        await model.refreshLineStatuses(for: .live)
+        tflAPI.stubbedLineStatuses = .success200([.victoriaSevereDelays])
+        await model.refreshLineStatuses(for: .live)
+        #expect(tubeServiceAPI.fetchDailyLineDisruptionSummaryCallCount == 1)
+
+        // After 1 minute (NOT stale)
+        clock.addingMinutes(1)
+        await model.refreshDisruptionSummaryIfStale()
+        #expect(tubeServiceAPI.fetchDailyLineDisruptionSummaryCallCount == 1)
+
+        // After 2 minutes (IS stale)
+        clock.addingMinutes(1)
+        await model.refreshDisruptionSummaryIfStale()
+        #expect(tubeServiceAPI.fetchDailyLineDisruptionSummaryCallCount == 2)
+
+        // 29 minutes later (NOT stale - back to the usual 30 minutes)
+        clock.addingMinutes(29)
+        await model.refreshDisruptionSummaryIfStale()
+        #expect(tubeServiceAPI.fetchDailyLineDisruptionSummaryCallCount == 2)
+    }
+
+    @Test
+    func disruptionSummaryNotRequestedWhenLineStatusUnchanged() async {
+        // Given
+        let tflAPI = StubTflAPIClient()
+        tflAPI.stubbedLineStatuses = .success200([.victoriaGoodService])
+        let tubeServiceAPI = StubTubeServiceAPIClient()
+        let model = makeStore(tflAPI: tflAPI, tubeServiceAPI: tubeServiceAPI, now: { .now }, featureFlags: { .statusHistoryEnabled })
+
+        // When – first load, then the same statuses again
+        await model.refreshLineStatuses(for: .live)
+        await model.refreshLineStatuses(for: .live)
+
+        // Then
+        #expect(tubeServiceAPI.fetchDailyLineDisruptionSummaryCallCount == 0)
+    }
+
+    @Test
+    func disruptionSummaryNotRequestedOnLineChangeWhenStatusHistoryDisabled() async {
+        // Given
+        let tflAPI = StubTflAPIClient()
+        tflAPI.stubbedLineStatuses = .success200([.victoriaGoodService])
+        let tubeServiceAPI = StubTubeServiceAPIClient()
+        let model = makeStore(tflAPI: tflAPI, tubeServiceAPI: tubeServiceAPI, now: { .now })
+        await model.refreshLineStatuses(for: .live)
+
+        // When
+        tflAPI.stubbedLineStatuses = .success200([.victoriaSevereDelays])
+        await model.refreshLineStatuses(for: .live)
+
+        // Then
+        #expect(tubeServiceAPI.fetchDailyLineDisruptionSummaryCallCount == 0)
+    }
+
+    @Test
+    func disruptionSummaryRefetchedWhenLineChangesDuringSummaryFetch() async {
+        // Given – a summary fetch is waiting on the server
+        let tflAPI = StubTflAPIClient()
+        tflAPI.stubbedLineStatuses = .success200([.victoriaGoodService])
+        let tubeServiceAPI = HeldSummaryTubeServiceAPIClient()
+        let model = makeStore(tflAPI: tflAPI, tubeServiceAPI: tubeServiceAPI, now: { .now }, featureFlags: { .statusHistoryEnabled })
+        await model.refreshLineStatuses(for: .live)
+        let summaryRefresh = Task { await model.refreshDisruptionSummary() }
+        await tubeServiceAPI.waitForFetchToStart()
+
+        // When – the line changes, then the server answers the running fetch with the summary from before the change
+        tflAPI.stubbedLineStatuses = .success200([.victoriaSevereDelays])
+        await model.refreshLineStatuses(for: .live)
+        tubeServiceAPI.respond(with: .summary(disruptedLineIDs: []))
+        await tubeServiceAPI.waitForFetchToStart()
+        tubeServiceAPI.respond(with: .summary(disruptedLineIDs: [.victoria]))
+        await summaryRefresh.value
+
+        // Then
+        #expect(tubeServiceAPI.fetchDailyLineDisruptionSummaryCallCount == 2)
+        #expect(model.disruptionCountsByLineID == [.victoria: 1])
     }
 
     // MARK: - Timeline
@@ -336,7 +453,7 @@ struct LineStatusDataStoreTests {
     }
 
     @Test
-    func timelineNotRefreshedWhenStatusHistoryDisabled() async {
+    func historyNotRequestedWhenStatusHistoryDisabled() async {
         // Given – status history feature flag is off by default
         let tubeServiceAPI = StubTubeServiceAPIClient()
         let model = makeStore(tubeServiceAPI: tubeServiceAPI, now: { .now })
@@ -344,10 +461,14 @@ struct LineStatusDataStoreTests {
         // When
         await model.refreshTimelineIfStale(for: .victoria)
         await model.refreshTimeline(for: .victoria)
+        await model.refreshDisruptionSummaryIfStale()
+        await model.refreshDisruptionSummary()
 
         // Then
         #expect(tubeServiceAPI.fetchDailyLineTimelineCallCount == 0)
+        #expect(tubeServiceAPI.fetchDailyLineDisruptionSummaryCallCount == 0)
         #expect(model.timelineData(for: .victoria) == nil)
+        #expect(model.disruptionCountsByLineID.isEmpty)
     }
 
     // MARK: - Tube Service Plus
@@ -397,6 +518,7 @@ struct LineStatusDataStoreTests {
         let model = makeStore(
             tubeServiceAPI: tubeServiceAPI,
             now: { .now },
+            featureFlags: { .statusHistoryEnabled },
             hasTubeServicePlus: { subscription.hasTubeServicePlus }
         )
         await model.refreshDisruptionSummary()
@@ -530,7 +652,7 @@ struct LineStatusDataStoreTests {
 
     private func makeStore(
         tflAPI: StubTflAPIClient = StubTflAPIClient(),
-        tubeServiceAPI: StubTubeServiceAPIClient = StubTubeServiceAPIClient(),
+        tubeServiceAPI: any TubeServiceAPIClientType = StubTubeServiceAPIClient(),
         now: @escaping () -> Date,
         featureFlags: @escaping () -> FeatureFlags = { .default },
         hasTubeServicePlus: @escaping @MainActor () -> Bool = { true }
@@ -552,6 +674,65 @@ private final class StubSubscription {
     var hasTubeServicePlus = true
 }
 
+/// Holds each disruption summary fetch until the test responds, so a line change can land while one is running.
+@MainActor
+private final class HeldSummaryTubeServiceAPIClient: TubeServiceAPIClientType {
+    private(set) var fetchDailyLineDisruptionSummaryCallCount = 0
+    private var heldFetch: CheckedContinuation<DailyDisruptionSummary, Never>?
+    private var fetchStartWaiter: CheckedContinuation<Void, Never>?
+
+    func waitForFetchToStart() async {
+        guard heldFetch == nil else { return }
+        await withCheckedContinuation { fetchStartWaiter = $0 }
+    }
+
+    func respond(with summary: DailyDisruptionSummary) {
+        heldFetch?.resume(returning: summary)
+        heldFetch = nil
+    }
+
+    nonisolated func fetchDailyLineTimeline(lineID: TrainLineID, operationalDate: Date?) async throws -> HTTPResponse<DailyLineTimeline> {
+        throw HTTPError.invalidRequestURL
+    }
+
+    nonisolated func fetchDailyLineDisruptionSummary(operationalDate: Date?) async throws -> HTTPResponse<DailyDisruptionSummary> {
+        .success200(await holdSummaryFetch())
+    }
+
+    private func holdSummaryFetch() async -> DailyDisruptionSummary {
+        fetchDailyLineDisruptionSummaryCallCount += 1
+        return await withCheckedContinuation { continuation in
+            heldFetch = continuation
+            fetchStartWaiter?.resume()
+            fetchStartWaiter = nil
+        }
+    }
+}
+
 private extension FeatureFlags {
     static let statusHistoryEnabled = FeatureFlags(isStatusHistoryEnabled: true)
+}
+
+private extension Line {
+    static let victoriaGoodService = Line(id: .victoria, lineStatuses: [.goodService])
+    static let victoriaSevereDelays = Line(
+        id: .victoria,
+        lineStatuses: [LineStatus(statusSeverity: .severeDelays, statusSeverityDescription: nil, reason: nil, disruption: nil)]
+    )
+}
+
+private extension DailyDisruptionSummary {
+    static func summary(disruptedLineIDs: [TrainLineID]) -> DailyDisruptionSummary {
+        DailyDisruptionSummary(
+            operationalDate: .now,
+            timezone: "Europe/London",
+            startsAt: .now,
+            endsAt: .now,
+            lines: Dictionary(
+                uniqueKeysWithValues: disruptedLineIDs.map { lineID in
+                    (lineID.rawValue, [LineStatusSnapshot(lineId: lineID, observedAt: .now, transition: .disruptionStarted, statuses: [])])
+                }
+            )
+        )
+    }
 }
