@@ -129,7 +129,8 @@ struct LineStatusDataStoreTests {
         )
         let model = makeStore(
             tubeServiceAPI: tubeServiceAPI,
-            now: { clock.currentTime }
+            now: { clock.currentTime },
+            featureFlags: { .statusHistoryEnabled }
         )
 
         // When
@@ -148,7 +149,8 @@ struct LineStatusDataStoreTests {
         let tubeServiceAPI = StubTubeServiceAPIClient()
         let model = makeStore(
             tubeServiceAPI: tubeServiceAPI,
-            now: { clock.currentTime }
+            now: { clock.currentTime },
+            featureFlags: { .statusHistoryEnabled }
         )
 
         // Initial fetch
@@ -181,7 +183,8 @@ struct LineStatusDataStoreTests {
         )
         let model = makeStore(
             tubeServiceAPI: tubeServiceAPI,
-            now: { .now }
+            now: { .now },
+            featureFlags: { .statusHistoryEnabled }
         )
 
         // Populate cache with a successful fetch
@@ -450,7 +453,7 @@ struct LineStatusDataStoreTests {
     }
 
     @Test
-    func timelineNotRefreshedWhenStatusHistoryDisabled() async {
+    func historyNotRequestedWhenStatusHistoryDisabled() async {
         // Given – status history feature flag is off by default
         let tubeServiceAPI = StubTubeServiceAPIClient()
         let model = makeStore(tubeServiceAPI: tubeServiceAPI, now: { .now })
@@ -458,10 +461,14 @@ struct LineStatusDataStoreTests {
         // When
         await model.refreshTimelineIfStale(for: .victoria)
         await model.refreshTimeline(for: .victoria)
+        await model.refreshDisruptionSummaryIfStale()
+        await model.refreshDisruptionSummary()
 
         // Then
         #expect(tubeServiceAPI.fetchDailyLineTimelineCallCount == 0)
+        #expect(tubeServiceAPI.fetchDailyLineDisruptionSummaryCallCount == 0)
         #expect(model.timelineData(for: .victoria) == nil)
+        #expect(model.disruptionCountsByLineID.isEmpty)
     }
 
     // MARK: - Tube Service Plus
@@ -511,6 +518,7 @@ struct LineStatusDataStoreTests {
         let model = makeStore(
             tubeServiceAPI: tubeServiceAPI,
             now: { .now },
+            featureFlags: { .statusHistoryEnabled },
             hasTubeServicePlus: { subscription.hasTubeServicePlus }
         )
         await model.refreshDisruptionSummary()

@@ -95,7 +95,7 @@ public final class LineStatusDataStore {
 
     /// Refreshes the line statuses (and, for live statuses, the disruption summary) that are out of date.
     public func refreshIfStale(for request: LineStatusRequest) async {
-        if case .live = request, featureFlags().isStatusHistoryEnabled {
+        if case .live = request {
             Task { await refreshDisruptionSummaryIfStale() }
         }
         await refreshLineStatusesIfStale(for: request)
@@ -103,7 +103,7 @@ public final class LineStatusDataStore {
 
     /// Refreshes the line statuses (and, for live statuses, the disruption summary) regardless of when they were fetched.
     public func refresh(for request: LineStatusRequest) async {
-        if case .live = request, featureFlags().isStatusHistoryEnabled {
+        if case .live = request {
             Task { await refreshDisruptionSummary() }
         }
         await refreshLineStatuses(for: request)
@@ -139,7 +139,6 @@ public final class LineStatusDataStore {
         for lineID in changedLineIDs {
             timelineCache.markStale(for: lineID)
         }
-        guard featureFlags().isStatusHistoryEnabled else { return }
         disruptionSummaryCache.markStale(for: .current)
         hasLineChangedSinceSummaryRequest = true
         await refreshDisruptionSummary()
@@ -152,7 +151,7 @@ public final class LineStatusDataStore {
     }
 
     func refreshDisruptionSummary() async {
-        guard hasTubeServicePlus() else { return }
+        guard featureFlags().isStatusHistoryEnabled, hasTubeServicePlus() else { return }
         guard disruptionSummaryCache.beginFetch(for: .current) else { return }
         let followsLineChange = hasLineChangedSinceSummaryRequest
         hasLineChangedSinceSummaryRequest = false
