@@ -15,6 +15,14 @@ public final class LineStatusDataStore {
         case current
     }
 
+    private enum Freshness {
+        static let lineStatuses: TimeInterval = 5 * 60
+        static let disruptionSummary: TimeInterval = 30 * 60
+        /// The backend polls TfL every minute, so it may not have seen a change the app has just seen.
+        static let disruptionSummaryAfterLineChange: TimeInterval = 2 * 60
+        static let timeline: TimeInterval = 30 * 60
+    }
+
     // MARK: - State
 
     private let tflAPI: TflAPIClientType
@@ -27,7 +35,7 @@ public final class LineStatusDataStore {
     private var disruptionSummaryCache = FetchCache<DisruptionSummaryCacheKey, DailyDisruptionSummary>()
     private var timelineCache = FetchCache<TrainLineID, DailyLineTimeline>()
     private var hasLineChangedSinceSummaryRequest = false
-    private var disruptionSummaryFreshness: TimeInterval = 30 * 60
+    private var disruptionSummaryFreshness = Freshness.disruptionSummary
 
     /// - Parameter hasTubeServicePlus: The disruption summary and timelines come from the Tube Service API, which is a
     ///   Tube Service Plus feature. They're only requested, and only exposed, while this returns `true`.
@@ -110,8 +118,7 @@ public final class LineStatusDataStore {
     }
 
     func refreshLineStatusesIfStale(for request: LineStatusRequest) async {
-        let fiveMinutes: TimeInterval = 5 * 60
-        if isStale(fetchedAt: lineStatusCache[request]?.fetchedAt, threshold: fiveMinutes) {
+        if isStale(fetchedAt: lineStatusCache[request]?.fetchedAt, threshold: Freshness.lineStatuses) {
             await refreshLineStatuses(for: request)
         }
     }
@@ -158,8 +165,8 @@ public final class LineStatusDataStore {
         do {
             let summary = try await tubeServiceAPI.fetchDailyLineDisruptionSummary(operationalDate: nil).decodedModel
             disruptionSummaryCache.setSuccess(for: .current, value: summary, fetchedAt: now())
-            // The backend polls TfL every minute, so it may not have seen a change the app has just seen.
-            disruptionSummaryFreshness = followsLineChange ? 2 * 60 : 30 * 60
+            disruptionSummaryFreshness =
+                followsLineChange ? Freshness.disruptionSummaryAfterLineChange : Freshness.disruptionSummary
         } catch {
             disruptionSummaryCache.setFailure(for: .current, error: error)
         }
@@ -171,8 +178,7 @@ public final class LineStatusDataStore {
     }
 
     public func refreshTimelineIfStale(for lineID: TrainLineID) async {
-        let thirtyMinutes: TimeInterval = 30 * 60
-        if isStale(fetchedAt: timelineCache[lineID]?.fetchedAt, threshold: thirtyMinutes) {
+        if isStale(fetchedAt: timelineCache[lineID]?.fetchedAt, threshold: Freshness.timeline) {
             await refreshTimeline(for: lineID)
         }
     }
